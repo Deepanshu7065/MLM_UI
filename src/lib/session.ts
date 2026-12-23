@@ -1,0 +1,37 @@
+import { api } from "./api"
+
+/**
+ * An admin can switch to a customer or employee to see exactly what they see.
+ * The admin's own login is kept aside meanwhile. The server allows the switched
+ * session to read only, and ends it after one hour.
+ */
+const ADMIN_KEY = "admin_session"
+
+export const isSwitched = () => localStorage.getItem(ADMIN_KEY) !== null
+
+export const clearSession = () => {
+    localStorage.removeItem("token")
+    localStorage.removeItem("auth")
+    localStorage.removeItem(ADMIN_KEY)
+}
+
+export const switchToUser = async (userId: string) => {
+    const { data } = await api.post(`/switch-user/${encodeURIComponent(userId)}`)
+    const admin = { token: localStorage.getItem("token"), auth: localStorage.getItem("auth") }
+    localStorage.setItem(ADMIN_KEY, JSON.stringify(admin))
+    localStorage.setItem("token", data.token)
+    localStorage.setItem("auth", JSON.stringify({ userId: data.userId }))
+    // Full reload, so nothing cached for the admin stays on screen.
+    window.location.assign("/dashboard")
+}
+
+export const switchBack = () => {
+    const saved = localStorage.getItem(ADMIN_KEY)
+    clearSession()
+    if (saved) {
+        const admin = JSON.parse(saved)
+        localStorage.setItem("token", admin.token)
+        localStorage.setItem("auth", admin.auth)
+    }
+    window.location.assign("/all-users")
+}

@@ -13,7 +13,7 @@ export function useUsers() {
 
 export function GetSingleUser({ userId }: { userId: string }) {
   return useQuery({
-    queryKey: ["user"],
+    queryKey: ["user", userId],
     queryFn: () => UsersApi.getSingleUser({ userId }),
     staleTime: 1000 * 60,
   });

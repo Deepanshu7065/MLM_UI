@@ -2,11 +2,11 @@ import { NavList } from '@/components/Layout/NavList'
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_public')({
-  beforeLoad: () => {
-    const auth = localStorage.getItem("token") || "";
-    if (auth) {
-      throw redirect({ to: "/dashboard" });
-    }
+  beforeLoad: ({ location }) => {
+    // About, contact and the policy pages stay open to logged-in users.
+    if (!localStorage.getItem("token")) return;
+    if (location.pathname.startsWith("/home")) throw redirect({ to: "/dashboard" });
+    if (/^\/(services|courses)/.test(location.pathname)) throw redirect({ to: "/book-service" });
   },
   component: RouteComponent,
 })

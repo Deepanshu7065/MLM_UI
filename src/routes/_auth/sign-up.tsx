@@ -5,8 +5,9 @@ import { NavList } from '@/components/Layout/NavList'
 import { createUser } from '@/hooks/useUser'
 import { useTheme } from '@/theme/ThemeProvider'
 import { getThemeColor } from '@/theme/themeConfig'
-import { User, Mail, Phone, Lock, Hash, Zap, Loader2 } from 'lucide-react'
+import { User, Mail, Phone, Lock, Hash, Loader2 } from 'lucide-react'
 import { useState } from 'react'
+import { getBrandAccent } from '@/components/public/siteInfo'
 
 export const Route = createFileRoute('/_auth/sign-up')({
   beforeLoad: () => {
@@ -23,7 +24,7 @@ function SignUpPage() {
   const isDark = theme === 'dark'
   const [_, setApiError] = useState<string | null>(null)
 
-  const primaryColor = getThemeColor(theme, 'primary')
+  const primaryColor = getBrandAccent(theme)
   const bgColor = getThemeColor(theme, 'background')
   const panelBg = getThemeColor(theme, 'backgroundSecondary')
   const textColor = getThemeColor(theme, 'text')
@@ -49,7 +50,6 @@ function SignUpPage() {
   return (
     <div style={{ minHeight: '100vh', width: '100vw', display: 'flex', flexDirection: 'column', backgroundColor: bgColor, color: textColor, transition: 'all 0.3s ease' }}>
       <style>{`
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
         .responsive-container { display: flex; flex: 1; width: 100%; }
         .left-section { flex: 1.1; display: flex; position: relative; overflow: hidden; background: ${panelBg}; border-right: 1px solid ${borderColor}; }
         .right-section { flex: 1.3; display: flex; align-items: center; justify-content: center; padding: 2rem; background: ${bgColor}; }
@@ -85,11 +85,13 @@ function SignUpPage() {
         <div className="left-section">
           <div style={{ position: 'absolute', inset: 0, backgroundImage: `radial-gradient(${primaryColor}22 1px, transparent 1px)`, backgroundSize: '30px 30px' }} />
           <div style={{ margin: 'auto', textAlign: 'center', zIndex: 10 }}>
-            <div style={{ width: 70, height: 70, borderRadius: '20px', backgroundColor: primaryColor, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem', animation: 'float 5s infinite' }}>
-              <Zap size={35} color={btnText} fill={btnText} />
-            </div>
+            <img
+              src="/assets/dm-logo.webp"
+              alt="DM Advance Tech"
+              style={{ width: 'min(340px, 80%)', margin: '0 auto 1.5rem', borderRadius: '14px' }}
+            />
             <h1 className="title-h1">Join Us</h1>
-            <p className="sub-text">Create account to start earning.</p>
+            <p className="sub-text">Housekeeping, cleaning and manpower solutions.</p>
           </div>
         </div>
 

@@ -15,7 +15,9 @@ import {
 } from "lucide-react";
 import { useGetAllUser } from "@/hooks/useUser";
 import { useTheme } from "@/theme/ThemeProvider";
-import { themeColors } from "@/theme/themeConfig";
+import { themeColors } from "@/theme/brandTheme";
+import { SwitchUserButton } from "../Layout/SwitchUser";
+import "@/components/public/public.css";
 import type { INetworkNodeProps, IUser } from "@/hooks/types";
 
 /**
@@ -69,7 +71,7 @@ const NetworkNode: React.FC<INetworkNodeProps> = ({ user, treeMap, level }) => {
             style={{
                 marginTop: "1rem",
                 marginLeft: level === 0 ? "0" : "2rem",
-                borderLeft: level === 0 ? "none" : `2px solid ${isDark ? "#334155" : "#e2e8f0"}`,
+                borderLeft: level === 0 ? "none" : `2px solid ${isDark ? "#38312a" : "#dfddd8"}`,
                 paddingLeft: "1.5rem",
                 position: "relative",
             }}
@@ -83,7 +85,7 @@ const NetworkNode: React.FC<INetworkNodeProps> = ({ user, treeMap, level }) => {
                         top: "28px",
                         width: "20px",
                         height: "2px",
-                        backgroundColor: isDark ? "#334155" : "#e2e8f0",
+                        backgroundColor: isDark ? "#38312a" : "#dfddd8",
                     }}
                 />
             )}
@@ -91,10 +93,10 @@ const NetworkNode: React.FC<INetworkNodeProps> = ({ user, treeMap, level }) => {
             {/* Main Card */}
             <div
                 style={{
-                    backgroundColor: isDark ? (isAdmin ? "#1e1b4b" : c.card.dark) : "#ffffff",
+                    backgroundColor: isDark ? (isAdmin ? "#2b251e" : c.card.dark) : "#ffffff",
                     borderRadius: "1rem",
                     padding: "1.25rem",
-                    border: `1px solid ${isAdmin ? "#4338ca" : isDark ? "rgba(255,255,255,0.05)" : "#f1f5f9"}`,
+                    border: `1px solid ${isAdmin ? "#8f5400" : isDark ? "rgba(255,255,255,0.05)" : "#f4f4f2"}`,
                     boxShadow: isDark ? "none" : "0 4px 12px rgba(0,0,0,0.03)",
                     maxWidth: "650px",
                     position: "relative",
@@ -107,11 +109,11 @@ const NetworkNode: React.FC<INetworkNodeProps> = ({ user, treeMap, level }) => {
                             width: "44px",
                             height: "44px",
                             borderRadius: "12px",
-                            backgroundColor: isAdmin ? "#4338ca" : isDark ? "#0f172a" : "#f0f9ff",
+                            backgroundColor: isAdmin ? "#8f5400" : isDark ? "#1c1814" : "#f4f4f2",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
-                            color: isAdmin ? "#fff" : isDark ? c.primary.dark : "#3b82f6",
+                            color: isAdmin ? "#fff" : isDark ? c.primary.dark : c.primary.light,
                             fontWeight: "bold",
                             flexShrink: 0,
                         }}
@@ -137,6 +139,7 @@ const NetworkNode: React.FC<INetworkNodeProps> = ({ user, treeMap, level }) => {
                                     ADMIN
                                 </span>
                             )}
+                            {user.role === "employee" && <span className="pb-status good" style={{ textTransform: "none" }}>Employee</span>}
                         </div>
                         <p style={{ margin: 0, fontSize: "0.75rem", opacity: 0.5 }}>
                             ID: {user.userId} • Ref: {user.referalCode || "ROOT"}
@@ -165,7 +168,7 @@ const NetworkNode: React.FC<INetworkNodeProps> = ({ user, treeMap, level }) => {
                     style={{
                         marginTop: "12px",
                         paddingTop: "12px",
-                        borderTop: `1px solid ${isDark ? "rgba(255,255,255,0.05)" : "#f1f5f9"}`,
+                        borderTop: `1px solid ${isDark ? "rgba(255,255,255,0.05)" : "#f4f4f2"}`,
                         display: "grid",
                         gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
                         gap: "8px",
@@ -177,9 +180,14 @@ const NetworkNode: React.FC<INetworkNodeProps> = ({ user, treeMap, level }) => {
                     <DetailItem
                         icon={<Tag size={14} />}
                         text={`Level ${level}`}
-                        color={isAdmin ? "#ef4444" : isDark ? c.primary.dark : "#3b82f6"}
+                        color={isAdmin ? "#ef4444" : isDark ? c.primary.dark : c.primary.light}
                     />
                 </div>
+                {!isAdmin && (
+                    <div className="pb" style={{ marginTop: "0.9rem", background: "none", minHeight: 0 }}>
+                        <SwitchUserButton userId={user.userId} name={user.name} />
+                    </div>
+                )}
 
                 {/* Floating Team Size Badge */}
                 {children.length > 0 && (
@@ -251,7 +259,7 @@ const AllUsersNetwork: React.FC = () => {
     }
 
     return (
-        <div
+        <div className="pb"
             style={{
                 minHeight: "100vh",
                 backgroundColor: isDark ? c.background.dark : "#f9fafb",

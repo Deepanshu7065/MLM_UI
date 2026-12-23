@@ -7,8 +7,7 @@ import { CreditCard, Edit, Loader2, Calendar, Hash, Tag, ArrowDownCircle, ArrowU
 import { PaymentUIStore } from './payemntStore';
 import { UpdatePayment } from './updatePayment';
 
-import { useStore } from '@tanstack/react-store';
-import { userStore } from '@/store/user.store';
+import { useIsAdmin } from '../Courses/serviceUtils';
 import { useState } from 'react';
 import { UpdateWithdraw } from './UpdateWithdraw';
 
@@ -18,7 +17,7 @@ const PaymentHistory = () => {
   const { data, isLoading } = useGetPayment()
   const { data: withdrawData, isLoading: withdrawLoading } = useGetUserWithdrawQuery()
   const { theme } = useTheme();
-  const userDetails = useStore(userStore, (state) => state.user);
+  const isAdmin = useIsAdmin();
   const [activeTab, setActiveTab] = useState<Tab>("payments");
 
   const isDark = theme === "dark";
@@ -204,7 +203,7 @@ const PaymentHistory = () => {
                         <PaymentStatusBadge status={p.status} />
                       </div>
                     </div>
-                    {userDetails?.role === "admin" && (
+                    {isAdmin && (
                       <Edit
                         onClick={() => PaymentUIStore.openViewModal.open(p.id, p)}
                         size={18}

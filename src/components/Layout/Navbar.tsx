@@ -5,18 +5,18 @@ import { Link, useNavigate, useLocation } from "@tanstack/react-router";
 import {
   LogOut, Store, Sun, Moon, ChevronDown,
   Menu, X, ChevronRight, User, ShoppingBag, CreditCard,
-  CheckCircle2, Home, BookOpen, Phone, Users, Shield,
+  CheckCircle2, Home, SprayCan, ClipboardList, HardHat, Phone, Users, Shield,
   PlusCircle, ListOrdered, Ticket, BarChart3
 } from "lucide-react";
 import { useStore } from "@tanstack/react-store";
 import { CourseStore } from "../Courses/addCourseStore";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "@/theme/ThemeProvider";
-import { themeColors, getThemeColor } from "@/theme/themeConfig";
-import { userStore } from "@/store/user.store";
+import { themeColors, getThemeColor } from "@/theme/brandTheme";
+import { setUser, userStore } from "@/store/user.store";
+import { clearSession } from "@/lib/session";
+import { bookingMode, useBookingRole } from "@/hooks/booking";
 import { Button } from "../ui/button";
-import logo from "../../../public/assets/logo.png"
-import darkLogo from "../../../public/assets/darkLogo.png"
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -31,7 +31,8 @@ export function Navbar() {
   const adminRef = useRef<HTMLDivElement>(null);
 
   const { user: userDetails } = useStore(userStore, (state) => ({ user: state.user }));
-  const userAdmin = userDetails?.role === "admin";
+  const bookingRole = useBookingRole();
+  const userAdmin = bookingRole === "admin";
   const cart = useStore(CourseStore, (s) => s.cart);
   const isDark = theme === "dark";
   const getColor = (key: keyof typeof themeColors) => getThemeColor(theme, key);
@@ -59,26 +60,33 @@ export function Navbar() {
   const text = getColor("text");
   const border = getColor("border");
 
-  const mainLinks = [
+  const isEmployee = bookingRole === "employee";
+
+  const mainLinks = isEmployee ? [
+    { to: "/jobs", label: "My Jobs", icon: ClipboardList },
+    { to: "/mycontact", label: "Raise a ticket", icon: Phone },
+    { to: "/user-ticket", label: "View Ticket", icon: Ticket },
+  ] : [
     { to: "/", label: "Home", icon: Home },
-    { to: "/mycourses", label: "Courses", icon: BookOpen },
+    { to: "/book-service", label: "Book a Service", icon: SprayCan },
     { to: "/mycontact", label: "Raise a ticket", icon: Phone },
     { to: "/myusers", label: "My Users", icon: Users },
     { to: "/user-ticket", label: "View Ticket", icon: Ticket },
   ];
 
   const activityLinks = [
-    { to: "/orders", label: "My Orders", icon: ShoppingBag, desc: "Track your purchases" },
+    { to: "/orders", label: "My Bookings", icon: ShoppingBag, desc: "Services and invoices" },
     { to: "/payment-history", label: "Payment History", icon: CreditCard, desc: "All transactions" },
     { to: "/payment-success", label: "Payment Success", icon: CheckCircle2, desc: "Confirmed payments" },
   ];
 
   const adminLinks = [
     { to: "/admin-dashboard", label: "Dashboard", icon: BarChart3 },
-    { to: "/addcourses", label: "Add Courses", icon: PlusCircle },
+    { to: "/add-service", label: "Add Service", icon: PlusCircle },
     { to: "/payments", label: "Payments", icon: CreditCard },
     { to: "/all-users", label: "All Users", icon: Users },
-    { to: "/all-orders", label: "All Orders", icon: ListOrdered },
+    { to: "/all-orders", label: "All Bookings", icon: ListOrdered },
+    ...(bookingMode !== "off" ? [{ to: "/employees", label: "Employees", icon: HardHat }] : []),
     { to: "/admin-ticket", label: "Ticket", icon: Ticket },
     { to: "/withdrawal-history", label: "Withdrawal History", icon: CheckCircle2 },
   ];
@@ -86,8 +94,8 @@ export function Navbar() {
   const isActivityActive = activityLinks.some(l => location.pathname === l.to);
 
   const handleLogOut = () => {
-    localStorage.removeItem("auth");
-    localStorage.removeItem("token");
+    clearSession();
+    setUser(null);
     CourseStore.setState(() => ({ cart: [] }));
     queryClient.clear();
     navigate({ to: "/sign-in" });
@@ -108,10 +116,10 @@ export function Navbar() {
           width: 100%; max-width: 94rem; margin: 0 auto;
           padding: 0 1.5rem; display: flex; align-items: center;
           justify-content: space-between; gap: 1rem;
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'Figtree', system-ui, sans-serif;
         }
 
-        .logo-font { font-family: 'Syne', sans-serif; }
+        .logo-font { font-family: 'Outfit', system-ui, sans-serif; }
 
         .desktop-links { display: flex; align-items: center; gap: 0.25rem; }
         .mobile-btn-show { display: none !important; }
@@ -150,7 +158,7 @@ export function Navbar() {
           display: flex; align-items: center; gap: 0.4rem;
           padding: 0.45rem 0.85rem; border-radius: 8px;
           font-size: 0.83rem; font-weight: 600; cursor: pointer;
-          border: none; background: none; font-family: 'DM Sans', sans-serif;
+          border: none; background: none; font-family: 'Figtree', system-ui, sans-serif;
           transition: all 0.18s ease; white-space: nowrap;
         }
         .dropdown-trigger:hover { background: ${isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)"}; }
@@ -160,8 +168,8 @@ export function Navbar() {
 
         .dropdown-panel {
           position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
-          background: ${isDark ? "#0f172a" : "#fff"};
-          border: 1px solid ${isDark ? "#1e293b" : "#e2e8f0"};
+          background: ${isDark ? "#1c1814" : "#fff"};
+          border: 1px solid ${isDark ? "#211c17" : "#dfddd8"};
           border-radius: 16px; padding: 0.5rem;
           box-shadow: 0 20px 40px ${isDark ? "rgba(0,0,0,0.5)" : "rgba(0,0,0,0.12)"};
           animation: dropIn 0.18s ease; z-index: 100;
@@ -178,7 +186,7 @@ export function Navbar() {
           text-decoration: none; transition: background 0.15s ease;
           color: ${text};
         }
-        .drop-item:hover { background: ${isDark ? "rgba(255,255,255,0.06)" : "#f8fafc"}; }
+        .drop-item:hover { background: ${isDark ? "rgba(255,255,255,0.06)" : "#f7f6f4"}; }
         .drop-item.active { background: ${isDark ? "rgba(255,255,255,0.06)" : `${primary}10`}; }
         .drop-item-icon {
           width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
@@ -190,7 +198,7 @@ export function Navbar() {
           display: flex; align-items: center; gap: 0.4rem;
           padding: 0.45rem 1rem; border-radius: 8px; border: none;
           font-size: 0.83rem; font-weight: 800; cursor: pointer;
-          font-family: 'Syne', sans-serif; letter-spacing: 0.5px;
+          font-family: 'Outfit', system-ui, sans-serif; letter-spacing: 0.5px;
           transition: all 0.18s ease;
           background: ${primary}; color: ${isDark ? "#000" : "#fff"};
         }
@@ -219,15 +227,15 @@ export function Navbar() {
         /* Mobile Overlay */
         .mob-overlay {
           position: fixed; inset: 0; z-index: 9999;
-          background: ${isDark ? "#020617" : "#f8fafc"};
+          background: ${isDark ? "#14110e" : "#f7f6f4"};
           display: flex; flex-direction: column;
-          font-family: 'DM Sans', sans-serif;
+          font-family: 'Figtree', system-ui, sans-serif;
         }
 
         .mob-header {
           display: flex; align-items: center; justify-content: space-between;
           padding: 1.25rem 1.5rem;
-          border-bottom: 1px solid ${isDark ? "rgba(255,255,255,0.07)" : "#e2e8f0"};
+          border-bottom: 1px solid ${isDark ? "rgba(255,255,255,0.07)" : "#dfddd8"};
           flex-shrink: 0;
         }
 
@@ -236,12 +244,12 @@ export function Navbar() {
         .mob-section-label {
           font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px;
           text-transform: uppercase; margin-bottom: 0.6rem; margin-top: 1.25rem;
-          font-family: 'Syne', sans-serif;
+          font-family: 'Outfit', system-ui, sans-serif;
         }
 
         .mob-card {
           background: ${isDark ? "rgba(255,255,255,0.03)" : "#fff"};
-          border: 1px solid ${isDark ? "rgba(255,255,255,0.07)" : "#e2e8f0"};
+          border: 1px solid ${isDark ? "rgba(255,255,255,0.07)" : "#dfddd8"};
           border-radius: 14px; overflow: hidden;
         }
 
@@ -249,11 +257,11 @@ export function Navbar() {
           display: flex; align-items: center; gap: 0.85rem;
           padding: 1rem 1.1rem; text-decoration: none;
           color: ${text}; font-weight: 600; font-size: 0.9rem;
-          border-bottom: 1px solid ${isDark ? "rgba(255,255,255,0.04)" : "#f1f5f9"};
+          border-bottom: 1px solid ${isDark ? "rgba(255,255,255,0.04)" : "#f4f4f2"};
           transition: background 0.15s;
         }
         .mob-row:last-child { border-bottom: none; }
-        .mob-row:hover { background: ${isDark ? "rgba(255,255,255,0.04)" : "#f8fafc"}; }
+        .mob-row:hover { background: ${isDark ? "rgba(255,255,255,0.04)" : "#f7f6f4"}; }
         .mob-row.active { color: ${primary}; }
 
         .mob-row-icon {
@@ -265,7 +273,7 @@ export function Navbar() {
           margin: 0 1.5rem 1.5rem; padding: 1rem 1.5rem;
           border-radius: 14px; border: none; cursor: pointer;
           display: flex; align-items: center; justify-content: center; gap: 0.7rem;
-          font-weight: 800; font-size: 0.95rem; font-family: 'DM Sans', sans-serif;
+          font-weight: 800; font-size: 0.95rem; font-family: 'Figtree', system-ui, sans-serif;
           background: rgba(239,68,68,0.08); color: #ef4444;
           transition: background 0.2s;
         }
@@ -294,11 +302,9 @@ export function Navbar() {
             letterSpacing: "-0.5px"
           }}>
             <img
-              src={isDark ? darkLogo : logo}
-              alt="logo"
-              style={{ width: 168, height: 98, marginRight: "4px" }}
-              loading="lazy"
-              decoding="async"
+              src="/assets/dm-logo.webp"
+              alt="DM Advance Tech"
+              style={{ width: 148, height: 46, borderRadius: 8 }}
             />
           </span>
         </div>
@@ -308,12 +314,13 @@ export function Navbar() {
           className="user-id-pill"
           style={{
             alignItems: "center",
-            gap: "8px",
-            padding: "8px 14px",
+            gap: "6px",
+            whiteSpace: "nowrap",
+            padding: "8px 12px",
             borderRadius: "999px",
             fontSize: "0.78rem",
             fontWeight: 700,
-            letterSpacing: "0.08em",
+            letterSpacing: "0.02em",
             textTransform: "uppercase",
             background:
               theme === "dark"
@@ -321,8 +328,8 @@ export function Navbar() {
                 : "rgba(15,23,42,0.06)",
             color:
               theme === "dark"
-                ? "#e2e8f0"
-                : "#334155",
+                ? "#dfddd8"
+                : "#38312a",
             border:
               theme === "dark"
                 ? "1px solid rgba(148,163,184,.25)"
@@ -374,7 +381,7 @@ export function Navbar() {
             })}
 
             {/* ── My Activity Dropdown ── */}
-            <div className="dropdown-wrap" ref={activityRef}>
+            {!isEmployee && <div className="dropdown-wrap" ref={activityRef}>
               <Button
                 className={`dropdown-trigger ${isActivityActive ? "active" : ""} ${isActivityOpen ? "open" : ""}`}
                 style={{ color: isActivityActive ? primary : getColor("navLink") }}
@@ -393,7 +400,7 @@ export function Navbar() {
                       <Link key={to} to={to} className={`drop-item ${isActive ? "active" : ""}`}
                         onClick={() => setIsActivityOpen(false)}>
                         <div className="drop-item-icon"
-                          style={{ background: isActive ? `${primary}20` : (isDark ? "rgba(255,255,255,0.05)" : "#f1f5f9") }}>
+                          style={{ background: isActive ? `${primary}20` : (isDark ? "rgba(255,255,255,0.05)" : "#f4f4f2") }}>
                           <Icon size={15} color={isActive ? primary : getColor("navLink")} />
                         </div>
                         <div>
@@ -407,7 +414,7 @@ export function Navbar() {
                   })}
                 </div>
               )}
-            </div>
+            </div>}
 
             {/* ── Admin Dropdown ── */}
             {userAdmin && (
@@ -429,7 +436,7 @@ export function Navbar() {
                         <Link key={to} to={to} className={`drop-item ${isActive ? "active" : ""}`}
                           onClick={() => setIsAdminOpen(false)}>
                           <div className="drop-item-icon"
-                            style={{ background: isActive ? `${primary}20` : (isDark ? "rgba(255,255,255,0.05)" : "#f1f5f9") }}>
+                            style={{ background: isActive ? `${primary}20` : (isDark ? "rgba(255,255,255,0.05)" : "#f4f4f2") }}>
                             <Icon size={15} color={isActive ? primary : getColor("navLink")} />
                           </div>
                           <span style={{ fontSize: "0.82rem", fontWeight: 700, color: isActive ? primary : text }}>
@@ -449,10 +456,10 @@ export function Navbar() {
             <div className="nav-divider desktop-links" />
 
             {/* Cart */}
-            <Button className="icon-btn" onClick={() => navigate({ to: "/cart" })} style={{ position: "relative" }}>
+            {!isEmployee && <Button className="icon-btn" aria-label="Cart" onClick={() => navigate({ to: "/cart" })} style={{ position: "relative" }}>
               <Store size={18} color={primary} />
               {cart.length > 0 && <span className="cart-badge">{cart.length}</span>}
-            </Button>
+            </Button>}
 
             {/* Theme */}
             <Button className="icon-btn" onClick={toggleTheme}>
@@ -464,7 +471,7 @@ export function Navbar() {
               style={{
                 height: "38px", padding: "0 1rem", fontSize: "0.83rem", fontWeight: 700,
                 color: "#ef4444", border: "1.5px solid rgba(239,68,68,0.2)", borderRadius: "10px",
-                background: "none", cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
+                background: "none", cursor: "pointer", fontFamily: "'Figtree', system-ui, sans-serif",
                 transition: "all 0.15s", whiteSpace: "nowrap",
               }}
               onMouseEnter={e => (e.currentTarget.style.background = "rgba(239,68,68,0.08)")}
@@ -512,7 +519,7 @@ export function Navbar() {
                   display: "flex", alignItems: "center", gap: "5px",
                   fontSize: "0.7rem", marginTop: "2px",
                 }}>
-                  <span style={{ opacity: 0.45 }}>{userDetails?.role || "member"}</span>
+                  <span style={{ opacity: 0.45 }}>{{ admin: "Admin", employee: "Employee", user: "Customer" }[bookingRole]}</span>
                   <span style={{ opacity: 0.25 }}>•</span>
                   <span style={{
                     display: "inline-flex", alignItems: "center", gap: "4px",
@@ -557,7 +564,7 @@ export function Navbar() {
                 return (
                   <Link key={to} to={to} className={`mob-row ${isActive ? "active" : ""}`}>
                     <div className="mob-row-icon"
-                      style={{ background: isActive ? `${primary}20` : (isDark ? "rgba(255,255,255,0.05)" : "#f1f5f9") }}>
+                      style={{ background: isActive ? `${primary}20` : (isDark ? "rgba(255,255,255,0.05)" : "#f4f4f2") }}>
                       <Icon size={16} color={isActive ? primary : getColor("navLink")} />
                     </div>
                     <span>{label}</span>
@@ -568,6 +575,7 @@ export function Navbar() {
             </div>
 
             {/* My Activity Group */}
+            {!isEmployee && <>
             <p className="mob-section-label" style={{ color: primary }}>My Activity</p>
             <div className="mob-card">
               {activityLinks.map(({ to, label, icon: Icon, desc }) => {
@@ -575,7 +583,7 @@ export function Navbar() {
                 return (
                   <Link key={to} to={to} className={`mob-row ${isActive ? "active" : ""}`}>
                     <div className="mob-row-icon"
-                      style={{ background: isActive ? `${primary}20` : (isDark ? "rgba(255,255,255,0.05)" : "#f1f5f9") }}>
+                      style={{ background: isActive ? `${primary}20` : (isDark ? "rgba(255,255,255,0.05)" : "#f4f4f2") }}>
                       <Icon size={16} color={isActive ? primary : getColor("navLink")} />
                     </div>
                     <div style={{ flex: 1 }}>
@@ -587,6 +595,7 @@ export function Navbar() {
                 );
               })}
             </div>
+            </>}
 
             {/* Admin */}
             {userAdmin && (
@@ -599,7 +608,7 @@ export function Navbar() {
                       <Link key={to} to={to} className={`mob-row ${isActive ? "active" : ""}`}
                         style={{ color: isActive ? "#ef4444" : text }}>
                         <div className="mob-row-icon"
-                          style={{ background: isActive ? "rgba(239,68,68,0.12)" : (isDark ? "rgba(255,255,255,0.05)" : "#f1f5f9") }}>
+                          style={{ background: isActive ? "rgba(239,68,68,0.12)" : (isDark ? "rgba(255,255,255,0.05)" : "#f4f4f2") }}>
                           <Icon size={16} color={isActive ? "#ef4444" : getColor("navLink")} />
                         </div>
                         <span>{label}</span>

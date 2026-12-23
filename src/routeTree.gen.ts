@@ -24,10 +24,13 @@ import { Route as ProtectedUsersRouteImport } from './routes/_protected/users'
 import { Route as ProtectedUserTicketRouteImport } from './routes/_protected/user-ticket'
 import { Route as ProtectedPaymentsRouteImport } from './routes/_protected/payments'
 import { Route as ProtectedPaymentSuccessRouteImport } from './routes/_protected/payment-success'
+import { Route as ProtectedPaymentStatusRouteImport } from './routes/_protected/payment-status'
 import { Route as ProtectedPaymentHistoryRouteImport } from './routes/_protected/payment-history'
 import { Route as ProtectedOrdersRouteImport } from './routes/_protected/orders'
 import { Route as ProtectedMyusersRouteImport } from './routes/_protected/myusers'
 import { Route as ProtectedMycontactRouteImport } from './routes/_protected/mycontact'
+import { Route as ProtectedJobsRouteImport } from './routes/_protected/jobs'
+import { Route as ProtectedEmployeesRouteImport } from './routes/_protected/employees'
 import { Route as ProtectedDashboardRouteImport } from './routes/_protected/dashboard'
 import { Route as ProtectedCheckoutRouteImport } from './routes/_protected/checkout'
 import { Route as ProtectedCartRouteImport } from './routes/_protected/cart'
@@ -36,12 +39,18 @@ import { Route as ProtectedAllOrdersRouteImport } from './routes/_protected/all-
 import { Route as ProtectedAdminTicketRouteImport } from './routes/_protected/admin-ticket'
 import { Route as ProtectedAdminDashboardRouteImport } from './routes/_protected/admin-dashboard'
 import { Route as ProtectedAddcoursesRouteImport } from './routes/_protected/addcourses'
+import { Route as ProtectedAddServiceRouteImport } from './routes/_protected/add-service'
 import { Route as AuthSignUpRouteImport } from './routes/_auth/sign-up'
 import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
+import { Route as PublicServicesIndexRouteImport } from './routes/_public/services/index'
 import { Route as PublicCoursesIndexRouteImport } from './routes/_public/courses/index'
 import { Route as ProtectedMycoursesIndexRouteImport } from './routes/_protected/mycourses/index'
+import { Route as ProtectedBookServiceIndexRouteImport } from './routes/_protected/book-service/index'
+import { Route as PublicServicesIdRouteImport } from './routes/_public/services/$id'
 import { Route as PublicCoursesIdRouteImport } from './routes/_public/courses/$id'
 import { Route as ProtectedMycoursesIdRouteImport } from './routes/_protected/mycourses/$id'
+import { Route as ProtectedBookingOrderIdRouteImport } from './routes/_protected/booking/$orderId'
+import { Route as ProtectedBookServiceIdRouteImport } from './routes/_protected/book-service/$id'
 
 const PublicRoute = PublicRouteImport.update({
   id: '/_public',
@@ -116,6 +125,11 @@ const ProtectedPaymentSuccessRoute = ProtectedPaymentSuccessRouteImport.update({
   path: '/payment-success',
   getParentRoute: () => ProtectedRoute,
 } as any)
+const ProtectedPaymentStatusRoute = ProtectedPaymentStatusRouteImport.update({
+  id: '/payment-status',
+  path: '/payment-status',
+  getParentRoute: () => ProtectedRoute,
+} as any)
 const ProtectedPaymentHistoryRoute = ProtectedPaymentHistoryRouteImport.update({
   id: '/payment-history',
   path: '/payment-history',
@@ -134,6 +148,16 @@ const ProtectedMyusersRoute = ProtectedMyusersRouteImport.update({
 const ProtectedMycontactRoute = ProtectedMycontactRouteImport.update({
   id: '/mycontact',
   path: '/mycontact',
+  getParentRoute: () => ProtectedRoute,
+} as any)
+const ProtectedJobsRoute = ProtectedJobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
+  getParentRoute: () => ProtectedRoute,
+} as any)
+const ProtectedEmployeesRoute = ProtectedEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
   getParentRoute: () => ProtectedRoute,
 } as any)
 const ProtectedDashboardRoute = ProtectedDashboardRouteImport.update({
@@ -176,6 +200,11 @@ const ProtectedAddcoursesRoute = ProtectedAddcoursesRouteImport.update({
   path: '/addcourses',
   getParentRoute: () => ProtectedRoute,
 } as any)
+const ProtectedAddServiceRoute = ProtectedAddServiceRouteImport.update({
+  id: '/add-service',
+  path: '/add-service',
+  getParentRoute: () => ProtectedRoute,
+} as any)
 const AuthSignUpRoute = AuthSignUpRouteImport.update({
   id: '/sign-up',
   path: '/sign-up',
@@ -185,6 +214,11 @@ const AuthSignInRoute = AuthSignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
   getParentRoute: () => AuthRoute,
+} as any)
+const PublicServicesIndexRoute = PublicServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => PublicRoute,
 } as any)
 const PublicCoursesIndexRoute = PublicCoursesIndexRouteImport.update({
   id: '/courses/',
@@ -196,6 +230,17 @@ const ProtectedMycoursesIndexRoute = ProtectedMycoursesIndexRouteImport.update({
   path: '/mycourses/',
   getParentRoute: () => ProtectedRoute,
 } as any)
+const ProtectedBookServiceIndexRoute =
+  ProtectedBookServiceIndexRouteImport.update({
+    id: '/book-service/',
+    path: '/book-service/',
+    getParentRoute: () => ProtectedRoute,
+  } as any)
+const PublicServicesIdRoute = PublicServicesIdRouteImport.update({
+  id: '/services/$id',
+  path: '/services/$id',
+  getParentRoute: () => PublicRoute,
+} as any)
 const PublicCoursesIdRoute = PublicCoursesIdRouteImport.update({
   id: '/courses/$id',
   path: '/courses/$id',
@@ -206,11 +251,22 @@ const ProtectedMycoursesIdRoute = ProtectedMycoursesIdRouteImport.update({
   path: '/mycourses/$id',
   getParentRoute: () => ProtectedRoute,
 } as any)
+const ProtectedBookingOrderIdRoute = ProtectedBookingOrderIdRouteImport.update({
+  id: '/booking/$orderId',
+  path: '/booking/$orderId',
+  getParentRoute: () => ProtectedRoute,
+} as any)
+const ProtectedBookServiceIdRoute = ProtectedBookServiceIdRouteImport.update({
+  id: '/book-service/$id',
+  path: '/book-service/$id',
+  getParentRoute: () => ProtectedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
+  '/add-service': typeof ProtectedAddServiceRoute
   '/addcourses': typeof ProtectedAddcoursesRoute
   '/admin-dashboard': typeof ProtectedAdminDashboardRoute
   '/admin-ticket': typeof ProtectedAdminTicketRoute
@@ -219,10 +275,13 @@ export interface FileRoutesByFullPath {
   '/cart': typeof ProtectedCartRoute
   '/checkout': typeof ProtectedCheckoutRoute
   '/dashboard': typeof ProtectedDashboardRoute
+  '/employees': typeof ProtectedEmployeesRoute
+  '/jobs': typeof ProtectedJobsRoute
   '/mycontact': typeof ProtectedMycontactRoute
   '/myusers': typeof ProtectedMyusersRoute
   '/orders': typeof ProtectedOrdersRoute
   '/payment-history': typeof ProtectedPaymentHistoryRoute
+  '/payment-status': typeof ProtectedPaymentStatusRoute
   '/payment-success': typeof ProtectedPaymentSuccessRoute
   '/payments': typeof ProtectedPaymentsRoute
   '/user-ticket': typeof ProtectedUserTicketRoute
@@ -234,15 +293,21 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PublicPrivacyPolicyRoute
   '/refund-policy': typeof PublicRefundPolicyRoute
   '/terms': typeof PublicTermsRoute
+  '/book-service/$id': typeof ProtectedBookServiceIdRoute
+  '/booking/$orderId': typeof ProtectedBookingOrderIdRoute
   '/mycourses/$id': typeof ProtectedMycoursesIdRoute
   '/courses/$id': typeof PublicCoursesIdRoute
+  '/services/$id': typeof PublicServicesIdRoute
+  '/book-service': typeof ProtectedBookServiceIndexRoute
   '/mycourses': typeof ProtectedMycoursesIndexRoute
   '/courses': typeof PublicCoursesIndexRoute
+  '/services': typeof PublicServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
+  '/add-service': typeof ProtectedAddServiceRoute
   '/addcourses': typeof ProtectedAddcoursesRoute
   '/admin-dashboard': typeof ProtectedAdminDashboardRoute
   '/admin-ticket': typeof ProtectedAdminTicketRoute
@@ -251,10 +316,13 @@ export interface FileRoutesByTo {
   '/cart': typeof ProtectedCartRoute
   '/checkout': typeof ProtectedCheckoutRoute
   '/dashboard': typeof ProtectedDashboardRoute
+  '/employees': typeof ProtectedEmployeesRoute
+  '/jobs': typeof ProtectedJobsRoute
   '/mycontact': typeof ProtectedMycontactRoute
   '/myusers': typeof ProtectedMyusersRoute
   '/orders': typeof ProtectedOrdersRoute
   '/payment-history': typeof ProtectedPaymentHistoryRoute
+  '/payment-status': typeof ProtectedPaymentStatusRoute
   '/payment-success': typeof ProtectedPaymentSuccessRoute
   '/payments': typeof ProtectedPaymentsRoute
   '/user-ticket': typeof ProtectedUserTicketRoute
@@ -266,10 +334,15 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PublicPrivacyPolicyRoute
   '/refund-policy': typeof PublicRefundPolicyRoute
   '/terms': typeof PublicTermsRoute
+  '/book-service/$id': typeof ProtectedBookServiceIdRoute
+  '/booking/$orderId': typeof ProtectedBookingOrderIdRoute
   '/mycourses/$id': typeof ProtectedMycoursesIdRoute
   '/courses/$id': typeof PublicCoursesIdRoute
+  '/services/$id': typeof PublicServicesIdRoute
+  '/book-service': typeof ProtectedBookServiceIndexRoute
   '/mycourses': typeof ProtectedMycoursesIndexRoute
   '/courses': typeof PublicCoursesIndexRoute
+  '/services': typeof PublicServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -279,6 +352,7 @@ export interface FileRoutesById {
   '/_public': typeof PublicRouteWithChildren
   '/_auth/sign-in': typeof AuthSignInRoute
   '/_auth/sign-up': typeof AuthSignUpRoute
+  '/_protected/add-service': typeof ProtectedAddServiceRoute
   '/_protected/addcourses': typeof ProtectedAddcoursesRoute
   '/_protected/admin-dashboard': typeof ProtectedAdminDashboardRoute
   '/_protected/admin-ticket': typeof ProtectedAdminTicketRoute
@@ -287,10 +361,13 @@ export interface FileRoutesById {
   '/_protected/cart': typeof ProtectedCartRoute
   '/_protected/checkout': typeof ProtectedCheckoutRoute
   '/_protected/dashboard': typeof ProtectedDashboardRoute
+  '/_protected/employees': typeof ProtectedEmployeesRoute
+  '/_protected/jobs': typeof ProtectedJobsRoute
   '/_protected/mycontact': typeof ProtectedMycontactRoute
   '/_protected/myusers': typeof ProtectedMyusersRoute
   '/_protected/orders': typeof ProtectedOrdersRoute
   '/_protected/payment-history': typeof ProtectedPaymentHistoryRoute
+  '/_protected/payment-status': typeof ProtectedPaymentStatusRoute
   '/_protected/payment-success': typeof ProtectedPaymentSuccessRoute
   '/_protected/payments': typeof ProtectedPaymentsRoute
   '/_protected/user-ticket': typeof ProtectedUserTicketRoute
@@ -302,10 +379,15 @@ export interface FileRoutesById {
   '/_public/privacy-policy': typeof PublicPrivacyPolicyRoute
   '/_public/refund-policy': typeof PublicRefundPolicyRoute
   '/_public/terms': typeof PublicTermsRoute
+  '/_protected/book-service/$id': typeof ProtectedBookServiceIdRoute
+  '/_protected/booking/$orderId': typeof ProtectedBookingOrderIdRoute
   '/_protected/mycourses/$id': typeof ProtectedMycoursesIdRoute
   '/_public/courses/$id': typeof PublicCoursesIdRoute
+  '/_public/services/$id': typeof PublicServicesIdRoute
+  '/_protected/book-service/': typeof ProtectedBookServiceIndexRoute
   '/_protected/mycourses/': typeof ProtectedMycoursesIndexRoute
   '/_public/courses/': typeof PublicCoursesIndexRoute
+  '/_public/services/': typeof PublicServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -313,6 +395,7 @@ export interface FileRouteTypes {
     | '/'
     | '/sign-in'
     | '/sign-up'
+    | '/add-service'
     | '/addcourses'
     | '/admin-dashboard'
     | '/admin-ticket'
@@ -321,10 +404,13 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/dashboard'
+    | '/employees'
+    | '/jobs'
     | '/mycontact'
     | '/myusers'
     | '/orders'
     | '/payment-history'
+    | '/payment-status'
     | '/payment-success'
     | '/payments'
     | '/user-ticket'
@@ -336,15 +422,21 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/refund-policy'
     | '/terms'
+    | '/book-service/$id'
+    | '/booking/$orderId'
     | '/mycourses/$id'
     | '/courses/$id'
+    | '/services/$id'
+    | '/book-service'
     | '/mycourses'
     | '/courses'
+    | '/services'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/sign-in'
     | '/sign-up'
+    | '/add-service'
     | '/addcourses'
     | '/admin-dashboard'
     | '/admin-ticket'
@@ -353,10 +445,13 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/dashboard'
+    | '/employees'
+    | '/jobs'
     | '/mycontact'
     | '/myusers'
     | '/orders'
     | '/payment-history'
+    | '/payment-status'
     | '/payment-success'
     | '/payments'
     | '/user-ticket'
@@ -368,10 +463,15 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/refund-policy'
     | '/terms'
+    | '/book-service/$id'
+    | '/booking/$orderId'
     | '/mycourses/$id'
     | '/courses/$id'
+    | '/services/$id'
+    | '/book-service'
     | '/mycourses'
     | '/courses'
+    | '/services'
   id:
     | '__root__'
     | '/'
@@ -380,6 +480,7 @@ export interface FileRouteTypes {
     | '/_public'
     | '/_auth/sign-in'
     | '/_auth/sign-up'
+    | '/_protected/add-service'
     | '/_protected/addcourses'
     | '/_protected/admin-dashboard'
     | '/_protected/admin-ticket'
@@ -388,10 +489,13 @@ export interface FileRouteTypes {
     | '/_protected/cart'
     | '/_protected/checkout'
     | '/_protected/dashboard'
+    | '/_protected/employees'
+    | '/_protected/jobs'
     | '/_protected/mycontact'
     | '/_protected/myusers'
     | '/_protected/orders'
     | '/_protected/payment-history'
+    | '/_protected/payment-status'
     | '/_protected/payment-success'
     | '/_protected/payments'
     | '/_protected/user-ticket'
@@ -403,10 +507,15 @@ export interface FileRouteTypes {
     | '/_public/privacy-policy'
     | '/_public/refund-policy'
     | '/_public/terms'
+    | '/_protected/book-service/$id'
+    | '/_protected/booking/$orderId'
     | '/_protected/mycourses/$id'
     | '/_public/courses/$id'
+    | '/_public/services/$id'
+    | '/_protected/book-service/'
     | '/_protected/mycourses/'
     | '/_public/courses/'
+    | '/_public/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -523,6 +632,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedPaymentSuccessRouteImport
       parentRoute: typeof ProtectedRoute
     }
+    '/_protected/payment-status': {
+      id: '/_protected/payment-status'
+      path: '/payment-status'
+      fullPath: '/payment-status'
+      preLoaderRoute: typeof ProtectedPaymentStatusRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
     '/_protected/payment-history': {
       id: '/_protected/payment-history'
       path: '/payment-history'
@@ -549,6 +665,20 @@ declare module '@tanstack/react-router' {
       path: '/mycontact'
       fullPath: '/mycontact'
       preLoaderRoute: typeof ProtectedMycontactRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/jobs': {
+      id: '/_protected/jobs'
+      path: '/jobs'
+      fullPath: '/jobs'
+      preLoaderRoute: typeof ProtectedJobsRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/employees': {
+      id: '/_protected/employees'
+      path: '/employees'
+      fullPath: '/employees'
+      preLoaderRoute: typeof ProtectedEmployeesRouteImport
       parentRoute: typeof ProtectedRoute
     }
     '/_protected/dashboard': {
@@ -607,6 +737,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedAddcoursesRouteImport
       parentRoute: typeof ProtectedRoute
     }
+    '/_protected/add-service': {
+      id: '/_protected/add-service'
+      path: '/add-service'
+      fullPath: '/add-service'
+      preLoaderRoute: typeof ProtectedAddServiceRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
     '/_auth/sign-up': {
       id: '/_auth/sign-up'
       path: '/sign-up'
@@ -620,6 +757,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/sign-in'
       preLoaderRoute: typeof AuthSignInRouteImport
       parentRoute: typeof AuthRoute
+    }
+    '/_public/services/': {
+      id: '/_public/services/'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof PublicServicesIndexRouteImport
+      parentRoute: typeof PublicRoute
     }
     '/_public/courses/': {
       id: '/_public/courses/'
@@ -635,6 +779,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedMycoursesIndexRouteImport
       parentRoute: typeof ProtectedRoute
     }
+    '/_protected/book-service/': {
+      id: '/_protected/book-service/'
+      path: '/book-service'
+      fullPath: '/book-service'
+      preLoaderRoute: typeof ProtectedBookServiceIndexRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_public/services/$id': {
+      id: '/_public/services/$id'
+      path: '/services/$id'
+      fullPath: '/services/$id'
+      preLoaderRoute: typeof PublicServicesIdRouteImport
+      parentRoute: typeof PublicRoute
+    }
     '/_public/courses/$id': {
       id: '/_public/courses/$id'
       path: '/courses/$id'
@@ -647,6 +805,20 @@ declare module '@tanstack/react-router' {
       path: '/mycourses/$id'
       fullPath: '/mycourses/$id'
       preLoaderRoute: typeof ProtectedMycoursesIdRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/booking/$orderId': {
+      id: '/_protected/booking/$orderId'
+      path: '/booking/$orderId'
+      fullPath: '/booking/$orderId'
+      preLoaderRoute: typeof ProtectedBookingOrderIdRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/book-service/$id': {
+      id: '/_protected/book-service/$id'
+      path: '/book-service/$id'
+      fullPath: '/book-service/$id'
+      preLoaderRoute: typeof ProtectedBookServiceIdRouteImport
       parentRoute: typeof ProtectedRoute
     }
   }
@@ -665,6 +837,7 @@ const AuthRouteChildren: AuthRouteChildren = {
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface ProtectedRouteChildren {
+  ProtectedAddServiceRoute: typeof ProtectedAddServiceRoute
   ProtectedAddcoursesRoute: typeof ProtectedAddcoursesRoute
   ProtectedAdminDashboardRoute: typeof ProtectedAdminDashboardRoute
   ProtectedAdminTicketRoute: typeof ProtectedAdminTicketRoute
@@ -673,20 +846,27 @@ interface ProtectedRouteChildren {
   ProtectedCartRoute: typeof ProtectedCartRoute
   ProtectedCheckoutRoute: typeof ProtectedCheckoutRoute
   ProtectedDashboardRoute: typeof ProtectedDashboardRoute
+  ProtectedEmployeesRoute: typeof ProtectedEmployeesRoute
+  ProtectedJobsRoute: typeof ProtectedJobsRoute
   ProtectedMycontactRoute: typeof ProtectedMycontactRoute
   ProtectedMyusersRoute: typeof ProtectedMyusersRoute
   ProtectedOrdersRoute: typeof ProtectedOrdersRoute
   ProtectedPaymentHistoryRoute: typeof ProtectedPaymentHistoryRoute
+  ProtectedPaymentStatusRoute: typeof ProtectedPaymentStatusRoute
   ProtectedPaymentSuccessRoute: typeof ProtectedPaymentSuccessRoute
   ProtectedPaymentsRoute: typeof ProtectedPaymentsRoute
   ProtectedUserTicketRoute: typeof ProtectedUserTicketRoute
   ProtectedUsersRoute: typeof ProtectedUsersRoute
   ProtectedWithdrawalHistoryRoute: typeof ProtectedWithdrawalHistoryRoute
+  ProtectedBookServiceIdRoute: typeof ProtectedBookServiceIdRoute
+  ProtectedBookingOrderIdRoute: typeof ProtectedBookingOrderIdRoute
   ProtectedMycoursesIdRoute: typeof ProtectedMycoursesIdRoute
+  ProtectedBookServiceIndexRoute: typeof ProtectedBookServiceIndexRoute
   ProtectedMycoursesIndexRoute: typeof ProtectedMycoursesIndexRoute
 }
 
 const ProtectedRouteChildren: ProtectedRouteChildren = {
+  ProtectedAddServiceRoute: ProtectedAddServiceRoute,
   ProtectedAddcoursesRoute: ProtectedAddcoursesRoute,
   ProtectedAdminDashboardRoute: ProtectedAdminDashboardRoute,
   ProtectedAdminTicketRoute: ProtectedAdminTicketRoute,
@@ -695,16 +875,22 @@ const ProtectedRouteChildren: ProtectedRouteChildren = {
   ProtectedCartRoute: ProtectedCartRoute,
   ProtectedCheckoutRoute: ProtectedCheckoutRoute,
   ProtectedDashboardRoute: ProtectedDashboardRoute,
+  ProtectedEmployeesRoute: ProtectedEmployeesRoute,
+  ProtectedJobsRoute: ProtectedJobsRoute,
   ProtectedMycontactRoute: ProtectedMycontactRoute,
   ProtectedMyusersRoute: ProtectedMyusersRoute,
   ProtectedOrdersRoute: ProtectedOrdersRoute,
   ProtectedPaymentHistoryRoute: ProtectedPaymentHistoryRoute,
+  ProtectedPaymentStatusRoute: ProtectedPaymentStatusRoute,
   ProtectedPaymentSuccessRoute: ProtectedPaymentSuccessRoute,
   ProtectedPaymentsRoute: ProtectedPaymentsRoute,
   ProtectedUserTicketRoute: ProtectedUserTicketRoute,
   ProtectedUsersRoute: ProtectedUsersRoute,
   ProtectedWithdrawalHistoryRoute: ProtectedWithdrawalHistoryRoute,
+  ProtectedBookServiceIdRoute: ProtectedBookServiceIdRoute,
+  ProtectedBookingOrderIdRoute: ProtectedBookingOrderIdRoute,
   ProtectedMycoursesIdRoute: ProtectedMycoursesIdRoute,
+  ProtectedBookServiceIndexRoute: ProtectedBookServiceIndexRoute,
   ProtectedMycoursesIndexRoute: ProtectedMycoursesIndexRoute,
 }
 
@@ -720,7 +906,9 @@ interface PublicRouteChildren {
   PublicRefundPolicyRoute: typeof PublicRefundPolicyRoute
   PublicTermsRoute: typeof PublicTermsRoute
   PublicCoursesIdRoute: typeof PublicCoursesIdRoute
+  PublicServicesIdRoute: typeof PublicServicesIdRoute
   PublicCoursesIndexRoute: typeof PublicCoursesIndexRoute
+  PublicServicesIndexRoute: typeof PublicServicesIndexRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
@@ -731,7 +919,9 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicRefundPolicyRoute: PublicRefundPolicyRoute,
   PublicTermsRoute: PublicTermsRoute,
   PublicCoursesIdRoute: PublicCoursesIdRoute,
+  PublicServicesIdRoute: PublicServicesIdRoute,
   PublicCoursesIndexRoute: PublicCoursesIndexRoute,
+  PublicServicesIndexRoute: PublicServicesIndexRoute,
 }
 
 const PublicRouteWithChildren =

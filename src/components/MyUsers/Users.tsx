@@ -9,8 +9,9 @@ import {
 } from "lucide-react";
 import { useMyUsers } from "@/hooks/myUsers.query";
 import { useTheme } from "@/theme/ThemeProvider";
-import { themeColors } from "@/theme/themeConfig";
+import { themeColors } from "@/theme/brandTheme";
 import { toast } from "sonner";
+import "@/components/public/public.css";
 
 interface IUserNode {
   id: number; userId: string; name: string; email: string;
@@ -48,8 +49,8 @@ const GroupedGridView = ({ rootUsers }: { rootUsers: IUserNode[] }) => {
           onChange={(e) => setSearchTerm(e.target.value)}
           style={{
             width: '100%', padding: '0.8rem 2.5rem', borderRadius: '12px',
-            border: `1px solid ${isDark ? c.border.dark : '#e2e8f0'}`,
-            backgroundColor: isDark ? '#0f172a' : '#f8fafc',
+            border: `1px solid ${isDark ? c.border.dark : '#dfddd8'}`,
+            backgroundColor: isDark ? '#1c1814' : '#f7f6f4',
             color: isDark ? c.text.dark : c.text.light, outline: 'none'
           }}
         />
@@ -63,15 +64,15 @@ const GroupedGridView = ({ rootUsers }: { rootUsers: IUserNode[] }) => {
             <div style={{
               display: 'flex', alignItems: 'center', gap: '15px',
               padding: '1.25rem', borderRadius: '16px',
-              backgroundColor: isDark ? '#1e293b' : '#fff',
-              border: `1px solid ${isDark ? c.primary.dark : '#e2e8f0'}`,
+              backgroundColor: isDark ? '#211c17' : '#fff',
+              border: `1px solid ${isDark ? c.primary.dark : '#dfddd8'}`,
               boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
               zIndex: 2, position: 'relative'
             }}>
               <div style={{
                 width: '48px', height: '48px', borderRadius: '12px',
-                backgroundColor: isDark ? c.primary.dark : "#3b82f6",
-                color: '#fff', display: 'flex', alignItems: 'center',
+                backgroundColor: "var(--accent)",
+                color: "var(--on-accent)", display: 'flex', alignItems: 'center',
                 justifyContent: 'center', fontWeight: 'bold', fontSize: '1.2rem'
               }}>
                 {parent.name[0]?.toUpperCase()}
@@ -111,7 +112,7 @@ const GroupedGridView = ({ rootUsers }: { rootUsers: IUserNode[] }) => {
                 {/* Visual Line Connector */}
                 <div style={{
                   position: 'absolute', left: '22px', top: '-1rem', bottom: '20px',
-                  width: '2px', backgroundColor: isDark ? '#334155' : '#e2e8f0', zIndex: 1
+                  width: '2px', backgroundColor: isDark ? '#38312a' : '#dfddd8', zIndex: 1
                 }} />
 
                 <div style={{
@@ -121,8 +122,8 @@ const GroupedGridView = ({ rootUsers }: { rootUsers: IUserNode[] }) => {
                   {parent.children.map(child => (
                     <div key={child.id} style={{
                       padding: '1rem', borderRadius: '12px',
-                      backgroundColor: isDark ? '#0f172a' : '#f8fafc',
-                      border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
+                      backgroundColor: isDark ? '#1c1814' : '#f7f6f4',
+                      border: `1px solid ${isDark ? '#38312a' : '#dfddd8'}`,
                       display: 'flex', alignItems: 'center', gap: '12px',
                       position: 'relative'
                     }}>
@@ -131,9 +132,9 @@ const GroupedGridView = ({ rootUsers }: { rootUsers: IUserNode[] }) => {
 
                       <div style={{
                         width: '32px', height: '32px', borderRadius: '50%',
-                        backgroundColor: isDark ? '#1e293b' : '#fff',
+                        backgroundColor: isDark ? '#211c17' : '#fff',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontSize: '0.8rem', fontWeight: '600', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`
+                        fontSize: '0.8rem', fontWeight: '600', border: `1px solid ${isDark ? '#38312a' : '#dfddd8'}`
                       }}>
                         {child.name[0]}
                       </div>
@@ -199,7 +200,7 @@ export default function ReferralTreeView() {
       <div key={node.id} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         <CompactUserCard user={node} isRoot={node.level === 0} isExpanded={isExpanded} onToggle={() => toggleNode(node.id)} />
         {isExpanded && node.children && node.children.length > 0 && (
-          <div style={{ marginLeft: '1.5rem', borderLeft: `2px solid ${isDark ? '#334155' : '#e2e8f0'}`, paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '4px' }}>
+          <div style={{ marginLeft: '1.5rem', borderLeft: `2px solid ${isDark ? '#38312a' : '#dfddd8'}`, paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '4px' }}>
             {node.children.map(child => renderTree(child))}
           </div>
         )}
@@ -208,13 +209,13 @@ export default function ReferralTreeView() {
   };
 
   return (
-    <div style={{ minHeight: '100%', backgroundColor: isDark ? c.backgroundSecondary.dark : '#f4f7fe', color: isDark ? c.text.dark : c.text.light, padding: '2rem 1rem' }}>
+    <div className="pb" style={{ minHeight: '100%', backgroundColor: isDark ? c.backgroundSecondary.dark : '#f4f4f2', color: isDark ? c.text.dark : c.text.light, padding: '2rem 1rem' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <div style={{ marginBottom: '2.5rem' }}>
           <h1 style={{ fontSize: '2rem', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '12px', letterSpacing: '-0.5px' }}>
             <Users size={32} style={{ color: isDark ? c.primary.dark : c.primary.light }} /> My Network
           </h1>
-          <p style={{ opacity: 0.6, fontSize: '1rem' }}>Manage and track your community hierarchy.</p>
+          <p style={{ opacity: 0.6, fontSize: '1rem' }}>People who joined with your referral code.</p>
         </div>
 
         {/* Stats Grid */}
@@ -225,13 +226,13 @@ export default function ReferralTreeView() {
         </div>
 
         {/* Toggle Switch */}
-        <div style={{ display: 'flex', gap: '8px', marginBottom: '2rem', background: isDark ? '#1e293b' : '#fff', padding: '6px', borderRadius: '14px', width: 'fit-content', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }}>
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '2rem', background: isDark ? '#211c17' : '#fff', padding: '6px', borderRadius: '14px', width: 'fit-content', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }}>
           <ToggleButton active={viewMode === 'tree'} onClick={() => setViewMode('tree')} label="Tree View" icon={<GitBranch size={16} />} />
           <ToggleButton active={viewMode === 'grid'} onClick={() => setViewMode('grid')} label="Grouped Grid" icon={<Grid3x3 size={16} />} />
         </div>
 
         {/* Content Area */}
-        <div style={{ backgroundColor: isDark ? c.card.dark : '#fff', borderRadius: '24px', padding: '2rem', border: `1px solid ${isDark ? c.border.dark : '#e2e8f0'}`, boxShadow: '0 10px 25px -5px rgba(0,0,0,0.05)' }}>
+        <div style={{ backgroundColor: isDark ? c.card.dark : '#fff', borderRadius: '24px', padding: '2rem', border: `1px solid ${isDark ? c.border.dark : '#dfddd8'}`, boxShadow: '0 10px 25px -5px rgba(0,0,0,0.05)' }}>
           {viewMode === "tree" ? renderTree(rootNode) : <GroupedGridView rootUsers={data?.downlineTree || []} />}
         </div>
       </div>
@@ -246,9 +247,9 @@ const CompactUserCard = ({ user, isRoot, isExpanded, onToggle }: any) => {
     <div style={{
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       padding: '1rem', borderRadius: '14px',
-      backgroundColor: isDark ? '#0f172a' : '#f8fafc',
-      border: `1px solid ${isDark ? '#1e293b' : '#e2e8f0'}`,
-      borderLeft: `4px solid ${isRoot ? '#3b82f6' : (user.level === 1 ? '#10b981' : '#a855f7')}`
+      backgroundColor: isDark ? '#1c1814' : '#f7f6f4',
+      border: `1px solid ${isDark ? '#211c17' : '#dfddd8'}`,
+      borderLeft: `4px solid ${isRoot ? 'var(--accent)' : (user.level === 1 ? '#10b981' : '#a855f7')}`
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
         {(user.childrenCount ?? 0) > 0 && (
@@ -259,11 +260,11 @@ const CompactUserCard = ({ user, isRoot, isExpanded, onToggle }: any) => {
         <div style={{
           width: '36px', height: '36px',
           borderRadius: '10px',
-          background: isRoot ? '#3b82f6' : (isDark ? '#1e293b' : '#fff'),
-          color: isRoot ? '#fff' : (isDark ? '#fff' : '#000'), display: 'flex',
+          background: isRoot ? 'var(--accent)' : (isDark ? '#211c17' : '#fff'),
+          color: isRoot ? 'var(--on-accent)' : (isDark ? '#fff' : '#000'), display: 'flex',
           alignItems: 'center', justifyContent: 'center', fontSize: '0.9rem',
           fontWeight: 'bold',
-          border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`
+          border: `1px solid ${isDark ? '#38312a' : '#dfddd8'}`
         }}>
           {user.name[0]}
         </div>
@@ -288,7 +289,7 @@ const CompactUserCard = ({ user, isRoot, isExpanded, onToggle }: any) => {
             }</div>
         </div>
       </div>
-      {user.childrenCount > 0 && <div style={{ fontSize: '0.75rem', background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', padding: '4px 12px', borderRadius: '20px', fontWeight: '800' }}>{user.childrenCount} Team</div>}
+      {user.childrenCount > 0 && <div style={{ fontSize: '0.75rem', background: 'color-mix(in srgb, var(--accent) 12%, transparent)', color: 'var(--accent)', padding: '4px 12px', borderRadius: '20px', fontWeight: '800' }}>{user.childrenCount} Team</div>}
     </div>
   );
 };
@@ -297,8 +298,8 @@ const StatBox = ({ label, value, icon }: any) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   return (
-    <div style={{ padding: '1.5rem', borderRadius: '24px', backgroundColor: isDark ? '#1e293b' : '#fff', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`, display: 'flex', flexDirection: 'column', gap: '10px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.02)' }}>
-      <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: isDark ? '#0f172a' : '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{icon}</div>
+    <div style={{ padding: '1.5rem', borderRadius: '24px', backgroundColor: isDark ? '#211c17' : '#fff', border: `1px solid ${isDark ? '#38312a' : '#dfddd8'}`, display: 'flex', flexDirection: 'column', gap: '10px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.02)' }}>
+      <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: isDark ? '#1c1814' : '#f7f6f4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{icon}</div>
       <div style={{ fontSize: '2rem', fontWeight: '800', letterSpacing: '-1px' }}>{value}</div>
       <div style={{ fontSize: '0.75rem', fontWeight: '700', opacity: 0.5, textTransform: 'uppercase', letterSpacing: '1px' }}>{label}</div>
     </div>
@@ -308,13 +309,12 @@ const StatBox = ({ label, value, icon }: any) => {
 const ToggleButton = ({ active, onClick, label, icon }: any) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const c = themeColors;
   return (
     <button onClick={onClick} style={{
       display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 24px', borderRadius: '10px',
       border: 'none', cursor: 'pointer',
-      backgroundColor: active ? (isDark ? c.primary.dark : '#3b82f6') : 'transparent',
-      color: active ? isDark ? '#000' : '#fff' : (isDark ? '#94a3b8' : '#64748b'),
+      backgroundColor: active ? ('var(--accent)') : 'transparent',
+      color: active ? 'var(--on-accent)' : (isDark ? '#94a3b8' : '#64748b'),
       fontWeight: 'bold', transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)'
     }}>
       {icon} {label}

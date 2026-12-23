@@ -5,12 +5,18 @@ import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ThemeProvider } from './theme/ThemeProvider'
+import { NotFound, PageError } from './components/Layout/NotFound'
 import { SocketProvider } from './context/SocketProvider'
-import { toast, Toaster } from 'sonner'
+import { Toaster } from 'sonner'
 
 
 
-const router = createRouter({ routeTree })
+const router = createRouter({
+    routeTree,
+    scrollRestoration: true,
+    defaultNotFoundComponent: NotFound,
+    defaultErrorComponent: PageError,
+})
 
 declare module '@tanstack/react-router' {
     interface Register {
@@ -24,15 +30,6 @@ export const queryClient = new QueryClient({
         queries: {
             retry: false, 
         },
-        mutations: {
-            onError: (error: any) => {
-                if (error.response?.status === 403) {
-                    localStorage.clear();
-                    toast.error("Session expired!");
-                    window.location.href = "/home";
-                }
-            }
-        }
     }
 });
 

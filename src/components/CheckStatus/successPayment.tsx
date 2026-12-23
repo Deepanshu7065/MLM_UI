@@ -99,7 +99,7 @@ const CheckOrder = () => {
                             </span>
                         </h1>
                         <p style={{ opacity: 0.6, fontSize: "1rem" }}>
-                            Detailed history of your course transactions
+                            Detailed history of your service payments
                         </p>
                     </div>
                     <div
@@ -291,7 +291,7 @@ const PaymentCard = ({ payment, isDark, c }: any) => {
             >
                 <div style={{ display: "flex", alignItems: "center", gap: "0.8rem" }}>
                     <span style={{ fontSize: "0.7rem", fontWeight: "700", opacity: 0.5 }}>
-                        COURSES:
+                        SERVICES:
                     </span>
                     <div style={{ display: "flex", gap: "0.4rem" }}>
                         {payment.courseIds?.map((id: number) => (

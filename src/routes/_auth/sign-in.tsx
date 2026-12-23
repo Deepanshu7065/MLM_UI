@@ -5,8 +5,9 @@ import { NavList } from '@/components/Layout/NavList'
 import { VerifyPassword } from '@/hooks/useUser'
 import { useTheme } from '@/theme/ThemeProvider'
 import { getThemeColor } from '@/theme/themeConfig'
-import { User, Lock, Zap, Loader2 } from 'lucide-react'
+import { User, Lock, Loader2 } from 'lucide-react'
 import { useState } from 'react'
+import { getBrandAccent } from '@/components/public/siteInfo'
 import { LoginWithOtp } from '@/components/LoginWithOtp'
 import { ForgotPasswordModal } from '@/components/ForgotPasswordModal'
 
@@ -28,7 +29,7 @@ function SignInPage() {
   const [forgotOpen, setForgotOpen] = useState(false)
 
   // Theme Colors
-  const primaryColor = getThemeColor(theme, 'primary')
+  const primaryColor = getBrandAccent(theme)
   const bgColor = getThemeColor(theme, 'background')
   const panelBg = getThemeColor(theme, 'backgroundSecondary')
   const textColor = getThemeColor(theme, 'text')
@@ -62,7 +63,6 @@ function SignInPage() {
       transition: 'all 0.3s ease'
     }}>
       <style>{`
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
         .responsive-container { display: flex; flex: 1; width: 100%; }
         .left-section { flex: 1.2; display: flex; position: relative; overflow: hidden; background: ${panelBg}; border-right: 1px solid ${borderColor}; }
         .right-section { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; background: ${bgColor}; }
@@ -102,17 +102,13 @@ function SignInPage() {
             backgroundSize: '30px 30px'
           }} />
           <div style={{ margin: 'auto', textAlign: 'center', zIndex: 10 }}>
-            <div style={{
-              width: 80, height: 80, borderRadius: '22px',
-              backgroundColor: primaryColor, display: 'flex',
-              alignItems: 'center', justifyContent: 'center',
-              margin: '0 auto 1.5rem', animation: 'float 5s ease-in-out infinite',
-              boxShadow: `0 15px 35px ${primaryColor}44`
-            }}>
-              <Zap size={40} color={btnText} fill={btnText} />
-            </div>
+            <img
+              src="/assets/dm-logo.webp"
+              alt="DM Advance Tech"
+              style={{ width: 'min(340px, 80%)', margin: '0 auto 1.5rem', borderRadius: '14px' }}
+            />
             <h1 className="title-h1">DM Advance Tech</h1>
-            <p className="sub-text" style={{ maxWidth: '350px' }}>Join the next generation of learning.</p>
+            <p className="sub-text" style={{ maxWidth: '350px' }}>Professional facility services in Gurugram.</p>
           </div>
         </div>
 

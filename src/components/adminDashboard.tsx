@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useMemo, useState } from "react";
+import "@/components/public/public.css";
 
 interface UserRef {
     name: string;
@@ -107,7 +108,7 @@ function PaginationBar({
         <div style={{
             display: "flex", justifyContent: "space-between", alignItems: "center",
             padding: "14px 24px",
-            borderTop: `1px solid ${isDark ? "rgba(255,255,255,0.06)" : "#f1f5f9"}`,
+            borderTop: `1px solid ${isDark ? "rgba(255,255,255,0.06)" : "#f4f4f2"}`,
         }}>
             <p style={{ fontSize: "12px", opacity: 0.5, margin: 0 }}>
                 Showing {start}–{end} of {meta.total}
@@ -121,15 +122,15 @@ function PaginationBar({
                         fontWeight: "700", border: "0",
                         cursor: meta.page <= 1 ? "not-allowed" : "pointer",
                         opacity: meta.page <= 1 ? 0.35 : 1,
-                        background: "#3b82f6", color: "#fff",
+                        background: "var(--accent)", color: "var(--on-accent)",
                     }}
                 >← Prev</button>
 
                 <span style={{
                     padding: "6px 14px", borderRadius: "8px", fontSize: "12px",
                     fontWeight: "700",
-                    background: isDark ? "rgba(59,130,246,0.15)" : "rgba(59,130,246,0.08)",
-                    color: "#3b82f6",
+                    background: "color-mix(in srgb, var(--accent) 12%, transparent)",
+                    color: "var(--accent)",
                 }}>
                     {meta.page} / {meta.totalPages}
                 </span>
@@ -142,7 +143,7 @@ function PaginationBar({
                         fontWeight: "700", border: "0",
                         cursor: meta.page >= meta.totalPages ? "not-allowed" : "pointer",
                         opacity: meta.page >= meta.totalPages ? 0.35 : 1,
-                        background: "#3b82f6", color: "#fff",
+                        background: "var(--accent)", color: "var(--on-accent)",
                     }}
                 >Next →</button>
             </div>
@@ -160,8 +161,8 @@ function StatCard({ title, value, icon: Icon, accent, sub, isRupee, isDark }: {
             position: "relative", overflow: "hidden", border: "0", borderRadius: "16px",
             boxShadow: "0 10px 15px -3px rgba(0,0,0,0.05)",
             background: isDark
-                ? "linear-gradient(145deg,#0f172a 0%,#1e293b 100%)"
-                : "linear-gradient(145deg,#ffffff 0%,#f8fafc 100%)",
+                ? "linear-gradient(145deg,#1c1814 0%,#211c17 100%)"
+                : "linear-gradient(145deg,#ffffff 0%,#f7f6f4 100%)",
         }}>
             <div style={{
                 position: "absolute", top: "-24px", right: "-24px",
@@ -242,8 +243,8 @@ const AdminDashboard = () => {
         { title: "Total Revenue", value: summary?.totalRevenue ?? 0, icon: BadgeIndianRupee, accent: "#f59e0b", sub: "All Time", isRupee: true },
         { title: "Admin Profit", value: summary?.adminProfit ?? 0, icon: Shield, accent: "#10b981", sub: "Net Profit", isRupee: true },
         { title: "Commission Paid", value: summary?.totalCommissionPaid ?? 0, icon: TrendingUp, accent: "#8b5cf6", sub: "Distributed", isRupee: true },
-        { title: "Total Users", value: totalUsers, icon: Users, accent: "#3b82f6", sub: "Registered", isRupee: false },
-        { title: "Total Orders", value: totalOrders, icon: ShoppingCart, accent: "#f43f5e", sub: "Placed", isRupee: false },
+        { title: "Total Users", value: totalUsers, icon: Users, accent: "#b86e00", sub: "Registered", isRupee: false },
+        { title: "Total Bookings", value: totalOrders, icon: ShoppingCart, accent: "#f43f5e", sub: "Services", isRupee: false },
         { title: "Active Wallets", value: wallets.length, icon: Wallet, accent: "#06b6d4", sub: "With Balance", isRupee: false },
     ];
 
@@ -251,23 +252,23 @@ const AdminDashboard = () => {
         <button key={label} onClick={onClick} style={{
             padding: "6px 16px", borderRadius: "20px", fontSize: "11px",
             fontWeight: "700", cursor: "pointer", border: "0", transition: "all 0.2s ease",
-            background: active ? "#3b82f6" : (isDark ? "#334155" : "#f1f5f9"),
-            color: active ? "#fff" : (isDark ? "#94a3b8" : "#64748b"),
+            background: active ? "var(--accent)" : (isDark ? "#38312a" : "#f4f4f2"),
+            color: active ? "var(--on-accent)" : (isDark ? "#94a3b8" : "#64748b"),
         }}>{label}</button>
     );
 
     const tableWrap = (children: React.ReactNode) => (
-        <Card style={{ border: "0", borderRadius: "16px", overflow: "hidden", background: isDark ? "#1e293b" : "#fff" }}>
+        <Card style={{ border: "0", borderRadius: "16px", overflow: "hidden", background: isDark ? "#211c17" : "#fff" }}>
             {children}
         </Card>
     );
 
     return (
-        <div style={{
+        <div className="pb" style={{
             minHeight: "100vh", width: "100%", maxWidth: "100vw", overflowX: "hidden",
             padding: "clamp(1rem,5vw,2rem)",
-            color: isDark ? "#f8fafc" : "#0f172a",
-            backgroundColor: isDark ? "#020617" : "#f1f5f9",
+            color: isDark ? "#f7f6f4" : "#1c1814",
+            backgroundColor: isDark ? "#14110e" : "#f4f4f2",
         }}>
             <style>{`
                 *, *::before, *::after { box-sizing: border-box; }
@@ -302,7 +303,7 @@ const AdminDashboard = () => {
                         <Shield size={16} color="#10b981" />
                         <span style={{ fontSize: "10px", fontWeight: "700", opacity: 0.5, textTransform: "uppercase", letterSpacing: "0.1em" }}>Admin Panel</span>
                     </div>
-                    <h1 style={{ fontSize: "clamp(24px,5vw,32px)", fontWeight: "900", margin: 0, letterSpacing: "-0.03em" }}>Financial Overview</h1>
+                    <h1 style={{ fontSize: "clamp(24px,5vw,32px)", fontWeight: "900", margin: 0, letterSpacing: "-0.03em" }}>Business overview</h1>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "8px 16px", borderRadius: "12px", fontSize: "14px", fontWeight: "600", color: "#10b981", background: isDark ? "rgba(16,185,129,0.1)" : "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.25)" }}>
                     <Activity size={14} className="animate-pulse" /> Live Data
@@ -320,12 +321,12 @@ const AdminDashboard = () => {
             {/* ── Charts Row ── */}
             <div className="charts-grid" style={{ marginBottom: "32px" }}>
                 {/* Revenue Split */}
-                <Card style={{ border: "0", borderRadius: "16px", background: isDark ? "#1e293b" : "#fff" }}>
+                <Card style={{ border: "0", borderRadius: "16px", background: isDark ? "#211c17" : "#fff" }}>
                     <CardHeader><CardTitle style={{ fontSize: "16px", fontWeight: "800" }}>Revenue Split</CardTitle></CardHeader>
                     <CardContent>
                         {summary && summary.totalRevenue > 0 ? (
                             <>
-                                <div style={{ display: "flex", height: "12px", borderRadius: "6px", overflow: "hidden", marginBottom: "20px", background: isDark ? "#334155" : "#f1f5f9" }}>
+                                <div style={{ display: "flex", height: "12px", borderRadius: "6px", overflow: "hidden", marginBottom: "20px", background: isDark ? "#38312a" : "#f4f4f2" }}>
                                     <div style={{ width: `${(summary.adminProfit / summary.totalRevenue) * 100}%`, background: "#10b981" }} />
                                     <div style={{ width: `${(summary.totalCommissionPaid / summary.totalRevenue) * 100}%`, background: "#8b5cf6" }} />
                                 </div>
@@ -345,7 +346,7 @@ const AdminDashboard = () => {
                 </Card>
 
                 {/* Top Wallets */}
-                <Card style={{ border: "0", borderRadius: "16px", background: isDark ? "#1e293b" : "#fff" }}>
+                <Card style={{ border: "0", borderRadius: "16px", background: isDark ? "#211c17" : "#fff" }}>
                     <CardHeader><CardTitle style={{ fontSize: "16px", fontWeight: "800" }}>Top Wallet Balances</CardTitle></CardHeader>
                     <CardContent>
                         {wallets.length === 0
@@ -354,7 +355,7 @@ const AdminDashboard = () => {
                                 {wallets.slice(0, 5).map((w, i) => (
                                     <div key={w.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                                            <div style={{ width: "30px", height: "30px", borderRadius: "8px", background: isDark ? "#334155" : "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "bold" }}>{i + 1}</div>
+                                            <div style={{ width: "30px", height: "30px", borderRadius: "8px", background: isDark ? "#38312a" : "#f4f4f2", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "bold" }}>{i + 1}</div>
                                             <div>
                                                 <p style={{ fontSize: "13px", fontWeight: "700", margin: 0 }}>{w.user?.name ?? w.userId}</p>
                                                 <p style={{ fontSize: "10px", opacity: 0.5, margin: 0 }}>{w.user?.email ?? ""}</p>
@@ -370,7 +371,7 @@ const AdminDashboard = () => {
             </div>
 
             {/* ── 1. Commission Ledger ── */}
-            <SectionHeader title="Commission Ledger" sub="Referral se kitna mila" />
+            <SectionHeader title="Commission Ledger" sub="Earnings from referrals" />
             {tableWrap(
                 <>
                     <CardHeader style={{ padding: "20px 24px", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
@@ -384,19 +385,19 @@ const AdminDashboard = () => {
                     <CardContent style={{ padding: "0" }}>
                         <div className="t-scroll">
                             <Table>
-                                <TableHeader style={{ background: isDark ? "rgba(255,255,255,0.02)" : "#f8fafc" }}>
+                                <TableHeader style={{ background: isDark ? "rgba(255,255,255,0.02)" : "#f7f6f4" }}>
                                     <TableRow>
-                                        {["Recipient", "Buyer", "Level", "Amount", "Order", "Date"].map(h => (
+                                        {["Recipient", "Buyer", "Level", "Amount", "Booking", "Date"].map(h => (
                                             <TableHead key={h} style={{ padding: "14px 20px", fontSize: "11px", fontWeight: "800", textTransform: "uppercase", opacity: 0.6, whiteSpace: "nowrap" }}>{h}</TableHead>
                                         ))}
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
                                     {commissions.length > 0 ? commissions.map(c => (
-                                        <TableRow key={c.id} style={{ borderBottom: `1px solid ${isDark ? "#334155" : "#f1f5f9"}` }}>
+                                        <TableRow key={c.id} style={{ borderBottom: `1px solid ${isDark ? "#38312a" : "#f4f4f2"}` }}>
                                             <TableCell style={{ padding: "14px 20px" }}>
                                                 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                                                    <div style={{ width: "34px", height: "34px", flexShrink: 0, borderRadius: "50%", background: "#3b82f620", color: "#3b82f6", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "bold" }}>{avatar(c.recipient?.name)}</div>
+                                                    <div style={{ width: "34px", height: "34px", flexShrink: 0, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 14%, transparent)", color: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "bold" }}>{avatar(c.recipient?.name)}</div>
                                                     <div>
                                                         <p style={{ fontSize: "13px", fontWeight: "700", margin: 0 }}>{c.recipient?.name ?? "—"}</p>
                                                         <p style={{ fontSize: "10px", opacity: 0.45, margin: 0 }}>{c.recipient?.email ?? c.userId}</p>
@@ -422,7 +423,7 @@ const AdminDashboard = () => {
                                                 <p style={{ fontSize: "10px", opacity: 0.45, margin: "2px 0 0" }}>{parseFloat(c.percentage)}%</p>
                                             </TableCell>
                                             <TableCell style={{ padding: "14px 20px" }}>
-                                                <span style={{ fontSize: "11px", fontWeight: "700", padding: "3px 8px", borderRadius: "6px", background: isDark ? "#334155" : "#f1f5f9" }}>#{c.orderId}</span>
+                                                <span style={{ fontSize: "11px", fontWeight: "700", padding: "3px 8px", borderRadius: "6px", background: isDark ? "#38312a" : "#f4f4f2" }}>#{c.orderId}</span>
                                             </TableCell>
                                             <TableCell style={{ padding: "14px 20px", fontSize: "12px", opacity: 0.6, whiteSpace: "nowrap" }}>
                                                 <div style={{ display: "flex", alignItems: "center", gap: "6px" }}><Clock size={12} />{fmtDate(c.created_at)}</div>
@@ -458,7 +459,7 @@ const AdminDashboard = () => {
                         <CardContent style={{ padding: "0" }}>
                             <div className="t-scroll">
                                 <Table>
-                                    <TableHeader style={{ background: isDark ? "rgba(255,255,255,0.02)" : "#f8fafc" }}>
+                                    <TableHeader style={{ background: isDark ? "rgba(255,255,255,0.02)" : "#f7f6f4" }}>
                                         <TableRow>
                                             {["User", "Total Paid", "Success", "Failed", "Pending"].map(h => (
                                                 <TableHead key={h} style={{ padding: "14px 20px", fontSize: "11px", fontWeight: "800", textTransform: "uppercase", opacity: 0.6 }}>{h}</TableHead>
@@ -467,7 +468,7 @@ const AdminDashboard = () => {
                                     </TableHeader>
                                     <TableBody>
                                         {userSummary.length > 0 ? userSummary.map(u => (
-                                            <TableRow key={u.userId} style={{ borderBottom: `1px solid ${isDark ? "#334155" : "#f1f5f9"}` }}>
+                                            <TableRow key={u.userId} style={{ borderBottom: `1px solid ${isDark ? "#38312a" : "#f4f4f2"}` }}>
                                                 <TableCell style={{ padding: "14px 20px" }}>
                                                     <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                                                         <div style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#6366f120", color: "#6366f1", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "bold" }}>{avatar(u.name)}</div>
@@ -533,7 +534,7 @@ const AdminDashboard = () => {
                             <CardContent style={{ padding: "0" }}>
                                 <div className="t-scroll">
                                     <Table>
-                                        <TableHeader style={{ background: isDark ? "rgba(255,255,255,0.02)" : "#f8fafc" }}>
+                                        <TableHeader style={{ background: isDark ? "rgba(255,255,255,0.02)" : "#f7f6f4" }}>
                                             <TableRow>
                                                 {["User", "Amount", "Status", "Date"].map(h => (
                                                     <TableHead key={h} style={{ padding: "14px 20px", fontSize: "11px", fontWeight: "800", textTransform: "uppercase", opacity: 0.6 }}>{h}</TableHead>
@@ -542,10 +543,10 @@ const AdminDashboard = () => {
                                         </TableHeader>
                                         <TableBody>
                                             {filteredPayments.length > 0 ? filteredPayments.map(p => (
-                                                <TableRow key={p.id} style={{ borderBottom: `1px solid ${isDark ? "#334155" : "#f1f5f9"}` }}>
+                                                <TableRow key={p.id} style={{ borderBottom: `1px solid ${isDark ? "#38312a" : "#f4f4f2"}` }}>
                                                     <TableCell style={{ padding: "14px 20px" }}>
                                                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                                                            <div style={{ width: "34px", height: "34px", borderRadius: "50%", background: "#3b82f620", color: "#3b82f6", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "bold" }}>{avatar(p.user?.name)}</div>
+                                                            <div style={{ width: "34px", height: "34px", borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 14%, transparent)", color: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "bold" }}>{avatar(p.user?.name)}</div>
                                                             <div>
                                                                 <p style={{ fontSize: "13px", fontWeight: "700", margin: 0 }}>{p.user?.name ?? "Unknown"}</p>
                                                                 <p style={{ fontSize: "10px", opacity: 0.45, margin: 0 }}>{p.user?.email ?? p.userId}</p>

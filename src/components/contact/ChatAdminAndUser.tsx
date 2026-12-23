@@ -84,7 +84,7 @@ export function TicketChat({ ticketId, isAdmin }: { ticketId: string, isAdmin: b
                         No messages yet.
                     </p>
                 ) : messages.map((m: any, index: number) => {
-                    const isMe = isAdmin ? m.sender?.role === 'admin' : m.sender?.role === 'user'
+                    const isMe = isAdmin ? m.sender?.role === 'admin' : m.sender?.role !== 'admin'
                     return (
                         <div key={m.id || index} style={{
                             alignSelf: isMe ? 'flex-end' : 'flex-start',

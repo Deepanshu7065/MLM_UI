@@ -1,172 +1,73 @@
-// ContactForm.tsx
-import { useAppForm } from '@/hooks/useAppForm'
-import { FormInput, FormTextArea } from '../form/FormInput'
-import { useTheme } from "@/theme/ThemeProvider"
+import { useState, type FormEvent } from 'react'
+import { COMPANY, SERVICES } from '@/components/public/siteInfo'
 
+/**
+ * There is no public enquiry endpoint, so this opens the visitor's email app
+ * with the enquiry already filled in and addressed to the company.
+ */
 export const ContactForm = () => {
-    const { theme } = useTheme()
-    const isDark = theme === 'dark'
+    const [opened, setOpened] = useState(false)
 
-    const primaryColor = isDark ? "#a3e635" : "#3b82f6"
-    const inputBg = isDark ? "rgba(30, 41, 59, 0.5)" : "#f8fafc"
-    const borderColor = isDark ? "rgba(51, 65, 85, 0.5)" : "#e2e8f0"
-    const textColor = isDark ? "#ffffff" : "#0f172a"
-    // const placeholderColor = isDark ? "#94a3b8" : "#64748b"
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        const data = new FormData(e.currentTarget)
+        const get = (key: string) => String(data.get(key) ?? '').trim()
 
-    const form = useAppForm({
-        defaultValues: {
-            name: '',
-            phone: '',
-            email: '',
-            message: '',
-            userId: ''
-        },
-        onSubmit: async (formApi: any) => {
-            console.log(formApi.value)
-        },
-    })
+        const subject = `${get('service')} enquiry from ${get('name')}`
+        const body = [
+            `Name: ${get('name')}`,
+            `Phone: ${get('phone')}`,
+            `Service: ${get('service')}`,
+            `Location: ${get('location')}`,
+            '',
+            get('message'),
+        ].join('\r\n')
 
-    // Inline Style Objects
-    const inputStyle: React.CSSProperties = {
-        width: '100%',
-        height: '48px',
-        borderRadius: '12px',
-        backgroundColor: inputBg,
-        border: `1px solid ${borderColor}`,
-        color: textColor,
-        padding: '0 16px',
-        outline: 'none',
-        transition: 'all 0.2s ease',
-        fontFamily: 'inherit'
-    }
-
-    const labelStyle: React.CSSProperties = {
-        fontSize: '10px',
-        fontWeight: 800,
-        textTransform: 'uppercase',
-        letterSpacing: '1.5px',
-        color: primaryColor,
-        marginBottom: '6px',
-        marginLeft: '4px',
-        display: 'block'
+        window.location.href =
+            `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+        setOpened(true)
     }
 
     return (
-        <form.AppForm form={form} style={{ width: '100%' }}>
-            {/* Grid Container */}
-            <div style={{
-                display: 'grid',
-                gridTemplateColumns: window.innerWidth > 768 ? '1fr 1fr' : '1fr',
-                gap: '20px'
-            }}>
-                {/* Name */}
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={labelStyle}>Full Name</label>
-                    <form.AppField name="name">
-                        {(field) => (
-                            <FormInput
-                                field={field}
-                                placeholder="John Doe"
-                                type="text"
-                                style={inputStyle}
-                            />
-                        )}
-                    </form.AppField>
-                </div>
-
-                {/* Email */}
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={labelStyle}>Email Address</label>
-                    <form.AppField name="email">
-                        {(field) => (
-                            <FormInput
-                                field={field}
-                                placeholder="john@example.com"
-                                type="email"
-                                style={inputStyle}
-                            />
-                        )}
-                    </form.AppField>
-                </div>
-
-                {/* Phone */}
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={labelStyle}>Phone Number</label>
-                    <form.AppField name="phone">
-                        {(field) => (
-                            <FormInput
-                                field={field}
-                                placeholder="+91 00000 00000"
-                                type="text"
-                                style={inputStyle}
-                            />
-                        )}
-                    </form.AppField>
-                </div>
-
-                {/* User ID */}
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <label style={labelStyle}>User ID</label>
-                    <form.AppField name="userId">
-                        {(field) => (
-                            <FormInput
-                                field={field}
-                                placeholder="Optional"
-                                type="text"
-                                style={inputStyle}
-                            />
-                        )}
-                    </form.AppField>
-                </div>
+        <form className="pb-form" onSubmit={handleSubmit}>
+            <h2>Send an enquiry</h2>
+            <div className="pb-fields">
+                <label>
+                    Name
+                    <input name="name" autoComplete="name" pattern=".*\S.*" title="Enter your name" required />
+                </label>
+                <label>
+                    Phone number
+                    <input
+                        name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        pattern="[0-9+ ]{10,16}"
+                        title="Enter a phone number of at least 10 digits"
+                        required
+                    />
+                </label>
+                <label>
+                    Service
+                    <select name="service">
+                        {SERVICES.map((s) => <option key={s.title}>{s.title}</option>)}
+                    </select>
+                </label>
+                <label>
+                    Area or address
+                    <input name="location" autoComplete="street-address" />
+                </label>
+                <label className="pb-full">
+                    What do you need?
+                    <textarea name="message" placeholder="For example: 2 BHK flat, monthly cleaning" />
+                </label>
             </div>
-
-            {/* Message Area */}
-            <div style={{ display: 'flex', flexDirection: 'column', marginTop: '20px' }}>
-                <label style={labelStyle}>How can we help?</label>
-                <form.AppField name="message">
-                    {(field) => (
-                        <FormTextArea
-                            field={field}
-                            rows={4}
-                            placeholder="Type your message here..."
-                            style={{ ...inputStyle, height: 'auto', padding: '12px 16px', resize: 'none' }}
-                        />
-                    )}
-                </form.AppField>
-            </div>
-
-            {/* Submit Button */}
-            <div style={{ marginTop: '24px' }}>
-                <button
-                    type="submit"
-                    style={{
-                        width: window.innerWidth > 768 ? 'auto' : '100%',
-                        minWidth: '180px',
-                        height: '48px',
-                        borderRadius: '12px',
-                        backgroundColor: primaryColor,
-                        color: isDark ? '#000' : '#fff',
-                        border: 'none',
-                        fontWeight: 700,
-                        fontSize: '14px',
-                        textTransform: 'uppercase',
-                        letterSpacing: '1px',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '10px',
-                        boxShadow: `0 10px 20px -10px ${primaryColor}88`,
-                        transition: 'transform 0.2s ease'
-                    }}
-                >
-                    Send Message
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="m22 2-7 20-4-9-9-4Z" />
-                        <path d="M22 2 11 13" />
-                    </svg>
-                </button>
-            </div>
-        </form.AppForm>
+            <button type="submit" className="pb-btn pb-btn-main">Send by email</button>
+            <p className="pb-note" role="status">
+                {opened
+                    ? `Press send in your email app to finish. If it did not open, call ${COMPANY.phones[0].display}.`
+                    : 'This opens your email app with the details filled in.'}
+            </p>
+        </form>
     )
 }

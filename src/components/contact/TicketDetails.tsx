@@ -115,7 +115,7 @@ export function TicketChatPage({ ticketId, onBack }: { ticketId: string, onBack:
                         No messages yet.
                     </p>
                 ) : messages.map((m: any, index: number) => {
-                    const isMe = m.sender?.role === 'user'
+                    const isMe = m.sender?.role !== 'admin'
                     return (
                         <div key={m.id || index} style={{
                             alignSelf: isMe ? 'flex-end' : 'flex-start',

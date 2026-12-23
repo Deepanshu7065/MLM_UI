@@ -1,12 +1,22 @@
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
+import { createFileRoute, Outlet, redirect, useLocation } from '@tanstack/react-router'
 import { Navbar } from '@/components/Layout/Navbar'
 import { GetSingleUser } from '@/hooks/useUser'
 import { useEffect } from 'react'
-import { setUser } from '@/store/user.store'
+import { setUser, userStore } from '@/store/user.store'
+import { useStore } from '@tanstack/react-store'
+import { useBookingRole } from '@/hooks/booking'
+import { isSwitched } from '@/lib/session'
+import { NoAccess } from '@/components/Booking/NoAccess'
+import { PageError } from '@/components/Layout/NotFound'
+import { SwitchedBar } from '@/components/Layout/SwitchUser'
 import { courseActions } from '@/components/Courses/addCourseStore'
 import { useGetCart } from '@/hooks/cart.mutate'
 import { useTheme } from '@/theme/ThemeProvider'
-import logoimg from '../../public/assets/logo.png'
+
+const ADMIN_PAGES = [
+  '/admin-dashboard', '/add-service', '/payments', '/all-users', '/all-orders',
+  '/employees', '/admin-ticket', '/withdrawal-history',
+]
 
 export const Route = createFileRoute('/_protected')({
   beforeLoad: () => {
@@ -24,7 +34,7 @@ function ProtectedLayout() {
   const rawUserId = localStorage.getItem('auth')
   const userId = rawUserId ? JSON.parse(rawUserId) : null
 
-  const { data: userData, isPending } = GetSingleUser({
+  const { data: userData, isPending, isError } = GetSingleUser({
     userId: userId?.userId
   })
 
@@ -44,7 +54,15 @@ function ProtectedLayout() {
     }
   }, [isPending, userData])
 
-  if (isPending || !userData) {
+  // Wait for the store, because every page reads the role from it.
+  const user = useStore(userStore, (s) => s.user)
+  const role = useBookingRole()
+  const pathname = useLocation({ select: (l) => l.pathname.replace(/\/$/, '') })
+  const blocked = role !== 'admin' && ADMIN_PAGES.includes(pathname)
+
+  if (isError) return <PageError />
+
+  if (isPending || !userData || !user || user.userId !== userData.user.userId) {
     return (
       <div
         style={{
@@ -58,12 +76,12 @@ function ProtectedLayout() {
       >
         {/* Loader Image */}
         <img
-          src={`${logoimg}`}
+          src="/assets/dm-logo.webp"
           alt="Loading..."
           style={{
             width: '250px',
-            height: '260px',
-            objectFit: 'contain',
+            height: 'auto',
+            borderRadius: '12px',
           }}
         />
       </div>
@@ -83,17 +101,20 @@ function ProtectedLayout() {
           display: 'flex',
           flexDirection: 'column',
           flex: 1,
+          minWidth: 0,
         }}
       >
         <Navbar />
+        <SwitchedBar name={user.name} role={user.role} />
 
         <main
           style={{
             flex: 1,
             backgroundColor: theme === 'dark' ? '#0f172a' : '#f8fafc',
+            paddingBottom: isSwitched() ? '5.5rem' : undefined,
           }}
         >
-          <Outlet />
+          {blocked ? <NoAccess who="admins" /> : <Outlet />}
         </main>
       </div>
     </div>

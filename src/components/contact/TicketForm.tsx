@@ -34,7 +34,7 @@ export default function TicketForm() {
             <h2 style={{ fontSize: '1.8rem', fontWeight: 'bold', marginBottom: '1.5rem' }}>Raise a Ticket</h2>
             <form.AppForm form={form}>
                 <form.AppField name="subject">
-                    {(field) => <FormInput field={field} type="text" placeholder="Issue Subject (e.g. Course Access)" style={inputStyle} />}
+                    {(field) => <FormInput field={field} type="text" placeholder="Issue subject (e.g. Booking #51, visit time)" style={inputStyle} />}
                 </form.AppField>
                 <form.AppField name="message">
                     {(field) => <FormInput field={field} type="text" placeholder="Describe your problem..." style={{ ...inputStyle, height: '120px' }} />}

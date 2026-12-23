@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { useUpdateCourseApi } from "@/hooks/courseApi";
 import { useTheme } from "@/theme/ThemeProvider";
-import { themeColors } from "@/theme/themeConfig";
+import { themeColors } from "@/theme/brandTheme";
 import { Loader2, Upload, ImageIcon, X, Save, Edit3 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -92,7 +92,7 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
     if (!course?.id) return;
 
     if (!formData.course_name.trim()) {
-      toast.error("Course name is required");
+      toast.error("Service name is required");
       return;
     }
     if (!formData.price) {
@@ -114,11 +114,11 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
       }
 
       await updateCourse({ id: course.id, data: fd });
-      toast.success("Course updated successfully!");
+      toast.success("Service updated");
       onOpenChange(false);
     } catch (err: any) {
       console.error("Course update failed:", err);
-      toast.error(err?.response?.data?.error || err?.message || "Failed to update course");
+      toast.error(err?.response?.data?.error || err?.message || "Could not update the service");
     }
   };
 
@@ -151,6 +151,7 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         style={{
+          zIndex: 1100, // above the sticky header
           maxWidth: "640px",
           width: "95vw",
           maxHeight: "90vh",
@@ -181,7 +182,7 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
                 <Edit3 size={18} />
               </div>
               <DialogTitle style={{ fontSize: "1.35rem", fontWeight: "900", margin: 0 }}>
-                Edit Course
+                Edit service
               </DialogTitle>
             </div>
             {course?.id && (
@@ -200,14 +201,14 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
             )}
           </div>
           <DialogDescription style={{ color: isDark ? c.textSecondary.dark : c.textSecondary.light, fontSize: "0.82rem", marginTop: "4px" }}>
-            Update all course details including image, name, pricing, SAC code, and description.
+            Change the photo, name, price, SAC code or description.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.1rem" }}>
           {/* Image Upload & Preview Section */}
           <div>
-            <label style={labelStyle}>Course Banner Image</label>
+            <label style={labelStyle}>Service photo</label>
             <div
               style={{
                 display: "flex",
@@ -308,7 +309,7 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
           {/* Grid fields */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" }}>
             <div>
-              <label style={labelStyle}>Course Name *</label>
+              <label style={labelStyle}>Service name *</label>
               <input
                 type="text"
                 name="course_name"
@@ -321,7 +322,7 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
             </div>
 
             <div>
-              <label style={labelStyle}>Price (₹) *</label>
+              <label style={labelStyle}>Price (₹, including GST) *</label>
               <input
                 type="number"
                 name="price"
@@ -335,7 +336,7 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
             </div>
 
             <div>
-              <label style={labelStyle}>Duration (Weeks)</label>
+              <label style={labelStyle}>Time on site (hours)</label>
               <input
                 type="number"
                 name="duration"
@@ -348,7 +349,7 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
             </div>
 
             <div>
-              <label style={labelStyle}>SAC Code / Category ID</label>
+              <label style={labelStyle}>SAC code</label>
               <input
                 type="text"
                 name="category_id"
@@ -360,7 +361,7 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
             </div>
 
             <div>
-              <label style={labelStyle}>Lessons Count</label>
+              <label style={labelStyle}>Number of staff</label>
               <input
                 type="number"
                 name="lesson"
@@ -375,9 +376,10 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
 
           {/* Description */}
           <div>
-            <label style={labelStyle}>Course Description</label>
+            <label style={labelStyle}>What is included</label>
             <textarea
               name="description"
+              maxLength={255}
               value={formData.description}
               onChange={handleInputChange}
               rows={4}

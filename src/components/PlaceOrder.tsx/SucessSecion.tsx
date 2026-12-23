@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle, Printer, BookOpen } from "lucide-react";
+import { CheckCircle, Printer, CalendarDays } from "lucide-react";
 import InvoiceTemplate from "../GlobalModal/PrintableInvoice";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useReactToPrint } from 'react-to-print';
@@ -156,22 +156,22 @@ const SuccessState: React.FC<SuccessStateProps> = ({
                     <CheckCircle size={42} color={accent} strokeWidth={2.5} />
                 </div>
 
-                <h2 style={styles.title(isDark)}>Order Confirmed!</h2>
+                <h2 style={styles.title(isDark)}>Booking confirmed!</h2>
                 <p style={styles.subtitle}>
-                    Your enrollment is complete. Get ready to start your learning journey!
+                    Your payment is received and your service is booked.
                 </p>
 
                 {/* Order ID pill */}
                 <div style={styles.pill(isDark)}>
-                    Order ID: <strong>#{resolvedOrderId || invoiceData?.orderId || invoiceData?.order_id || "—"}</strong>
+                    Booking ID: <strong>#{resolvedOrderId || invoiceData?.orderId || invoiceData?.order_id || "—"}</strong>
                 </div>
 
                 <div style={styles.btnRow}>
                     <button
-                        onClick={() => navigate({ to: "/mycourses" })}
+                        onClick={() => navigate({ to: /^\d+$/.test(String(resolvedOrderId)) ? `/booking/${resolvedOrderId}` : "/orders" })}
                         style={styles.btnPrimary(accent)}
                     >
-                        <BookOpen size={18} /> Go to my learning
+                        <CalendarDays size={18} /> View my booking
                     </button>
 
                     <button

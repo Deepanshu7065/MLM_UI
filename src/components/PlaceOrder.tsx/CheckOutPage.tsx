@@ -192,9 +192,9 @@ const PayoutPage = () => {
           setIsProcessing(false);
         }
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("❌ Payment Error:", error);
-      alert("Payment shuru nahi ho paya. Console check karein.");
+      alert(error?.response?.data?.error || "Payment could not be started. Please try again.");
       setLoading(false);
     }
   };
