@@ -1,9 +1,7 @@
 import { useState, type ReactNode } from "react"
-import { Link } from "@tanstack/react-router"
 import { useBookings } from "@/hooks/booking"
 import type { Booking, BookingScope } from "@/Apis/Booking/types"
-import { onImageError, rupees, serviceImage } from "../Courses/serviceUtils"
-import { serviceNames, STATUS_LABEL, statusTone, visitLabel } from "./bookingFlow"
+import { BookingCard } from "./BookingCard"
 import { PreviewBar } from "./PreviewBar"
 import "@/components/public/public.css"
 import "./booking.css"
@@ -36,11 +34,12 @@ const FILTERS: Record<BookingScope, Filter[]> = {
 
 const visitKey = (b: Booking) => (b.visit ? `${b.visit.date} ${b.visit.slot}` : "9999")
 
-export function BookingList({ scope, title, intro, empty }: {
+export function BookingList({ scope, title, intro, empty, action }: {
     scope: BookingScope
     title: string
     intro: string
     empty: ReactNode
+    action?: ReactNode
 }) {
     const { data, isLoading, isError, refetch } = useBookings(scope)
     const [picked, setPicked] = useState<number | null>(null)
@@ -57,7 +56,7 @@ export function BookingList({ scope, title, intro, empty }: {
         <div className="pb">
             <div className="pb-wrap pb-app" style={{ maxWidth: "62rem" }}>
                 <PreviewBar />
-                <div className="pb-top"><div><h1>{title}</h1><p>{intro}</p></div></div>
+                <div className="pb-top"><div><h1>{title}</h1><p>{intro}</p></div>{action}</div>
 
                 {isLoading ? (
                     <div className="sv-skel" aria-label="Loading bookings" />
@@ -80,29 +79,7 @@ export function BookingList({ scope, title, intro, empty }: {
                         </div>
                         {shown.length === 0 && <p className="pb-muted">Nothing here right now.</p>}
                         <div className="pb-card-list">
-                            {shown.map((b) => (
-                                <article key={b.orderId} className="bk-row">
-                                    <img src={serviceImage(b.services[0]?.image)} onError={onImageError} alt="" />
-                                    <div>
-                                        <h2>
-                                            <Link to="/booking/$orderId" params={{ orderId: String(b.orderId) }}>{serviceNames(b)}</Link>
-                                            {b.sample && <span className="bk-sample">Sample</span>}
-                                        </h2>
-                                        <div className="pb-muted">{visitLabel(b)}</div>
-                                        <div className="pb-muted">
-                                            #{b.orderId}
-                                            {scope !== "mine" && `, ${b.customer.name}`}
-                                            {scope === "all" && b.employee && `, assigned to ${b.employee.name}`}
-                                        </div>
-                                    </div>
-                                    <div className="bk-row-end">
-                                        <span className={`pb-status ${statusTone(b.status)}`} style={{ textTransform: "none" }}>
-                                            {b.paymentStatus === "pending" ? "Payment pending" : STATUS_LABEL[b.status]}
-                                        </span>
-                                        {scope !== "assigned" && <strong>{rupees(b.totalAmount)}</strong>}
-                                    </div>
-                                </article>
-                            ))}
+                            {shown.map((b) => <BookingCard key={b.orderId} booking={b} scope={scope} />)}
                         </div>
                     </>
                 )}

@@ -2,10 +2,8 @@ import { Link } from '@tanstack/react-router';
 import { bookingMode } from '@/hooks/booking';
 import { useGetUserOrder } from '@/hooks/Order.mutate';
 import { BookingList } from '../Booking/BookingList';
-import { onImageError, rupees, serviceImage } from '../Courses/serviceUtils';
-import { orderDate, paymentLabel, statusClass } from './orderStatus';
+import { OrderCard } from '../Booking/BookingCard';
 import '@/components/public/public.css';
-import '@/components/Booking/booking.css';
 
 const Empty = () => (
     <>
@@ -36,23 +34,7 @@ const OrdersOnly = () => {
                     <div className="pb-empty"><Empty /></div>
                 ) : (
                     <div className="pb-card-list">
-                        {orders.map((o) => (
-                            <article key={o.orderId} className="bk-row">
-                                <img src={serviceImage(o.ordered_courses?.[0]?.image)} onError={onImageError} alt="" />
-                                <div>
-                                    <h2>
-                                        <Link to="/booking/$orderId" params={{ orderId: String(o.orderId) }}>
-                                            {o.ordered_courses?.map((s: any) => s.course_name).join(', ') || 'Service'}
-                                        </Link>
-                                    </h2>
-                                    <div className="pb-muted">#{o.orderId}, {orderDate(o.created_at)}</div>
-                                </div>
-                                <div className="bk-row-end">
-                                    <span className={`pb-status ${statusClass(o.status)}`}>{paymentLabel(o.status)}</span>
-                                    <strong>{rupees(o.totalAmount)}</strong>
-                                </div>
-                            </article>
-                        ))}
+                        {orders.map((o) => <OrderCard key={o.orderId} order={o} />)}
                     </div>
                 )}
             </div>
@@ -69,6 +51,7 @@ const UserOrder = () =>
             title="My bookings"
             intro="Choose visit times, follow the work and see photos."
             empty={<Empty />}
+            action={<Link className="pb-btn pb-btn-main" to="/book-service">Book a service</Link>}
         />
     );
 

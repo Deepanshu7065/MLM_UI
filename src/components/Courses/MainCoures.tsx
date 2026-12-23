@@ -1,42 +1,23 @@
-import { Link } from "@tanstack/react-router"
-import { ArrowRight } from "lucide-react"
+import { GoodToKnow, HowBookingWorks } from "../Booking/BookingGuide"
+import { BookButton, CartBar } from "./CartControls"
 import { ServiceGrid } from "./ServiceGrid"
-import { useCartToggle } from "./serviceUtils"
 import "@/components/public/public.css"
 
 function MainCourses() {
-    const { cart, isInCart, toggle, isPending } = useCartToggle()
-
     return (
         <div className="pb">
             <div className="pb-wrap pb-app">
-                <div className="pb-top">
+                <section className="db-hero" style={{ marginBottom: "2rem" }}>
                     <div>
                         <h1>Book a service</h1>
-                        <p>Add one or more services, then check out.</p>
+                        <p style={{ marginBottom: 0 }}>Add what you need and pay once. Open any service to read what it covers, how long it takes and how many staff come.</p>
                     </div>
-                    {cart.length > 0 && (
-                        <Link className="pb-btn pb-btn-main" to="/cart">
-                            View cart ({cart.length}) <ArrowRight size={18} aria-hidden />
-                        </Link>
-                    )}
-                </div>
-                <ServiceGrid
-                    detailPath="/book-service/$id"
-                    action={(s) => {
-                        const added = isInCart(s.id)
-                        return (
-                            <button
-                                type="button"
-                                className={`pb-btn pb-btn-sm ${added ? "pb-btn-danger" : "pb-btn-main"}`}
-                                disabled={isPending}
-                                onClick={() => toggle(s)}
-                            >
-                                {added ? "Remove" : "Book"}
-                            </button>
-                        )
-                    }}
-                />
+                    <img src="/assets/cleaning/window.webp" alt="" />
+                </section>
+                <ServiceGrid searchable detailPath="/book-service/$id" action={(s) => <BookButton service={s} />} />
+                <HowBookingWorks />
+                <GoodToKnow />
+                <CartBar />
             </div>
         </div>
     )

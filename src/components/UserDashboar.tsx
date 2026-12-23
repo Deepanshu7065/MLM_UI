@@ -6,9 +6,12 @@ import { useGetWallet } from "@/hooks/earning.mutate"
 import { useGetUserOrder } from "@/hooks/Order.mutate"
 import { useTheme } from "@/theme/ThemeProvider"
 import { userStore } from "@/store/user.store"
-import { SERVICES } from "@/components/public/siteInfo"
-import { rupees } from "./Courses/serviceUtils"
-import { orderDate, paymentLabel, statusClass } from "./Order/orderStatus"
+import { bookingMode, useBookings } from "@/hooks/booking"
+import { BookButton, CartBar } from "./Courses/CartControls"
+import { ServiceGrid } from "./Courses/ServiceGrid"
+import { orderDate } from "./Order/orderStatus"
+import { BookingCard, OrderCard } from "./Booking/BookingCard"
+import { GoodToKnow } from "./Booking/BookingGuide"
 import { NextVisit } from "./Booking/NextVisit"
 import { PreviewBar } from "./Booking/PreviewBar"
 import WithdrawModal from "./RequestPaymentModal"
@@ -22,14 +25,18 @@ export const fmt = (n: number) =>
 
 export const UserDashboard = () => {
   const { data } = useGetWallet()
-  const { data: orderData, isLoading: ordersLoading } = useGetUserOrder()
+  const off = bookingMode === "off"
+  const orders = useGetUserOrder()
+  const bookings = useBookings("mine")
   const user = useStore(userStore, (s) => s.user)
   const { theme } = useTheme()
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false)
 
   const stats = (data as any)?.wallet
   const transactions: any[] = (data as any)?.transactions ?? []
-  const recent: any[] = (orderData?.orders ?? []).slice(0, 3)
+  const recentOrders: any[] = (orders.data?.orders ?? []).slice(0, 2)
+  const recentBookings = (bookings.data ?? []).slice(0, 2)
+  const hasRecent = (off ? recentOrders : recentBookings).length > 0
 
   // The rates come from the server, so this always matches what is actually paid.
   const rates = (data as any)?.commissionPercent
@@ -61,46 +68,37 @@ export const UserDashboard = () => {
         <NextVisit />
 
         <section className="pb-block">
-          <div className="pb-top"><h2>What we do</h2></div>
-          <div className="db-kinds">
-            {SERVICES.map((s) => (
-              <Link key={s.title} to="/book-service">
-                <img src={s.image} alt="" loading="lazy" />
-                <span>{s.title}</span>
-              </Link>
-            ))}
+          <div className="pb-top">
+            <div>
+              <h2>Book your next clean</h2>
+              <p>Prices include GST. Add to cart here, or open a service for details.</p>
+            </div>
+            <Link className="pb-link" to="/book-service">All services <ArrowRight size={16} aria-hidden /></Link>
           </div>
+          <ServiceGrid limit={3} detailPath="/book-service/$id" action={(s) => <BookButton service={s} />} />
         </section>
 
         <section className="pb-block">
           <div className="pb-top">
             <h2>Recent bookings</h2>
-            {recent.length > 0 && (
+            {hasRecent && (
               <Link className="pb-link" to="/orders">See all <ArrowRight size={16} aria-hidden /></Link>
             )}
           </div>
-          {ordersLoading ? (
+          {(off ? orders : bookings).isLoading ? (
             <p className="pb-muted">Loading bookings...</p>
-          ) : recent.length === 0 ? (
-            <p className="pb-muted">You have not booked a service yet.</p>
-          ) : (
-            <div className="pb-table">
-              <table>
-                <thead><tr><th>Booking</th><th>Date</th><th>Payment</th><th className="num">Total</th></tr></thead>
-                <tbody>
-                  {recent.map((o) => (
-                    <tr key={o.orderId}>
-                      <td><Link className="pb-link" to="/booking/$orderId" params={{ orderId: String(o.orderId) }}>#{o.orderId}</Link></td>
-                      <td>{orderDate(o.created_at)}</td>
-                      <td><span className={`pb-status ${statusClass(o.status)}`}>{paymentLabel(o.status)}</span></td>
-                      <td className="num">{rupees(o.totalAmount)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          ) : hasRecent ? (
+            <div className="pb-card-list">
+              {off
+                ? recentOrders.map((o) => <OrderCard key={o.orderId} order={o} />)
+                : recentBookings.map((b) => <BookingCard key={b.orderId} booking={b} scope="mine" />)}
             </div>
+          ) : (
+            <p className="pb-muted">You have not booked a service yet.</p>
           )}
         </section>
+
+        <GoodToKnow />
 
         <section className="pb-block">
           <div className="pb-top">
@@ -133,6 +131,7 @@ export const UserDashboard = () => {
             </div>
           )}
         </section>
+        <CartBar />
       </div>
       <WithdrawModal
         userId={transactions[0]?.userId}

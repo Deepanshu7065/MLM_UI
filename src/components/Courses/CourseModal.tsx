@@ -1,6 +1,12 @@
 import { useState } from "react"
 import { Link, useParams } from "@tanstack/react-router"
 import { ArrowLeft, Pencil } from "lucide-react"
+import { bookingMode } from "@/hooks/booking"
+import { calculateGSTDetails } from "@/lib/gstUtils"
+import { SLOTS } from "../Booking/bookingFlow"
+import { GoodToKnow, HowBookingWorks } from "../Booking/BookingGuide"
+import { BookButton, CartBar } from "./CartControls"
+import { ServiceGrid } from "./ServiceGrid"
 import { useGetSingleCourseApi } from "@/hooks/courseApi"
 import { EditCourseModal } from "./EditCourseModal"
 import { hours, onImageError, rupees, serviceImage, useCartToggle, useIsAdmin } from "./serviceUtils"
@@ -38,9 +44,12 @@ export const ViewOpenCourseDetails = () => {
     }
 
     const added = isInCart(service.id)
+    const gst = calculateGSTDetails(Number(service.price) || 0, false)
     const facts = [
         { label: "Time on site", value: hours(service.duration) },
         { label: "Staff", value: Number(service.lesson) > 0 ? String(service.lesson) : "" },
+        { label: "Price before GST", value: rupees(gst.subtotal) },
+        { label: "GST (18%)", value: rupees(gst.gstAmount) },
     ].filter((f) => f.value)
 
     return (
@@ -60,6 +69,15 @@ export const ViewOpenCourseDetails = () => {
                         <img src={serviceImage(service.image)} onError={onImageError} alt="" />
                         <h1 style={{ marginTop: "1.5rem" }}>{service.course_name}</h1>
                         <p>{service.description}</p>
+                        <h2>Visit times</h2>
+                        {bookingMode === "off" ? (
+                            <p>After payment, raise a ticket with your booking number, address and the time that suits you.</p>
+                        ) : (
+                            <>
+                                <p>After payment, choose any day from Monday to Saturday, starting tomorrow, and one of these arrival times.</p>
+                                <ul className="sv-slots">{SLOTS.map((s) => <li key={s.value}>{s.label}</li>)}</ul>
+                            </>
+                        )}
                     </div>
                     <aside className="pb-panel sv-side">
                         <div>
@@ -88,6 +106,24 @@ export const ViewOpenCourseDetails = () => {
                         )}
                     </aside>
                 </div>
+
+                <HowBookingWorks />
+                <GoodToKnow />
+                <section className="pb-block">
+                    <div className="pb-top">
+                        <h2>Other services</h2>
+                        <Link className="pb-link" to={listPath}>See all</Link>
+                    </div>
+                    <ServiceGrid
+                        limit={3}
+                        exclude={service.id}
+                        detailPath={loggedIn ? "/book-service/$id" : "/services/$id"}
+                        action={(s) => loggedIn
+                            ? <BookButton service={s} />
+                            : <Link className="pb-btn pb-btn-main pb-btn-sm" to="/sign-in">Log in to book</Link>}
+                    />
+                </section>
+                {loggedIn && <CartBar />}
             </div>
             <EditCourseModal course={service} open={isEditing} onOpenChange={setIsEditing} />
         </div>

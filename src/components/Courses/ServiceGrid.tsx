@@ -1,16 +1,20 @@
 import { useState, type ReactNode } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
-import { Pencil } from "lucide-react"
+import { Clock, Pencil, Users } from "lucide-react"
 import { CourseApi } from "@/Apis/Courses/courseApi"
 import { EditCourseModal } from "./EditCourseModal"
 import { hours, onImageError, rupees, serviceImage, useIsAdmin } from "./serviceUtils"
 
-export function ServiceGrid({ detailPath, action }: {
+export function ServiceGrid({ detailPath, action, limit, exclude, searchable }: {
     detailPath: "/services/$id" | "/book-service/$id"
     action: (service: any) => ReactNode
+    limit?: number
+    exclude?: number
+    searchable?: boolean
 }) {
     const isAdmin = useIsAdmin()
+    const [search, setSearch] = useState("")
     const [editing, setEditing] = useState<any | null>(null)
     const { data, isLoading, isError, refetch } = useQuery({
         queryKey: ["courses"],
@@ -20,7 +24,7 @@ export function ServiceGrid({ detailPath, action }: {
     if (isLoading) {
         return (
             <div className="sv-grid" aria-label="Loading services" aria-busy="true">
-                {Array.from({ length: 6 }, (_, i) => <div key={i} className="sv-skel" />)}
+                {Array.from({ length: limit ?? 6 }, (_, i) => <div key={i} className="sv-skel" />)}
             </div>
         )
     }
@@ -45,10 +49,32 @@ export function ServiceGrid({ detailPath, action }: {
         )
     }
 
+    const words = search.toLowerCase().split(/\s+/).filter(Boolean)
+    const shown = services
+        .filter((s) => s.id !== exclude)
+        .filter((s) => words.every((w) => `${s.course_name} ${s.description ?? ""}`.toLowerCase().includes(w)))
+        .slice(0, limit)
+
     return (
         <>
+            {searchable && services.length > 3 && (
+                <div className="sv-search">
+                    <input
+                        type="search" value={search} onChange={(e) => setSearch(e.target.value)}
+                        placeholder="Search, for example kitchen" aria-label="Search services"
+                    />
+                    <span className="pb-muted" role="status">{shown.length} {shown.length === 1 ? "service" : "services"}</span>
+                </div>
+            )}
+            {shown.length === 0 && words.length > 0 && (
+                <div className="pb-empty">
+                    <h2>No match for "{search.trim()}"</h2>
+                    <p>Try another word, or see everything we offer.</p>
+                    <button type="button" className="pb-btn pb-btn-main" onClick={() => setSearch("")}>Show all services</button>
+                </div>
+            )}
             <div className="sv-grid">
-                {services.map((s) => (
+                {shown.map((s) => (
                     <article key={s.id} className="sv-card">
                         <img src={serviceImage(s.image)} onError={onImageError} alt="" loading="lazy" />
                         {isAdmin && (
@@ -59,10 +85,14 @@ export function ServiceGrid({ detailPath, action }: {
                         <div className="sv-body">
                             <h3><Link to={detailPath} params={{ id: String(s.id) }}>{s.course_name}</Link></h3>
                             <p className="pb-muted">{s.description}</p>
+                            <ul className="sv-tags">
+                                {hours(s.duration) && <li><Clock size={15} aria-hidden /> {hours(s.duration)}</li>}
+                                {Number(s.lesson) > 0 && <li><Users size={15} aria-hidden /> {s.lesson} staff</li>}
+                            </ul>
                             <div className="sv-foot">
                                 <div>
                                     <div className="sv-price">{rupees(s.price)}</div>
-                                    <small className="pb-muted">{hours(s.duration)}</small>
+                                    <small className="pb-muted">Including GST</small>
                                 </div>
                                 {action(s)}
                             </div>
