@@ -1,6 +1,8 @@
 .bk-preview { margin-bottom: 1rem; font-size: 0.92rem; color: var(--muted); }
 .bk-sample { margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 6px; background: var(--bg-alt); color: var(--muted); font: 600 0.8rem "Figtree", sans-serif; letter-spacing: 0; vertical-align: middle; }
 
+.bk-search { width: 100%; min-height: 3rem; margin-bottom: 1rem; padding: 0.6rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card, transparent); color: var(--text); font: inherit; font-size: 1rem; }
+.bk-search:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
 .bk-filters { display: flex; gap: 0.5rem; overflow-x: auto; padding: 4px 4px 0.75rem; margin: -4px -4px 0.75rem; }
 .bk-filters button { flex-shrink: 0; min-height: 2.6rem; padding: 0.4rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font-weight: 600; cursor: pointer; }
 .bk-filters button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
@@ -109,3 +111,10 @@
 .nt-push .pb-btn { margin-top: 0.9rem; }
 .pb-panel.nt-push { margin-bottom: 1.25rem; }
 .nt-push.in-menu { padding: 0.35rem 0.85rem; font-size: 0.85rem; }
+
+/* Phones: the history starts near the top of the screen */
+@media (max-width: 768px) {
+  .nt-push .nt-note { display: none; }
+  .pb-panel.nt-push { padding: 0.75rem 1.1rem; margin-bottom: 0.9rem; }
+  .pb-panel.nt-push .pb-btn { margin: 0.4rem 0 0.25rem; }
+}

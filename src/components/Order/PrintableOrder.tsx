@@ -2,11 +2,12 @@ import { useRef, useState } from 'react';
 import { Printer, Loader } from 'lucide-react';
 import { useReactToPrint } from 'react-to-print';
 import { useGetInvoiceData } from '@/hooks/Payment.mutate';
-import InvoiceTemplate from '../GlobalModal/PrintableInvoice';
+import InvoiceTemplate, { invoiceTitle } from '../GlobalModal/PrintableInvoice';
 
 // ─── Per-order print component ────────────────────────────────────────────────
 export const PrintableOrder = ({ order, orderId, isDark, c }: { order?: any, orderId: string | number, isDark: boolean, c: any }) => {
     const invoiceRef = useRef<HTMLDivElement>(null);
+    const printed = useRef<any>(order || null);
     const [invoiceData, setInvoiceData] = useState<any>(order || null);
 
     // ✅ mutation — sirf button click pe call hoga, automatic nahi
@@ -14,7 +15,7 @@ export const PrintableOrder = ({ order, orderId, isDark, c }: { order?: any, ord
 
     const handlePrint = useReactToPrint({
         contentRef: invoiceRef,
-        documentTitle: `Invoice-${orderId}`,
+        documentTitle: () => invoiceTitle(printed.current, orderId),
         pageStyle: `
             @page { size: A4; margin: 20mm; }
             body { background: #fff !important; }
@@ -48,6 +49,7 @@ export const PrintableOrder = ({ order, orderId, isDark, c }: { order?: any, ord
                 user: fetchedData?.user || order?.user,
             };
 
+            printed.current = merged;
             setInvoiceData(merged);
             // Re-render ke baad print
             setTimeout(() => handlePrint(), 300);

@@ -160,6 +160,7 @@ export function BookingDetails() {
                             <h2>Payment</h2>
                             <dl className="pb-facts">
                                 <div><dt>Status</dt><dd>{paymentLabel(booking.paymentStatus)}</dd></div>
+                                {booking.invoice_no && <div><dt>Invoice No</dt><dd>{booking.invoice_no}</dd></div>}
                                 {booking.payment?.payment_method && <div><dt>Paid by</dt><dd>{booking.payment.payment_method.toUpperCase()}</dd></div>}
                                 {booking.payment?.payment_id && <div><dt>Payment ID</dt><dd>{booking.payment.payment_id}</dd></div>}
                                 <div className="total"><dt>Total, incl. GST</dt><dd>{rupees(booking.totalAmount)}</dd></div>

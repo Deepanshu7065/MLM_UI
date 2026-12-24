@@ -3,6 +3,10 @@ import React from "react";
 import { BillAddress, } from "./Address";
 import { calculateGSTDetails } from "@/lib/gstUtils";
 
+/** File name of the saved PDF. Slashes are not allowed in file names. */
+export const invoiceTitle = (data: { invoice_no?: string | null } | null | undefined, orderId: string | number) =>
+    `Invoice-${data?.invoice_no?.replaceAll("/", "-") ?? (orderId || "order")}`;
+
 const InvoiceTemplate = React.forwardRef<HTMLDivElement, { data?: any }>(
     ({ data }, ref) => {
         if (!data) return null;
@@ -91,6 +95,7 @@ const InvoiceTemplate = React.forwardRef<HTMLDivElement, { data?: any }>(
                         <p style={{ margin: '2px 0', color: '#555', fontSize: '12px' }}>{customerPhone}</p>
                     </div>
                     <div style={{ textAlign: 'right', fontSize: '13px' }}>
+                        {data.invoice_no && <p style={{ margin: '3px 0' }}><strong>Invoice No:</strong> {data.invoice_no}</p>}
                         <p style={{ margin: '3px 0' }}><strong>Order ID:</strong> #{data.orderId ?? data.order_id ?? data.id ?? "—"}</p>
                         <p style={{ margin: '3px 0' }}>
                             <strong>Date:</strong> {data.created_at || data.createdAt || data.date ? moment(data.created_at || data.createdAt || data.date).format('DD MMM, YYYY') : moment().format('DD MMM, YYYY')}

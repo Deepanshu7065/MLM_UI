@@ -32,6 +32,13 @@ const FILTERS: Record<BookingScope, Filter[]> = {
     ],
 }
 
+/** Every word typed must be in the invoice number, booking number, customer or service. */
+const matches = (b: Booking, typed: string) => {
+    const text = [b.invoice_no, `#${b.orderId}`, b.customer.name, b.customer.phone, b.customer.email, ...b.services.map((s) => s.course_name)]
+        .filter(Boolean).join(" ").toLowerCase()
+    return typed.toLowerCase().split(/\s+/).every((word) => text.includes(word))
+}
+
 const visitKey = (b: Booking) => (b.visit ? `${b.visit.date} ${b.visit.slot}` : "9999")
 
 export function BookingList({ scope, title, intro, empty, action }: {
@@ -43,13 +50,15 @@ export function BookingList({ scope, title, intro, empty, action }: {
 }) {
     const { data, isLoading, isError, refetch } = useBookings(scope)
     const [picked, setPicked] = useState<number | null>(null)
+    const [typed, setTyped] = useState("")
+    const search = scope === "assigned" ? "" : typed.trim()
     const filters = FILTERS[scope]
     const bookings = data ?? []
 
     // Open on the first tab that has something in it.
     const firstWithItems = Math.max(0, filters.findIndex((f) => bookings.some(f.match)))
     const index = picked ?? firstWithItems
-    const shown = bookings.filter(filters[index].match)
+    const shown = bookings.filter(search ? (b) => matches(b, search) : filters[index].match)
     if (scope === "assigned") shown.sort((a, b) => visitKey(a).localeCompare(visitKey(b)))
 
     return (
@@ -70,14 +79,21 @@ export function BookingList({ scope, title, intro, empty, action }: {
                     <div className="pb-empty">{empty}</div>
                 ) : (
                     <>
-                        <div className="bk-filters" role="group" aria-label="Filter bookings">
+                        {scope !== "assigned" && (
+                            <input
+                                type="search" className="bk-search" value={typed} onChange={(e) => setTyped(e.target.value)}
+                                aria-label="Search bookings and invoices"
+                                placeholder={scope === "all" ? "Search invoice no, booking no or customer" : "Search invoice no or booking no"}
+                            />
+                        )}
+                        {!search && <div className="bk-filters" role="group" aria-label="Filter bookings">
                             {filters.map((f, i) => (
                                 <button key={f.label} type="button" aria-pressed={i === index} onClick={() => setPicked(i)}>
                                     {f.label} ({bookings.filter(f.match).length})
                                 </button>
                             ))}
-                        </div>
-                        {shown.length === 0 && <p className="pb-muted">Nothing here right now.</p>}
+                        </div>}
+                        {shown.length === 0 && <p className="pb-muted">{search ? `No booking or invoice matches "${search}".` : "Nothing here right now."}</p>}
                         <div className="pb-card-list">
                             {shown.map((b) => <BookingCard key={b.orderId} booking={b} scope={scope} />)}
                         </div>

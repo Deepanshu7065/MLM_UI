@@ -14,7 +14,7 @@ export function PushToggle({ inMenu = false }: { inMenu?: boolean }) {
             >
                 <span>
                     <strong>Booking alerts</strong>
-                    {!inMenu && <small>{problem ?? (loading ? "Checking..." : on && saving ? "Setting up this browser. The first time can take up to a minute, keep this page open." : "Show new, cancelled and completed bookings on this device, even when the site is closed.")}</small>}
+                    {!inMenu && <small className={problem || loading || saving ? "" : "nt-note"}>{problem ?? (loading ? "Checking..." : on && saving ? "Setting up this browser. The first time can take up to a minute, keep this page open." : "Show new, cancelled and completed bookings on this device, even when the site is closed.")}</small>}
                 </span>
                 <i aria-hidden />
             </button>

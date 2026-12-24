@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle, Printer, CalendarDays } from "lucide-react";
-import InvoiceTemplate from "../GlobalModal/PrintableInvoice";
+import InvoiceTemplate, { invoiceTitle } from "../GlobalModal/PrintableInvoice";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useReactToPrint } from 'react-to-print';
 import { useGetInvoiceData } from "@/hooks/Payment.mutate";
@@ -62,6 +62,7 @@ const SuccessState: React.FC<SuccessStateProps> = ({
     };
 
     const [invoiceData, setInvoiceData] = useState<any>(baseOrderData);
+    const printed = useRef<any>(null);
     const [isPrinting, setIsPrinting] = useState(false);
     const { mutateAsync: fetchInvoice, isPending } = useGetInvoiceData();
     const accent = isDark ? c.primary.dark : c.primary.light;
@@ -69,7 +70,7 @@ const SuccessState: React.FC<SuccessStateProps> = ({
 
     const handlePrint = useReactToPrint({
         contentRef: invoiceRef,
-        documentTitle: `Invoice-${resolvedOrderId || "order"}`,
+        documentTitle: () => invoiceTitle(printed.current, resolvedOrderId),
         pageStyle: `
       @page { size: A4; margin: 20mm; }
       body { background: #fff !important; }
@@ -103,7 +104,7 @@ const SuccessState: React.FC<SuccessStateProps> = ({
             const currentCourses =
                 dataToPrint?.ordered_courses || dataToPrint?.courses || dataToPrint?.items;
 
-            if ((!currentCourses || currentCourses.length === 0) && idToFetch) {
+            if ((!currentCourses || currentCourses.length === 0 || !dataToPrint?.invoice_no) && idToFetch) {
                 try {
                     const res = await fetchInvoice(idToFetch);
                     const fetched = res?.data || res;
@@ -123,6 +124,7 @@ const SuccessState: React.FC<SuccessStateProps> = ({
             }
 
             if (dataToPrint) {
+                printed.current = dataToPrint;
                 setTimeout(() => {
                     handlePrint();
                     setIsPrinting(false);
@@ -164,6 +166,7 @@ const SuccessState: React.FC<SuccessStateProps> = ({
                 {/* Order ID pill */}
                 <div style={styles.pill(isDark)}>
                     Booking ID: <strong>#{resolvedOrderId || invoiceData?.orderId || invoiceData?.order_id || "—"}</strong>
+                    {invoiceData?.invoice_no && <><br />Invoice No: <strong>{invoiceData.invoice_no}</strong></>}
                 </div>
 
                 <div className="done-buttons" style={styles.btnRow}>

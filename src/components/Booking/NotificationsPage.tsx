@@ -117,7 +117,7 @@ export function NotificationsPage() {
                                         ))}
                                     </div>
                                     {n.event !== "test" && <span className="nt-open" aria-hidden>View booking</span>}
-                                    {canSend && ["failed", "off"].includes(n.status) && (
+                                    {canSend && n.event !== "test" && ["failed", "off"].includes(n.status) && (
                                         <button type="button" className="pb-btn pb-btn-line pb-btn-sm" disabled={sendAgain.isPending} onClick={() => sendAgain.mutate(n.id)}>
                                             Send again
                                         </button>

@@ -46,6 +46,7 @@ export interface Booking {
     employee: Person | null
     events: { status: BookingStatus; at: string }[]
     photos: BookingPhoto[]
+    invoice_no?: string | null // made when the payment goes through
     payment?: { payment_method?: string; payment_id?: string } | null
     order?: any // raw order, used by the invoice
     sample?: boolean // preview mode only

@@ -60,7 +60,7 @@ export function BookingCard({ booking: b, scope }: { booking: Booking; scope: Bo
                             <Link to="/booking/$orderId" params={{ orderId: String(b.orderId) }}>{serviceNames(b)}</Link>
                             {b.sample && <span className="bk-sample">Sample</span>}
                         </h2>
-                        <span className="pb-muted">Booking #{b.orderId}</span>
+                        <span className="pb-muted">Booking #{b.orderId}{b.invoice_no && `, invoice ${b.invoice_no}`}</span>
                     </div>
                     <span className={`pb-status ${statusTone(b.status)}`} style={{ textTransform: "none" }}>
                         {b.paymentStatus === "pending" && b.status !== "closed" ? "Payment pending" : STATUS_LABEL[b.status]}

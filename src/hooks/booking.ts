@@ -7,13 +7,14 @@ import { previewBookingApi } from "@/Apis/Booking/previewBookingApi"
 import type { BookingApi, BookingRole, BookingScope } from "@/Apis/Booking/types"
 
 /**
- * live:    VITE_BOOKING_API=live, once the backend endpoints exist
- * preview: `npm run dev`, or VITE_BOOKING_API=preview. Saved in this browser only.
- * off:     normal production build. No scheduling, so no customer thinks a time was saved.
+ * live:    normal production build. Bookings and notifications come from MLM_SERVER.
+ * preview: `npm run dev`. Sample bookings, saved in this browser only.
+ * off:     no scheduling.
+ * VITE_BOOKING_API=live, preview or off chooses one for any build.
  */
 const flag = import.meta.env.VITE_BOOKING_API
 export const bookingMode: "live" | "preview" | "off" =
-    flag === "live" ? "live" : flag === "preview" || import.meta.env.DEV ? "preview" : "off"
+    flag === "live" || flag === "preview" || flag === "off" ? flag : import.meta.env.DEV ? "preview" : "live"
 
 const bookingApi: BookingApi = bookingMode === "live" ? liveBookingApi : previewBookingApi
 
