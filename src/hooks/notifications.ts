@@ -61,10 +61,11 @@ export const useReadWithBooking = (orderId: string) => {
     }, [hasUnread, orderId, queryClient])
 }
 
+/** Marks one booking's notifications as read, or all of them. */
 export const useMarkRead = () => {
     const queryClient = useQueryClient()
     return useMutation({
-        mutationFn: () => api.post("/notifications/read"),
+        mutationFn: (orderId?: number) => api.post("/notifications/read", { orderId }),
         onSuccess: () => queryClient.invalidateQueries({ queryKey: KEY }),
     })
 }
