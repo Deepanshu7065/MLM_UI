@@ -7,7 +7,7 @@ import { timeLabel } from "./bookingFlow"
 import "@/components/public/public.css"
 import "./booking.css"
 
-const TONE = { booked: "wait", completed: "good", cancelled: "bad" }
+const TONE = { booked: "wait", completed: "good", cancelled: "bad", test: "wait" }
 const DELIVERY: Record<BookingNotification["status"], string> = {
     pending: "Waiting to be sent",
     sending: "Sending",
@@ -90,7 +90,7 @@ export function NotificationsPage() {
                 ) : isLoading ? (
                     <div className="sv-skel" aria-label="Loading notifications" />
                 ) : list.length === 0 ? (
-                    <div className="pb-empty"><h2>{FILTERS.find((f) => f.show === show)!.none}</h2><p>Each new, completed or cancelled booking is saved here.</p></div>
+                    <div className="pb-empty"><h2>{FILTERS.find((f) => f.show === show)!.none}</h2><p>Each new, completed or cancelled booking is saved here, and test alerts too.</p></div>
                 ) : (
                     <div className="pb-card-list">
                         {list.map((n, i) => (
@@ -99,24 +99,24 @@ export function NotificationsPage() {
                             <article className={`pb-panel nt-row ${n.read_at ? "" : "new"}`}>
                                 <div className="bk-card-top">
                                     <div>
-                                        <h3><Link to="/booking/$orderId" params={{ orderId: String(n.orderId) }}>{n.details.title} {n.details.booking}</Link></h3>
+                                        <h3>{n.event === "test" ? "Test alert" : <Link to="/booking/$orderId" params={{ orderId: String(n.orderId) }}>{n.details.title} {n.details.booking}</Link>}</h3>
                                         <span className="pb-muted">{timeLabel(n.created_at)}{!n.read_at && ", new"}</span>
                                     </div>
                                     <span className={`pb-status ${TONE[n.event]}`}>{n.event}</span>
                                 </div>
-                                <dl className="bk-card-facts">
+                                {n.event !== "test" && <dl className="bk-card-facts">
                                     <div><dt>Service</dt><dd>{n.details.services || "-"}</dd></div>
                                     <div><dt>Customer</dt><dd>{n.details.customer || "-"}</dd></div>
                                     <div><dt>Visit</dt><dd>{n.details.visit}</dd></div>
                                     <div><dt>Amount</dt><dd>{n.details.amount.replace("Rs ", "₹")}</dd></div>
-                                </dl>
+                                </dl>}
                                 <div className="nt-foot">
                                     <div className="pb-muted">
                                         {n.messages?.map((m) => (
                                             <div key={m.id}>{sentTo(m.phone)}: {DELIVERY[m.status]}{m.status !== "sent" && m.error && ` (${m.error})`}</div>
                                         ))}
                                     </div>
-                                    <span className="nt-open" aria-hidden>View booking</span>
+                                    {n.event !== "test" && <span className="nt-open" aria-hidden>View booking</span>}
                                     {canSend && ["failed", "off"].includes(n.status) && (
                                         <button type="button" className="pb-btn pb-btn-line pb-btn-sm" disabled={sendAgain.isPending} onClick={() => sendAgain.mutate(n.id)}>
                                             Send again

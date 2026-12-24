@@ -10,7 +10,7 @@ type SendStatus = "pending" | "sending" | "sent" | "failed" | "off"
 
 export type BookingNotification = {
     id: number
-    event: "booked" | "completed" | "cancelled"
+    event: "booked" | "completed" | "cancelled" | "test" // a test alert has no booking
     orderId: number
     details: { title: string; booking: string; customer: string; services: string; amount: string; visit: string }
     status: SendStatus // "sent" only when every number got it

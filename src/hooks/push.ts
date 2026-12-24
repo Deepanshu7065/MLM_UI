@@ -59,7 +59,10 @@ export const usePush = () => {
     const saving = useIsMutating({ mutationKey: KEY }) > 0
     const test = useMutation({
         mutationFn: sendTestPush,
-        onSuccess: () => toast.success("Test alert sent"),
+        onSuccess: () => {
+            toast.success("Test alert sent")
+            void queryClient.invalidateQueries({ queryKey: ["notifications"] })
+        },
         onError: (err) => toast.error(reason(err, "Could not send the test. Please try again.")),
     })
 
