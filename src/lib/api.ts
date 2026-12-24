@@ -1,7 +1,7 @@
 
 import axios from "axios";
 import { toast } from "sonner";
-import { clearSession, isSwitched, switchBack } from "./session";
+import { clearSession, isSwitched, rememberPage, switchBack } from "./session";
 
 const SESSION_ERRORS = ["Token invalid or expired", "Token missing", "User no longer exists"];
 
@@ -37,9 +37,10 @@ api.interceptors.response.use(
       if (isSwitched()) {
         switchBack();
       } else {
+        rememberPage();
         clearSession();
         toast.error("Session expired! Please login again.");
-        window.location.href = "/";
+        window.location.href = "/sign-in";
       }
     }
 

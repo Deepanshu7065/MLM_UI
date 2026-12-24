@@ -87,3 +87,18 @@
 .nt-row h2 { font-size: 1.15rem; }
 .nt-row h2 a:hover { text-decoration: underline; }
 .nt-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; font-size: 0.95rem; overflow-wrap: anywhere; }
+
+/* Booking alerts switch. In the menus it sits outside .pb, so it uses no variables. */
+.nt-push [role="switch"] { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.4; text-align: left; cursor: pointer; }
+.nt-push [role="switch"]:disabled { cursor: default; }
+.nt-push [role="switch"]:focus-visible { outline: 3px solid #ffb627; outline-offset: 3px; border-radius: 8px; }
+.nt-push strong, .nt-push small { display: block; }
+.nt-push small { margin-top: 0.15rem; font-size: 0.95rem; color: var(--muted); }
+.nt-push i { flex-shrink: 0; width: 3.1rem; height: 1.8rem; padding: 0.2rem; border-radius: 999px; background: #8d877d; transition: background-color 0.18s; }
+.nt-push i::before { content: ""; display: block; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #fff; transition: transform 0.18s; }
+.nt-push [aria-checked="true"] i { background: #ffb627; }
+.nt-push [aria-checked="true"] i::before { background: #16120d; transform: translateX(1.3rem); }
+.nt-push [role="switch"]:disabled i { opacity: 0.5; }
+.nt-push .pb-btn { margin-top: 0.9rem; }
+.pb-panel.nt-push { margin-bottom: 1.25rem; }
+.nt-push.in-menu { padding: 0.35rem 0.85rem; font-size: 0.85rem; }

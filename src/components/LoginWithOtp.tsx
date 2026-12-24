@@ -1,3 +1,4 @@
+import { pageAfterLogin } from "@/lib/session"
 import { useEffect, useState } from "react"
 import { useNavigate } from "@tanstack/react-router"
 import { ArrowLeft, Mail, ShieldCheck, User, Loader2 } from "lucide-react"
@@ -63,7 +64,7 @@ export function LoginWithOtp({ open, onOpenChange, onSuccess }: {
         if (res?.success) {
           localStorage.setItem("token", res.token)
           localStorage.setItem("auth", JSON.stringify({ userId: value.userId }))
-          handleClose(); onSuccess ? onSuccess() : navigate({ to: "/dashboard" })
+          handleClose(); onSuccess ? onSuccess() : navigate({ to: pageAfterLogin() })
         } else setErrorMessage(res?.error || "Invalid OTP")
       } catch (err: any) { setErrorMessage(err?.response?.data?.error || "Failed") }
       finally { setLoading(false) }

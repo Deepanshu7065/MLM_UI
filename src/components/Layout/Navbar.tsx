@@ -19,6 +19,9 @@ import { bookingMode, useBookingRole } from "@/hooks/booking";
 import { useNotifications } from "@/hooks/notifications";
 import { Button } from "../ui/button";
 import { SwitchDialog } from "./SwitchDialog";
+import { PushToggle } from "../Booking/PushToggle";
+import { turnPushOff } from "@/lib/push";
+import { usePushByDefault } from "@/hooks/push";
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -38,6 +41,7 @@ export function Navbar() {
   // The login itself, also while an admin previews another role
   const realAdmin = userDetails?.role === "admin";
   const [isSwitchOpen, setIsSwitchOpen] = useState(false);
+  usePushByDefault();
   const unread = useNotifications().data?.unread ?? 0;
   const cart = useStore(CourseStore, (s) => s.cart);
   const isDark = theme === "dark";
@@ -100,6 +104,8 @@ export function Navbar() {
   const isActivityActive = activityLinks.some(l => location.pathname === l.to);
 
   const handleLogOut = () => {
+    // The next person on this computer must not get the admin's alerts.
+    if (realAdmin) turnPushOff().catch(() => {});
     clearSession();
     setUser(null);
     CourseStore.setState(() => ({ cart: [] }));
@@ -317,6 +323,9 @@ export function Navbar() {
           width: 100%; display: flex; align-items: center; gap: 0.85rem; padding: 0.9rem 1.1rem;
           border: 0; border-radius: 14px; background: #ffb627; color: #16120d; text-align: left; cursor: pointer; font-family: inherit;
         }
+        .mob-push { margin-top: 0.75rem; }
+        .mob-push:empty { display: none; }
+        .mob-push .nt-push { font-size: 0.95rem; padding: 0.45rem 1.1rem; }
         .mob-switch strong, .mob-switch small { display: block; line-height: 1.35; }
         .mob-switch small { font-size: 0.8rem; }
 
@@ -478,6 +487,7 @@ export function Navbar() {
                       </div>
                       <span style={{ fontSize: "0.82rem", fontWeight: 700 }}>Switch user</span>
                     </button>
+                    <PushToggle inMenu />
                     {adminLinks.map(({ to, label, icon: Icon }) => {
                       const isActive = location.pathname.startsWith(to);
                       return (
@@ -627,6 +637,8 @@ export function Navbar() {
                 </span>
               </button>
             )}
+
+            {userAdmin && <div className="mob-card mob-push"><PushToggle inMenu /></div>}
 
             {/* Main Pages */}
             <p className="mob-section-label" style={{ color: getColor("navLink") }}>Navigation</p>

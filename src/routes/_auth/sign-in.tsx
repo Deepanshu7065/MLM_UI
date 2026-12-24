@@ -1,5 +1,6 @@
 import { createFileRoute, Link, redirect, useNavigate } from '@tanstack/react-router'
 import { useAppForm } from '@/hooks/useAppForm'
+import { pageAfterLogin } from '@/lib/session'
 import { FormInput, PasswordInput } from '@/components/form/FormInput'
 import { NavList } from '@/components/Layout/NavList'
 import { VerifyPassword } from '@/hooks/useUser'
@@ -45,7 +46,7 @@ function SignInPage() {
         const res = await mutateAsync({ data: value });
         localStorage.setItem("token", res.token);
         localStorage.setItem("auth", JSON.stringify({ userId: value.userId }));
-        navigate({ to: "/dashboard" });
+        navigate({ to: pageAfterLogin() });
       } catch (err: any) {
         setApiError(err?.response?.data?.message || "Invalid credentials")
       }

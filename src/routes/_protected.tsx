@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { setUser, userStore } from '@/store/user.store'
 import { useStore } from '@tanstack/react-store'
 import { useBookingRole } from '@/hooks/booking'
-import { isSwitched } from '@/lib/session'
+import { isSwitched, rememberPage } from '@/lib/session'
 import { NoAccess } from '@/components/Booking/NoAccess'
 import { PageError } from '@/components/Layout/NotFound'
 import { SwitchedBar } from '@/components/Layout/SwitchUser'
@@ -22,6 +22,7 @@ export const Route = createFileRoute('/_protected')({
   beforeLoad: () => {
     const token = localStorage.getItem('token')
     if (!token) {
+      rememberPage()
       throw redirect({ to: '/sign-in' })
     }
   },

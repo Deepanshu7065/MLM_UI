@@ -18,7 +18,7 @@ export type BookingNotification = {
     created_at: string
 }
 
-type Response = { notifications: BookingNotification[]; unread: number; phones?: string[]; whatsappReady: boolean }
+type Response = { notifications: BookingNotification[]; unread: number; phones?: string[]; whatsappReady: boolean; channels?: { name: "telegram" | "whatsapp" | "push"; ready: boolean }[] }
 
 const KEY = ["notifications"]
 
@@ -45,7 +45,7 @@ export const useSendAgain = () => {
     const queryClient = useQueryClient()
     return useMutation({
         mutationFn: (id: number) => api.post(`/notifications/${id}/send`),
-        onSuccess: () => toast.success("Sent on WhatsApp"),
+        onSuccess: () => toast.success("Message sent"),
         onError: (err: any) => toast.error(err?.response?.data?.message || "Could not send. Please try again."),
         onSettled: () => queryClient.invalidateQueries({ queryKey: KEY }),
     })
