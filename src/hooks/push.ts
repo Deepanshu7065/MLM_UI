@@ -1,8 +1,8 @@
 import { useEffect } from "react"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useIsMutating, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useStore } from "@tanstack/react-store"
 import { toast } from "sonner"
-import { pushSupport, readPushState, sendTestPush, setTurnedOff, turnedOff, turnPushOff, turnPushOn } from "@/lib/push"
+import { lastPushState, pushSupport, readPushState, sendTestPush, setTurnedOff, turnedOff, turnPushOff, turnPushOn } from "@/lib/push"
 import { userStore } from "@/store/user.store"
 import { bookingMode } from "./booking"
 
@@ -18,25 +18,45 @@ export const usePush = () => {
         queryKey: KEY,
         queryFn: readPushState,
         enabled: isAdmin && bookingMode !== "off" && support === "yes",
+        placeholderData: support === "yes" ? lastPushState : undefined,
         staleTime: Infinity,
         retry: false,
     })
     const blocked = support === "yes" && Notification.permission === "denied"
 
+    // The switch moves at once and the work follows. Quick clicks run one after another, and only the last one counts.
+    const isLast = () => queryClient.isMutating({ mutationKey: KEY }) === 1
     const toggle = useMutation({
+        mutationKey: KEY,
+        scope: { id: "push" },
         mutationFn: async (on: boolean) => {
-            setTurnedOff(!on)
             if (on) return turnPushOn()
             await turnPushOff()
             return true
         },
-        onSuccess: (done, on) => {
-            if (!done) toast.error("Allow notifications for this site in your browser to get alerts.")
-            else toast.success(on ? "Booking alerts are on in this browser" : "Booking alerts are off in this browser")
+        onMutate: (on) => {
+            const wasOff = turnedOff()
+            setTurnedOff(!on)
+            void queryClient.cancelQueries({ queryKey: KEY })
+            queryClient.setQueryData(KEY, { ready: true, on })
+            return { wasOff }
         },
-        onError: (err) => toast.error(reason(err, "Could not change alerts. Please try again.")),
-        onSettled: () => queryClient.invalidateQueries({ queryKey: KEY }),
+        onSuccess: (done, on) => {
+            if (!isLast()) return
+            if (!done) {
+                queryClient.setQueryData(KEY, { ready: true, on: false })
+                toast.error("Allow notifications for this site in your browser to get alerts.")
+            } else toast.success(on ? "Booking alerts are on in this browser" : "Booking alerts are off in this browser")
+        },
+        onError: (err, on, before) => {
+            if (!isLast()) return
+            setTurnedOff(before?.wasOff ?? false)
+            queryClient.setQueryData(KEY, { ready: true, on: !on })
+            void queryClient.invalidateQueries({ queryKey: KEY })
+            toast.error(reason(err, "Could not change alerts. Please try again."))
+        },
     })
+    const saving = useIsMutating({ mutationKey: KEY }) > 0
     const test = useMutation({
         mutationFn: sendTestPush,
         onSuccess: () => toast.success("Test alert sent"),
@@ -52,21 +72,22 @@ export const usePush = () => {
         : state.data && !state.data.ready ? "Alerts are not set up on the server yet."
         : null
 
-    return { ready: Boolean(state.data?.ready), on: Boolean(state.data?.on) && !blocked, loading: state.isLoading, problem, toggle, test }
+    return { ready: Boolean(state.data?.ready), on: Boolean(state.data?.on) && !blocked, loading: state.isLoading, saving, problem, toggle, test }
 }
 
-let asked = false // once per page load
+let askedFor: string | null = null // once per login and page load
 
 /** Turns alerts on by default for admins. Browsers want a click before they show their "Allow" question. */
 export const usePushByDefault = () => {
     const { ready, on, problem, toggle } = usePush()
     const { mutate } = toggle
     useEffect(() => {
-        if (asked || !ready || on || problem || turnedOff()) return
+        const login = localStorage.getItem("token")
+        if (askedFor === login || !ready || on || problem || turnedOff()) return
         const start = (event?: MouseEvent) => {
             if (event?.target instanceof Element && event.target.closest(".nt-push")) return // the switch does it itself
             document.removeEventListener("click", start)
-            asked = true
+            askedFor = login
             mutate(true)
         }
         if (Notification.permission === "granted") start()

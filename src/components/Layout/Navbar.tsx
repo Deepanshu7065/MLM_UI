@@ -20,7 +20,7 @@ import { useNotifications } from "@/hooks/notifications";
 import { Button } from "../ui/button";
 import { SwitchDialog } from "./SwitchDialog";
 import { PushToggle } from "../Booking/PushToggle";
-import { turnPushOff } from "@/lib/push";
+import { removePush } from "@/lib/push";
 import { usePushByDefault } from "@/hooks/push";
 
 export function Navbar() {
@@ -105,7 +105,7 @@ export function Navbar() {
 
   const handleLogOut = () => {
     // The next person on this computer must not get the admin's alerts.
-    if (realAdmin) turnPushOff().catch(() => {});
+    if (realAdmin) removePush().catch(() => {});
     clearSession();
     setUser(null);
     CourseStore.setState(() => ({ cart: [] }));

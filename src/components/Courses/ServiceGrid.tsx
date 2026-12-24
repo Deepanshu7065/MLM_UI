@@ -29,7 +29,7 @@ export function ServiceGrid({ detailPath, action, limit, exclude, searchable }: 
         )
     }
 
-    if (isError) {
+    if (isError && !data) {
         return (
             <div className="pb-empty">
                 <h2>Services did not load</h2>

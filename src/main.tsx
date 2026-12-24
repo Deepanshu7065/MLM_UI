@@ -1,5 +1,6 @@
 import './index.css'
 import { StrictMode } from 'react'
+import { isAxiosError } from 'axios'
 import ReactDOM from 'react-dom/client'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
@@ -8,6 +9,9 @@ import { ThemeProvider } from './theme/ThemeProvider'
 import { NotFound, PageError } from './components/Layout/NotFound'
 import { SocketProvider } from './context/SocketProvider'
 import { Toaster } from 'sonner'
+import { reloadOnMissingFiles } from './lib/freshPage'
+
+reloadOnMissingFiles()
 
 
 
@@ -28,7 +32,8 @@ declare module '@tanstack/react-router' {
 export const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
-            retry: false, 
+            // Phones often lose the connection for a moment. An answer from the server is not asked again.
+            retry: (failures, error) => failures < 3 && isAxiosError(error) && !error.response,
         },
     }
 });

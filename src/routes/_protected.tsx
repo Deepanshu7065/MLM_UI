@@ -61,7 +61,7 @@ function ProtectedLayout() {
   const pathname = useLocation({ select: (l) => l.pathname.replace(/\/$/, '') })
   const blocked = role !== 'admin' && ADMIN_PAGES.includes(pathname)
 
-  if (isError) return <PageError />
+  if (isError && !userData) return <PageError />
 
   if (isPending || !userData || !user || user.userId !== userData.user.userId) {
     return (

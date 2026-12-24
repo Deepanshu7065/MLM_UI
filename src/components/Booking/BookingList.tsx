@@ -60,7 +60,7 @@ export function BookingList({ scope, title, intro, empty, action }: {
 
                 {isLoading ? (
                     <div className="sv-skel" aria-label="Loading bookings" />
-                ) : isError ? (
+                ) : isError && !data ? (
                     <div className="pb-empty">
                         <h2>Bookings did not load</h2>
                         <p>Check your internet connection and try again.</p>

@@ -51,7 +51,7 @@ export function NotificationsPage() {
                     </p>
                 )}
 
-                {bookingMode === "off" || isError ? (
+                {bookingMode === "off" || (isError && !data) ? (
                     <div className="pb-empty">
                         <h2>Notifications did not load</h2>
                         <p>Check your internet connection, and that the latest server version is deployed.</p>

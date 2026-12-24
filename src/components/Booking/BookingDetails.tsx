@@ -52,7 +52,7 @@ export function BookingDetails() {
 
     if (isLoading) return <Shell><div className="sv-skel" aria-label="Loading booking" /></Shell>
 
-    if (isError || !booking) {
+    if (!booking) {
         return (
             <Shell>
                 <div className="pb-empty">
