@@ -55,6 +55,7 @@ export interface BookingApi {
     list(scope: BookingScope): Promise<Booking[]>
     get(orderId: number, role: BookingRole): Promise<Booking | null>
     schedule(orderId: number, visit: Visit): Promise<unknown>
+    cancel(orderId: number): Promise<unknown>
     confirm(orderId: number, data: { date: string; slot: string; employeeId: string }): Promise<unknown>
     setStatus(orderId: number, status: BookingStatus): Promise<unknown>
     addPhoto(orderId: number, kind: PhotoKind, file: File): Promise<unknown>

@@ -42,7 +42,7 @@ export function GoodToKnow() {
                 </dl>
                 <div className="pb-actions">
                     <Link className="pb-btn pb-btn-line pb-btn-sm" to={localStorage.getItem("token") ? "/mycontact" : "/contact"}>Ask a question</Link>
-                    <a className="pb-btn pb-btn-line pb-btn-sm" href={COMPANY.phones[0].href}>Call {COMPANY.phones[0].display}</a>
+                    {COMPANY.phones.map((p) => <a key={p.href} className="pb-btn pb-btn-line pb-btn-sm" href={p.href}>Call {p.display}</a>)}
                 </div>
             </div>
         </section>

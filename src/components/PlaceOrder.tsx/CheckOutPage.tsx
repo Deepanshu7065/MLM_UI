@@ -4,6 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useStore } from "@tanstack/react-store";
 import { useNavigate } from "@tanstack/react-router";
 import { load } from "@cashfreepayments/cashfree-js";
+import { toast } from "sonner";
 
 
 // State & Hooks
@@ -98,6 +99,12 @@ const PayoutPage = () => {
   }, [userData, isPending]);
 
   const handleNext = async () => {
+    // The admin can change rates while a service waits in the cart.
+    if (cart.some((item) => item.needsRate)) {
+      toast.error("Choose a rate for every service in your cart first.");
+      navigate({ to: "/cart" });
+      return;
+    }
     if (step === 1) {
       setStep(2);
       return;
@@ -113,6 +120,9 @@ const PayoutPage = () => {
         phone: userDetails.phone,
         total_amount: totalWithGST,
         courseIds: cart.map((item) => String(item.course.id)),
+        rateIds: Object.fromEntries(
+          cart.filter((item) => item.rate_id).map((item) => [item.course.id, item.rate_id!])
+        ),
       });
 
       if (!res.success || !res.payment_session_id) {
@@ -177,7 +187,8 @@ const PayoutPage = () => {
               ordered_courses: cart.map((item) => ({
                 id: item.course.id,
                 course_name: item.course.course_name,
-                category_id: (item.course as any)?.category?.sac_code || (item.course as any)?.sac_code || "998319",
+                rate_label: item.course.rate_label,
+                category_id: (item.course as any)?.category_id || (item.course as any)?.category?.sac_code || (item.course as any)?.sac_code || "998319",
                 price: item.course.price,
               })),
             });

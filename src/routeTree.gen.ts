@@ -27,6 +27,7 @@ import { Route as ProtectedPaymentSuccessRouteImport } from './routes/_protected
 import { Route as ProtectedPaymentStatusRouteImport } from './routes/_protected/payment-status'
 import { Route as ProtectedPaymentHistoryRouteImport } from './routes/_protected/payment-history'
 import { Route as ProtectedOrdersRouteImport } from './routes/_protected/orders'
+import { Route as ProtectedNotificationsRouteImport } from './routes/_protected/notifications'
 import { Route as ProtectedMyusersRouteImport } from './routes/_protected/myusers'
 import { Route as ProtectedMycontactRouteImport } from './routes/_protected/mycontact'
 import { Route as ProtectedJobsRouteImport } from './routes/_protected/jobs'
@@ -138,6 +139,11 @@ const ProtectedPaymentHistoryRoute = ProtectedPaymentHistoryRouteImport.update({
 const ProtectedOrdersRoute = ProtectedOrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
+  getParentRoute: () => ProtectedRoute,
+} as any)
+const ProtectedNotificationsRoute = ProtectedNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => ProtectedRoute,
 } as any)
 const ProtectedMyusersRoute = ProtectedMyusersRouteImport.update({
@@ -279,6 +285,7 @@ export interface FileRoutesByFullPath {
   '/jobs': typeof ProtectedJobsRoute
   '/mycontact': typeof ProtectedMycontactRoute
   '/myusers': typeof ProtectedMyusersRoute
+  '/notifications': typeof ProtectedNotificationsRoute
   '/orders': typeof ProtectedOrdersRoute
   '/payment-history': typeof ProtectedPaymentHistoryRoute
   '/payment-status': typeof ProtectedPaymentStatusRoute
@@ -320,6 +327,7 @@ export interface FileRoutesByTo {
   '/jobs': typeof ProtectedJobsRoute
   '/mycontact': typeof ProtectedMycontactRoute
   '/myusers': typeof ProtectedMyusersRoute
+  '/notifications': typeof ProtectedNotificationsRoute
   '/orders': typeof ProtectedOrdersRoute
   '/payment-history': typeof ProtectedPaymentHistoryRoute
   '/payment-status': typeof ProtectedPaymentStatusRoute
@@ -365,6 +373,7 @@ export interface FileRoutesById {
   '/_protected/jobs': typeof ProtectedJobsRoute
   '/_protected/mycontact': typeof ProtectedMycontactRoute
   '/_protected/myusers': typeof ProtectedMyusersRoute
+  '/_protected/notifications': typeof ProtectedNotificationsRoute
   '/_protected/orders': typeof ProtectedOrdersRoute
   '/_protected/payment-history': typeof ProtectedPaymentHistoryRoute
   '/_protected/payment-status': typeof ProtectedPaymentStatusRoute
@@ -408,6 +417,7 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/mycontact'
     | '/myusers'
+    | '/notifications'
     | '/orders'
     | '/payment-history'
     | '/payment-status'
@@ -449,6 +459,7 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/mycontact'
     | '/myusers'
+    | '/notifications'
     | '/orders'
     | '/payment-history'
     | '/payment-status'
@@ -493,6 +504,7 @@ export interface FileRouteTypes {
     | '/_protected/jobs'
     | '/_protected/mycontact'
     | '/_protected/myusers'
+    | '/_protected/notifications'
     | '/_protected/orders'
     | '/_protected/payment-history'
     | '/_protected/payment-status'
@@ -651,6 +663,13 @@ declare module '@tanstack/react-router' {
       path: '/orders'
       fullPath: '/orders'
       preLoaderRoute: typeof ProtectedOrdersRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
+    '/_protected/notifications': {
+      id: '/_protected/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof ProtectedNotificationsRouteImport
       parentRoute: typeof ProtectedRoute
     }
     '/_protected/myusers': {
@@ -850,6 +869,7 @@ interface ProtectedRouteChildren {
   ProtectedJobsRoute: typeof ProtectedJobsRoute
   ProtectedMycontactRoute: typeof ProtectedMycontactRoute
   ProtectedMyusersRoute: typeof ProtectedMyusersRoute
+  ProtectedNotificationsRoute: typeof ProtectedNotificationsRoute
   ProtectedOrdersRoute: typeof ProtectedOrdersRoute
   ProtectedPaymentHistoryRoute: typeof ProtectedPaymentHistoryRoute
   ProtectedPaymentStatusRoute: typeof ProtectedPaymentStatusRoute
@@ -879,6 +899,7 @@ const ProtectedRouteChildren: ProtectedRouteChildren = {
   ProtectedJobsRoute: ProtectedJobsRoute,
   ProtectedMycontactRoute: ProtectedMycontactRoute,
   ProtectedMyusersRoute: ProtectedMyusersRoute,
+  ProtectedNotificationsRoute: ProtectedNotificationsRoute,
   ProtectedOrdersRoute: ProtectedOrdersRoute,
   ProtectedPaymentHistoryRoute: ProtectedPaymentHistoryRoute,
   ProtectedPaymentStatusRoute: ProtectedPaymentStatusRoute,

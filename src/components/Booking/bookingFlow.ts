@@ -1,3 +1,4 @@
+import { serviceTitle } from "../Courses/serviceUtils"
 import type { Booking, BookingStatus } from "@/Apis/Booking/types"
 
 export const STEPS: { status: BookingStatus; label: string }[] = [
@@ -53,4 +54,4 @@ export const visitLabel = (b: Booking) =>
 export const canReschedule = (b: Booking) =>
     b.paymentStatus === "completed" && ["needs_schedule", "requested", "confirmed"].includes(b.status)
 
-export const serviceNames = (b: Booking) => b.services.map((s) => s.course_name).join(", ") || "Service"
+export const serviceNames = (b: Booking) => b.services.map(serviceTitle).join(", ") || "Service"

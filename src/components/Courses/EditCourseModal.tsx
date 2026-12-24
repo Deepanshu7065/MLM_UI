@@ -11,6 +11,8 @@ import {
 import { useUpdateCourseApi } from "@/hooks/courseApi";
 import { useTheme } from "@/theme/ThemeProvider";
 import { themeColors } from "@/theme/brandTheme";
+import { appendRates, rateProblem, ratesOf } from "./rateRows"
+import { RateFields } from "./RateFields";
 import { Loader2, Upload, ImageIcon, X, Save, Edit3 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -34,13 +36,13 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
 
   const [formData, setFormData] = useState({
     course_name: "",
-    price: "",
     duration: "",
     category_id: "",
     lesson: "",
     description: "",
   });
 
+  const [rates, setRates] = useState(() => ratesOf());
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string>("");
 
@@ -48,12 +50,12 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
     if (course && open) {
       setFormData({
         course_name: course.course_name || "",
-        price: course.price !== undefined && course.price !== null ? String(course.price) : "",
         duration: course.duration !== undefined && course.duration !== null ? String(course.duration) : "",
         category_id: course.category_id !== undefined && course.category_id !== null ? String(course.category_id) : "",
         lesson: course.lesson !== undefined && course.lesson !== null ? String(course.lesson) : (course.lessons ? String(course.lessons) : ""),
         description: course.description || "",
       });
+      setRates(ratesOf(course));
       setImageFile(null);
       setPreviewUrl(course.image || "");
     }
@@ -95,15 +97,16 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
       toast.error("Service name is required");
       return;
     }
-    if (!formData.price) {
-      toast.error("Price is required");
+    const problem = rateProblem(rates);
+    if (problem) {
+      toast.error(problem);
       return;
     }
 
     try {
       const fd = new FormData();
       fd.append("course_name", formData.course_name.trim());
-      fd.append("price", formData.price);
+      appendRates(fd, rates);
       if (formData.duration) fd.append("duration", formData.duration);
       if (formData.category_id) fd.append("category_id", formData.category_id.trim());
       if (formData.lesson) fd.append("lesson", formData.lesson);
@@ -201,7 +204,7 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
             )}
           </div>
           <DialogDescription style={{ color: isDark ? c.textSecondary.dark : c.textSecondary.light, fontSize: "0.82rem", marginTop: "4px" }}>
-            Change the photo, name, price, SAC code or description.
+            Change the photo, name, rates, SAC code or description.
           </DialogDescription>
         </DialogHeader>
 
@@ -315,22 +318,8 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
                 name="course_name"
                 value={formData.course_name}
                 onChange={handleInputChange}
-                placeholder="e.g. Personal Development"
+                placeholder="e.g. Full Home Deep Cleaning"
                 required
-                style={inputStyle}
-              />
-            </div>
-
-            <div>
-              <label style={labelStyle}>Price (₹, including GST) *</label>
-              <input
-                type="number"
-                name="price"
-                value={formData.price}
-                onChange={handleInputChange}
-                placeholder="e.g. 749"
-                required
-                min="0"
                 style={inputStyle}
               />
             </div>
@@ -342,7 +331,7 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
                 name="duration"
                 value={formData.duration}
                 onChange={handleInputChange}
-                placeholder="e.g. 12"
+                placeholder="e.g. 5"
                 min="1"
                 style={inputStyle}
               />
@@ -355,7 +344,7 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
                 name="category_id"
                 value={formData.category_id}
                 onChange={handleInputChange}
-                placeholder="e.g. 999293 or 998319"
+                placeholder="e.g. 998533"
                 style={inputStyle}
               />
             </div>
@@ -367,11 +356,15 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
                 name="lesson"
                 value={formData.lesson}
                 onChange={handleInputChange}
-                placeholder="e.g. 24"
+                placeholder="e.g. 3"
                 min="0"
                 style={inputStyle}
               />
             </div>
+          </div>
+
+          <div className="pb rt-embed">
+            <RateFields rows={rates} onChange={setRates} />
           </div>
 
           {/* Description */}
@@ -383,7 +376,7 @@ export const EditCourseModal: React.FC<EditCourseModalProps> = ({
               value={formData.description}
               onChange={handleInputChange}
               rows={4}
-              placeholder="Detailed description of what students will learn..."
+              placeholder="What the staff will clean"
               style={{
                 ...inputStyle,
                 height: "90px",

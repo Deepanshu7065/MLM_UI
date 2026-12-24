@@ -4,11 +4,11 @@ import { Trash2 } from "lucide-react"
 import { useGetCart } from "@/hooks/cart.mutate"
 import { calculateGSTDetails } from "@/lib/gstUtils"
 import { courseActions } from "./addCourseStore"
-import { hours, onImageError, rupees, serviceImage, useCartToggle } from "./serviceUtils"
+import { hours, onImageError, ratesFor, rupees, serviceImage, useCartToggle } from "./serviceUtils"
 import "@/components/public/public.css"
 
 const CartView = () => {
-    const { cart, toggle, isPending } = useCartToggle()
+    const { cart, toggle, changeRate, isPending } = useCartToggle()
     const rawUser = localStorage.getItem("auth")
     const user = rawUser ? JSON.parse(rawUser) : null
     const { data: cartData, isLoading } = useGetCart({ userId: user?.userId })
@@ -18,6 +18,7 @@ const CartView = () => {
     }, [cartData])
 
     const total = cart.reduce((sum, item) => sum + Number(item.course?.price || 0), 0)
+    const needsRate = cart.some((item) => item.needsRate)
     const gst = calculateGSTDetails(total, false)
 
     return (
@@ -42,9 +43,21 @@ const CartView = () => {
                                     <div>
                                         <h3>{item.course?.course_name}</h3>
                                         <span className="pb-muted">{hours(item.course?.duration)}</span>
+                                        {ratesFor(item.course).length > 0 && (
+                                            <label className="rt-cart">
+                                                Rate
+                                                <select
+                                                    value={item.rate_id ?? ""} disabled={isPending}
+                                                    onChange={(e) => changeRate({ ...item.course, userId: item.userId }, Number(e.target.value))}
+                                                >
+                                                    {!item.rate_id && <option value="" disabled>Choose a rate</option>}
+                                                    {ratesFor(item.course).map((r) => <option key={r.id} value={r.id}>{r.label}, {rupees(r.price)}</option>)}
+                                                </select>
+                                            </label>
+                                        )}
                                     </div>
                                     <div className="pb-line-end">
-                                        <strong>{rupees(item.course?.price)}</strong>
+                                        <strong>{item.needsRate ? "Rate not chosen" : rupees(item.course?.price)}</strong>
                                         <div>
                                             <button
                                                 type="button"
@@ -68,7 +81,9 @@ const CartView = () => {
                                 <div><dt>SGST (9%)</dt><dd>{rupees(gst.sgstAmount)}</dd></div>
                                 <div className="total"><dt>Total</dt><dd>{rupees(total)}</dd></div>
                             </dl>
-                            <Link className="pb-btn pb-btn-main" to="/checkout">Go to checkout</Link>
+                            {needsRate
+                                ? <p role="status">Choose a rate for every service to continue.</p>
+                                : <Link className="pb-btn pb-btn-main" to="/checkout">Go to checkout</Link>}
                         </aside>
                     </div>
                 )}

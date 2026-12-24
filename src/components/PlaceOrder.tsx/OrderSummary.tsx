@@ -75,6 +75,11 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                                     margin: 0,
                                 }}>
                                     {item.course.course_name}
+                                    {item.course.rate_label && (
+                                        <span style={{ display: "block", fontWeight: "500", overflow: "hidden", textOverflow: "ellipsis" }}>
+                                            {item.course.rate_label}
+                                        </span>
+                                    )}
                                 </p>
                             </div>
                             <span style={{ fontSize: "0.85rem", fontWeight: "800", color: isDark ? "#fff" : "#000" }}>

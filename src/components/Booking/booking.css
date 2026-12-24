@@ -83,3 +83,9 @@
 .bk-upload:has(:focus-visible) { outline: 3px solid var(--accent); }
 .bk-stack { display: grid; gap: 0.75rem; }
 .bk-stack .pb-btn { width: 100%; }
+
+.nt-row { display: grid; gap: 1rem; }
+.nt-row.new { border-left: 4px solid var(--amber); }
+.nt-row h2 { font-size: 1.15rem; }
+.nt-row h2 a:hover { text-decoration: underline; }
+.nt-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; font-size: 0.95rem; overflow-wrap: anywhere; }

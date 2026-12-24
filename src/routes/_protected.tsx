@@ -15,7 +15,7 @@ import { useTheme } from '@/theme/ThemeProvider'
 
 const ADMIN_PAGES = [
   '/admin-dashboard', '/add-service', '/payments', '/all-users', '/all-orders',
-  '/employees', '/admin-ticket', '/withdrawal-history',
+  '/employees', '/notifications', '/admin-ticket', '/withdrawal-history',
 ]
 
 export const Route = createFileRoute('/_protected')({

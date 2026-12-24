@@ -4,13 +4,17 @@ export type CartCourse = {
     id: number;
     userId: string;
     course_id: number;
+    rate_id?: number | null;
+    needsRate?: boolean; // the service has rates and none is chosen, so it cannot be paid yet
     course: {
         id: number;
         image: string;
         course_name: string;
         description: string;
         duration: number;
-        price: number;
+        price: number; // of the chosen rate
+        rate_label?: string | null;
+        rates?: { id: number; label: string; price: number }[];
         user?: { name: string };
     };
 };
@@ -30,15 +34,14 @@ export const courseActions = {
         }));
     },
 
-    addToCart: (item: CartCourse) => {
+    // Adds the service, or replaces it when only its rate changed.
+    putInCart: (item: CartCourse) => {
         CourseStore.setState((state) => {
-            const exists = state.cart.some(
-                (c) => c.course.id === item.course.id
-            );
-            if (exists) return state;
-
+            const same = (c: CartCourse) => c.course.id === item.course.id;
             return {
-                cart: [...state.cart, item],
+                cart: state.cart.some(same)
+                    ? state.cart.map((c) => (same(c) ? item : c))
+                    : [...state.cart, item],
             };
         });
     },

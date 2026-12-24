@@ -9,6 +9,7 @@ export const liveBookingApi: BookingApi = {
         return res.status === 404 ? null : res.data.booking
     },
     schedule: async (orderId, visit) => (await api.put(`/bookings/${orderId}/visit`, visit)).data,
+    cancel: async (orderId) => (await api.put(`/bookings/${orderId}/cancel`)).data,
     confirm: async (orderId, data) => (await api.put(`/bookings/${orderId}/confirm`, data)).data,
     setStatus: async (orderId, status) => (await api.patch(`/bookings/${orderId}/status`, { status })).data,
     addPhoto: async (orderId, kind, file) => {

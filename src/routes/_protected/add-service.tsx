@@ -4,6 +4,8 @@ import { useStore } from '@tanstack/react-store'
 import { toast } from 'sonner'
 import { useCreateCourseApi } from '@/hooks/courseApi'
 import { userStore } from '@/store/user.store'
+import { appendRates, rateProblem, ratesOf } from '@/components/Courses/rateRows'
+import { RateFields } from '@/components/Courses/RateFields'
 import { SERVICES } from '@/components/public/siteInfo'
 import '@/components/public/public.css'
 
@@ -15,16 +17,20 @@ function RouteComponent() {
   const user = useStore(userStore, (s) => s.user)
   const { mutateAsync, isPending } = useCreateCourseApi()
   const [preview, setPreview] = useState('')
+  const [rates, setRates] = useState(() => ratesOf())
 
   // Field names match the API, which stores services as courses.
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
+    const problem = rateProblem(rates)
+    if (problem) return void toast.error(problem)
     const fd = new FormData()
     new FormData(form).forEach((value, key) => {
       const empty = typeof value === 'string' ? !value.trim() : value.size === 0
       if (!empty) fd.append(key, typeof value === 'string' ? value.trim() : value)
     })
+    appendRates(fd, rates)
     if (user?.userId) fd.append('user_id', user.userId)
 
     try {
@@ -32,6 +38,7 @@ function RouteComponent() {
       toast.success('Service added')
       form.reset()
       setPreview('')
+      setRates(ratesOf())
     } catch (error: any) {
       toast.error(error?.response?.data?.error || 'Could not add the service')
     }
@@ -55,10 +62,7 @@ function RouteComponent() {
                 {SERVICES.map((s) => <option key={s.title} value={s.title} />)}
               </datalist>
             </label>
-            <label>
-              Price in ₹, including GST
-              <input name="price" type="number" min="1" inputMode="numeric" required />
-            </label>
+            <RateFields rows={rates} onChange={setRates} />
             <label>
               SAC code
               <input name="category_id" inputMode="numeric" required />

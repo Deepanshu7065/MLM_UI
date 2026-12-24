@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router"
 import { ArrowRight } from "lucide-react"
 import type { Booking, BookingScope } from "@/Apis/Booking/types"
-import { onImageError, rupees, serviceImage } from "../Courses/serviceUtils"
+import { onImageError, rupees, serviceImage, serviceTitle } from "../Courses/serviceUtils"
 import { orderDate, paymentLabel, statusClass } from "../Order/orderStatus"
 import { serviceNames, STATUS_LABEL, statusTone, STEPS, visitLabel } from "./bookingFlow"
 import "./booking.css"
@@ -97,7 +97,7 @@ export function OrderCard({ order: o }: { order: any }) {
                     <div>
                         <h2>
                             <Link to="/booking/$orderId" params={{ orderId: String(o.orderId) }}>
-                                {services.map((s) => s.course_name).join(", ") || "Service"}
+                                {services.map(serviceTitle).join(", ") || "Service"}
                             </Link>
                         </h2>
                         <span className="pb-muted">Booking #{o.orderId}</span>

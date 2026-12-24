@@ -1,10 +1,17 @@
 import { Link } from "@tanstack/react-router"
 import { ArrowRight } from "lucide-react"
-import { rupees, useCartToggle } from "./serviceUtils"
+import { ratesFor, rupees, useCartToggle } from "./serviceUtils"
 
 export function BookButton({ service }: { service: any }) {
     const { isInCart, toggle, isPending } = useCartToggle()
     const added = isInCart(service.id)
+    if (!added && ratesFor(service).length > 0) {
+        return (
+            <Link className="pb-btn pb-btn-main pb-btn-sm" to="/book-service/$id" params={{ id: String(service.id) }} aria-label={`Choose a rate for ${service.course_name}`}>
+                Choose rate
+            </Link>
+        )
+    }
     return (
         <button
             type="button"

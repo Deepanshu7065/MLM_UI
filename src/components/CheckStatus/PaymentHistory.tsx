@@ -1,5 +1,6 @@
 "use client"
 
+import { serviceTitle } from "@/components/Courses/serviceUtils";
 import { useGetPayment, useGetUserWithdrawQuery } from '@/hooks/Payment.mutate'
 import { themeColors } from '@/theme/themeConfig';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -223,7 +224,7 @@ const PaymentHistory = () => {
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                         {p.courses.map((course: any) => (
                           <span key={course.id} style={chipStyle(isDark)}>
-                            {course.course_name}
+                            {serviceTitle(course)}
                           </span>
                         ))}
                       </div>

@@ -6,7 +6,7 @@ import {
   LogOut, Store, Sun, Moon, ChevronDown,
   Menu, X, ChevronRight, User, ShoppingBag, CreditCard,
   CheckCircle2, Home, SprayCan, ClipboardList, HardHat, Phone, Users, Shield,
-  PlusCircle, ListOrdered, Ticket, BarChart3
+  PlusCircle, ListOrdered, Ticket, BarChart3, Bell
 } from "lucide-react";
 import { useStore } from "@tanstack/react-store";
 import { CourseStore } from "../Courses/addCourseStore";
@@ -16,6 +16,7 @@ import { themeColors, getThemeColor } from "@/theme/brandTheme";
 import { setUser, userStore } from "@/store/user.store";
 import { clearSession } from "@/lib/session";
 import { bookingMode, useBookingRole } from "@/hooks/booking";
+import { useNotifications } from "@/hooks/notifications";
 import { Button } from "../ui/button";
 
 export function Navbar() {
@@ -33,6 +34,7 @@ export function Navbar() {
   const { user: userDetails } = useStore(userStore, (state) => ({ user: state.user }));
   const bookingRole = useBookingRole();
   const userAdmin = bookingRole === "admin";
+  const unread = useNotifications().data?.unread ?? 0;
   const cart = useStore(CourseStore, (s) => s.cart);
   const isDark = theme === "dark";
   const getColor = (key: keyof typeof themeColors) => getThemeColor(theme, key);
@@ -86,7 +88,7 @@ export function Navbar() {
     { to: "/payments", label: "Payments", icon: CreditCard },
     { to: "/all-users", label: "All Users", icon: Users },
     { to: "/all-orders", label: "All Bookings", icon: ListOrdered },
-    ...(bookingMode !== "off" ? [{ to: "/employees", label: "Employees", icon: HardHat }] : []),
+    ...(bookingMode !== "off" ? [{ to: "/employees", label: "Employees", icon: HardHat }, { to: "/notifications", label: "Notifications", icon: Bell }] : []),
     { to: "/admin-ticket", label: "Ticket", icon: Ticket },
     { to: "/withdrawal-history", label: "Withdrawal History", icon: CheckCircle2 },
   ];
@@ -129,7 +131,12 @@ export function Navbar() {
           display: inline-flex;
         }
 
-        @media (max-width: 1024px) {
+        /* The admin bar has two more buttons, so it needs more room */
+        @media (max-width: ${userAdmin ? 1440 : 1200}px) {
+          .user-id-pill { display: none !important; }
+        }
+
+        @media (max-width: ${userAdmin ? 1240 : 1200}px) {
           .desktop-links { display: none; }
           .desktop-logout { display: none; }
           .mobile-btn-show { display: flex !important; }
@@ -456,6 +463,11 @@ export function Navbar() {
             <div className="nav-divider desktop-links" />
 
             {/* Cart */}
+            {userAdmin && bookingMode !== "off" && <Button className="icon-btn" aria-label={`Notifications, ${unread} new`} onClick={() => navigate({ to: "/notifications" })} style={{ position: "relative" }}>
+              <Bell size={16} color={primary} />
+              {unread > 0 && <span className="cart-badge">{unread > 99 ? "99+" : unread}</span>}
+            </Button>}
+
             {!isEmployee && <Button className="icon-btn" aria-label="Cart" onClick={() => navigate({ to: "/cart" })} style={{ position: "relative" }}>
               <Store size={18} color={primary} />
               {cart.length > 0 && <span className="cart-badge">{cart.length}</span>}

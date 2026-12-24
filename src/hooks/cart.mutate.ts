@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 type addCourse = {
     userId: string,
     courseId: string
+    rateId?: number
 }
 
 export const useAddCart = () => {

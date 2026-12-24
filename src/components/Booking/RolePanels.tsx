@@ -3,10 +3,11 @@ import { Link } from "@tanstack/react-router"
 import { MapPin, Phone } from "lucide-react"
 import { useBookingAction } from "@/hooks/booking"
 import type { Booking, BookingStatus } from "@/Apis/Booking/types"
+import { COMPANY } from "../public/siteInfo"
 import { canReschedule, visitLabel } from "./bookingFlow"
 import { ConfirmForm, ScheduleForm } from "./VisitForms"
 
-export function CustomerPanel({ booking }: { booking: Booking }) {
+function CustomerVisit({ booking }: { booking: Booking }) {
     const [editing, setEditing] = useState(false)
     const needsTime = booking.status === "needs_schedule"
 
@@ -56,6 +57,42 @@ export function CustomerPanel({ booking }: { booking: Booking }) {
         </section>
     )
 }
+
+/** Lets the customer cancel until the employee sets out. */
+function CancelBooking({ booking }: { booking: Booking }) {
+    const [asking, setAsking] = useState(false)
+    const cancel = useBookingAction("cancel", "Booking cancelled")
+    if (!canReschedule(booking)) return null
+    const inTime = Date.now() - new Date(booking.created_at).getTime() < 24 * 3600_000
+
+    return (
+        <section className="pb-panel bk-stack">
+            <h2 style={{ marginBottom: 0 }}>Cancel booking</h2>
+            <p className="pb-muted">
+                {inTime
+                    ? "You are within 24 hours of payment, so you get a refund less a 2% platform fee. Approved refunds take up to 7 working days."
+                    : <>More than 24 hours have passed since payment, so our refund policy does not cover this booking. Please call <a href={COMPANY.phones[1].href}>{COMPANY.phones[1].display}</a> before you cancel.</>}
+            </p>
+            {asking ? (
+                <>
+                    <button type="button" className="pb-btn pb-btn-danger" disabled={cancel.isPending} onClick={() => cancel.mutate([booking.orderId])}>
+                        Yes, cancel booking #{booking.orderId}
+                    </button>
+                    <button type="button" className="pb-btn pb-btn-line" onClick={() => setAsking(false)}>Keep booking</button>
+                </>
+            ) : (
+                <button type="button" className="pb-btn pb-btn-danger" onClick={() => setAsking(true)}>Cancel booking</button>
+            )}
+        </section>
+    )
+}
+
+export const CustomerPanel = ({ booking }: { booking: Booking }) => (
+    <>
+        <CustomerVisit booking={booking} />
+        <CancelBooking booking={booking} />
+    </>
+)
 
 export function EmployeePanel({ booking }: { booking: Booking }) {
     const move = useBookingAction("setStatus", "Status updated")

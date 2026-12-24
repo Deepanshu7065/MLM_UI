@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
-import { Clock, Pencil, Users } from "lucide-react"
+import { Clock, Pencil, Tag, Users } from "lucide-react"
 import { CourseApi } from "@/Apis/Courses/courseApi"
 import { EditCourseModal } from "./EditCourseModal"
-import { hours, onImageError, rupees, serviceImage, useIsAdmin } from "./serviceUtils"
+import { hours, onImageError, ratesFor, rupees, serviceImage, useIsAdmin } from "./serviceUtils"
 
 export function ServiceGrid({ detailPath, action, limit, exclude, searchable }: {
     detailPath: "/services/$id" | "/book-service/$id"
@@ -88,10 +88,11 @@ export function ServiceGrid({ detailPath, action, limit, exclude, searchable }: 
                             <ul className="sv-tags">
                                 {hours(s.duration) && <li><Clock size={15} aria-hidden /> {hours(s.duration)}</li>}
                                 {Number(s.lesson) > 0 && <li><Users size={15} aria-hidden /> {s.lesson} staff</li>}
+                                {ratesFor(s).length > 0 && <li><Tag size={15} aria-hidden /> {ratesFor(s).length} rates</li>}
                             </ul>
                             <div className="sv-foot">
                                 <div>
-                                    <div className="sv-price">{rupees(s.price)}</div>
+                                    <div className="sv-price">{ratesFor(s).length > 0 && <small>From </small>}{rupees(s.price)}</div>
                                     <small className="pb-muted">Including GST</small>
                                 </div>
                                 {action(s)}

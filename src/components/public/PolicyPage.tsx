@@ -11,7 +11,8 @@ export function PolicyPage({ title, children }: { title: string; children: React
           <h1>{title}</h1>
           <div className="pb-policy-body">{children}</div>
           <p className="pb-policy-contact">
-            Questions? Call <a href={COMPANY.phones[0].href}>{COMPANY.phones[0].display}</a> or email{" "}
+            Questions? Call <a href={COMPANY.phones[0].href}>{COMPANY.phones[0].display}</a> or{" "}
+            <a href={COMPANY.phones[1].href}>{COMPANY.phones[1].display}</a>, or email{" "}
             <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
           </p>
         </article>

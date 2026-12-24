@@ -6,12 +6,13 @@ import { api } from "@/lib/api";
 type addCourse = {
     userId: string
     courseId: string
+    rateId?: number
 }
 export const CartAddApi = {
     addCart: async ({ data }: { data: addCourse }) => {
         const res = await api.post(
             `${baseUrl}/add-cart`,
-            { course_id: data.courseId },
+            { course_id: data.courseId, rate_id: data.rateId },
             {
                 headers: {
                     "Authorization": `Bearer ${localStorage.getItem("token")}`

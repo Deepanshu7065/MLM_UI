@@ -144,6 +144,7 @@ export const previewBookingApi: BookingApi = {
     get: find,
     schedule: (orderId, visit) =>
         change(orderId, (b) => ({ ...moveTo(b, "requested"), visit, employee: null })),
+    cancel: (orderId) => change(orderId, (b) => moveTo(b, "cancelled")),
     confirm: (orderId, { date, slot, employeeId }) =>
         change(orderId, (b) => ({
             ...(b.status === "confirmed" ? {} : moveTo(b, "confirmed")),

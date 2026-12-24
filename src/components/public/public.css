@@ -324,3 +324,22 @@ html.dark .pb { --on-accent: #16120d; --good: #4fd1a1; --bad: #ff9c94; }
 .sv-cartbar { position: sticky; bottom: 1rem; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 34rem; margin: 2rem auto 0; padding: 0.75rem 0.85rem 0.75rem 1.2rem; border: 1px solid #4a4138; border-radius: 14px; background: #16120d; color: #fff; }
 .sv-cartbar strong, .sv-cartbar small { display: block; line-height: 1.35; }
 .sv-cartbar small { color: #d8d2c8; }
+
+/* Service rates: admin form, picker and cart */
+.sv-price small { font: 500 0.95rem "Figtree", sans-serif; color: var(--muted); }
+.rt-fields, .rt-pick { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 0.6rem; }
+.rt-fields legend, .rt-pick legend { padding: 0; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.97rem; }
+.rt-fields > div.many { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto; gap: 0.6rem; }
+.pb .rt-fields input { width: 100%; height: 3.1rem; margin: 0; padding: 0 0.9rem; border: 1px solid #8d877d; border-radius: 9px; background: var(--bg); color: var(--text); font: inherit; }
+.rt-fields input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pb .rt-fields .pb-btn { width: auto; margin: 0; justify-self: start; }
+.pb .rt-fields .many .pb-btn { height: 3.1rem; padding-inline: 0.85rem; }
+.rt-fields p { font-size: 0.95rem; }
+.pb.rt-embed { min-height: 0; background: transparent; font-size: 0.95rem; overflow: visible; }
+.rt-pick label { display: flex; align-items: center; gap: 0.7rem; min-height: 3rem; padding: 0.55rem 0.9rem; border: 1px solid #8d877d; border-radius: 10px; cursor: pointer; }
+.rt-pick label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.rt-pick label:has(:focus-visible) { outline: 3px solid var(--amber); outline-offset: 2px; }
+.rt-pick input { flex-shrink: 0; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+.rt-pick span { flex: 1; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+.rt-cart { display: block; margin-top: 0.4rem; font-size: 0.95rem; color: var(--muted); }
+.rt-cart select { display: block; width: 100%; max-width: 18rem; height: 2.75rem; margin-top: 0.2rem; padding: 0 0.6rem; border: 1px solid #8d877d; border-radius: 9px; background: var(--bg); color: var(--text); font: inherit; }

@@ -167,7 +167,7 @@ const InvoiceTemplate = React.forwardRef<HTMLDivElement, { data?: any }>(
                             return (
                                 <tr key={item.id || idx}>
                                     <td style={{ padding: '10px 12px', border: '1px solid #e0e0e0' }}>
-                                        {courseName}
+                                        {courseName}{item.rate_label ? ` (${item.rate_label})` : ""}
                                     </td>
                                     <td style={{ padding: '10px 12px', border: '1px solid #e0e0e0' }}>
                                         {sacCode}

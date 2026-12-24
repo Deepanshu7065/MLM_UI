@@ -124,6 +124,7 @@ export function BookingDetails() {
                                 <img src={serviceImage(s.image)} onError={onImageError} alt="" />
                                 <div>
                                     <h3>{s.course_name}</h3>
+                                    {s.rate_label && <div><strong>Rate:</strong> {s.rate_label}</div>}
                                     <span className="pb-muted">
                                         {[hours(s.duration), Number(s.lesson) > 0 && `${s.lesson} staff`].filter(Boolean).join(", ")}
                                     </span>

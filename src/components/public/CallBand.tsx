@@ -11,9 +11,11 @@ export function CallBand() {
           <p>Tell us about your space and we will confirm the scope and charges in a quotation.</p>
         </div>
         <div className="pb-actions">
-          <a className="pb-btn pb-btn-main" href={COMPANY.phones[0].href}>
-            <Phone size={18} aria-hidden /> Call {COMPANY.phones[0].display}
-          </a>
+          {COMPANY.phones.map((p) => (
+            <a key={p.href} className="pb-btn pb-btn-main" href={p.href}>
+              <Phone size={18} aria-hidden /> {p.display}
+            </a>
+          ))}
           <Link className="pb-btn pb-btn-ghost" to="/contact">Send an enquiry</Link>
         </div>
       </div>

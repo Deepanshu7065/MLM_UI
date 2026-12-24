@@ -192,6 +192,8 @@ export type PaymentType = {
   phone: string | number;
   total_amount: number;
   courseIds: string[];
+  /** Chosen rate per service id, for services with several rates. */
+  rateIds?: Record<number, number>;
 };
 
 // ✅ Razorpay fields hataaye, Cashfree fields rakhe

@@ -1,5 +1,5 @@
 import { useGetAllOrder } from '@/hooks/Order.mutate';
-import { onImageError, rupees, serviceImage } from '../Courses/serviceUtils';
+import { onImageError, rupees, serviceImage, serviceTitle } from '../Courses/serviceUtils';
 import { bookingMode } from '@/hooks/booking';
 import { BookingList } from '../Booking/BookingList';
 import { orderDate, paymentLabel, statusClass } from './orderStatus';
@@ -44,7 +44,7 @@ const OrdersOnly = () => {
                                             <div key={service.id} className="pb-line">
                                                 <img src={serviceImage(service.image)} onError={onImageError} alt="" />
                                                 <div>
-                                                    <h3>{service.course_name}</h3>
+                                                    <h3>{serviceTitle(service)}</h3>
                                                     <span className="pb-muted">SAC code: {service.category_id || '-'}</span>
                                                 </div>
                                                 <strong className="pb-line-end">{rupees(service.price)}</strong>

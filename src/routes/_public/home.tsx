@@ -81,7 +81,7 @@ function RouteComponent() {
           <div><dt>Where we work</dt><dd>Gurugram, Haryana</dd></div>
           <div><dt>What you can take</dt><dd>One visit, a monthly plan or staff</dd></div>
           <div><dt>Charges</dt><dd>Confirmed before work starts</dd></div>
-          <div><dt>Call us</dt><dd><a href={COMPANY.phones[0].href}>{COMPANY.phones[0].display}</a></dd></div>
+          <div><dt>Call us</dt><dd>{COMPANY.phones.map((p) => <a key={p.href} href={p.href} style={{ display: "block" }}>{p.display}</a>)}</dd></div>
         </dl>
       </section>
 

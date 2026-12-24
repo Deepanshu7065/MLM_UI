@@ -65,7 +65,7 @@ export const ContactForm = () => {
             <button type="submit" className="pb-btn pb-btn-main">Send by email</button>
             <p className="pb-note" role="status">
                 {opened
-                    ? `Press send in your email app to finish. If it did not open, call ${COMPANY.phones[0].display}.`
+                    ? `Press send in your email app to finish. If it did not open, call ${COMPANY.phones.map((p) => p.display).join(' or ')}.`
                     : 'This opens your email app with the details filled in.'}
             </p>
         </form>
