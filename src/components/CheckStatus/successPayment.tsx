@@ -13,6 +13,9 @@ import {
     Layers,
 } from "lucide-react";
 import { useMemo } from "react";
+import { serviceTitle } from "@/components/Courses/serviceUtils";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { PhonePayments } from "./PhonePayments";
 
 const CheckOrder = () => {
     const { theme } = useTheme();
@@ -20,6 +23,7 @@ const CheckOrder = () => {
     const c = themeColors;
 
     const { data, isLoading } = useGetPayment();
+    const isPhone = useIsMobile();
 
     // --- Optimization: Memoized & Sorted Successful Payments ---
     const successfulPayments = useMemo(() => {
@@ -60,6 +64,20 @@ const CheckOrder = () => {
                     Loading Ledger...
                 </p>
             </div>
+        );
+    }
+
+    if (isPhone) {
+        return (
+            <PhonePayments
+                title="Successful payments"
+                empty="No successful payments yet."
+                rows={successfulPayments.map((p: any) => ({
+                    id: p.id, amount: p.total_amount, status: p.status, date: p.created_at,
+                    title: p.courses?.map(serviceTitle).join(", ") || "Service payment",
+                    details: [["Payment ID", p.payment_id], ["Method", p.payment_method?.toUpperCase()], ["User ID", p.userId]],
+                }))}
+            />
         );
     }
 

@@ -150,7 +150,7 @@ const SuccessState: React.FC<SuccessStateProps> = ({
                 <InvoiceTemplate ref={invoiceRef} data={invoiceData} />
             </div>
 
-            <div style={styles.wrapper}>
+            <div className="done-box" style={styles.wrapper}>
                 {/* Glow ring */}
                 <div style={{ ...styles.glowRing, borderColor: accent }}>
                     <CheckCircle size={42} color={accent} strokeWidth={2.5} />
@@ -166,7 +166,7 @@ const SuccessState: React.FC<SuccessStateProps> = ({
                     Booking ID: <strong>#{resolvedOrderId || invoiceData?.orderId || invoiceData?.order_id || "—"}</strong>
                 </div>
 
-                <div style={styles.btnRow}>
+                <div className="done-buttons" style={styles.btnRow}>
                     <button
                         onClick={() => navigate({ to: /^\d+$/.test(String(resolvedOrderId)) ? `/booking/${resolvedOrderId}` : "/orders" })}
                         style={styles.btnPrimary(accent)}

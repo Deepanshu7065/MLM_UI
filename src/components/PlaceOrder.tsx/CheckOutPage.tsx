@@ -22,11 +22,14 @@ import SuccessState from "./SucessSecion";
 import OrderSummary from "./OrderSummary";
 import FooterButtons from "./FooterButton";
 import ProcessingState from "./PaymentStatus";
+import { PhoneCheckout } from "./PhoneCheckout";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const PayoutPage = () => {
   const { theme } = useTheme();
   const navigate = useNavigate();
   const isDark = theme === "dark";
+  const isPhone = useIsMobile();
   const c = themeColors;
 
   const cart = useStore(CourseStore, (s) => s.cart);
@@ -210,6 +213,25 @@ const PayoutPage = () => {
     }
   };
 
+  const success = (
+    <SuccessState
+      navigate={navigate}
+      isDark={isDark}
+      c={c}
+      orderId={orderData?.orderId}
+      orderData={orderData}
+    />
+  );
+
+  if (isPhone) {
+    return (
+      <PhoneCheckout
+        step={step} setStep={setStep} loading={loading} isProcessing={isProcessing} cart={cart}
+        details={userDetails} setDetails={setUserDetails} isIgst={isIgst}
+        subtotal={baseAmount} gst={gstAmount} total={totalWithGST} onNext={handleNext} success={success}
+      />
+    );
+  }
 
   return (
     <div
@@ -243,13 +265,7 @@ const PayoutPage = () => {
             {isProcessing ? (
               <ProcessingState isDark={isDark} c={c} />
             ) : step === 3 ? (
-              <SuccessState
-                navigate={navigate}
-                isDark={isDark}
-                c={c}
-                orderId={orderData?.orderId}
-                orderData={orderData}
-              />
+              success
             ) : (
               <>
                 {step === 1 && (

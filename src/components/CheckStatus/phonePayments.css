@@ -1,0 +1,119 @@
+/* Checkout and payment pages on phones. Wider screens keep their own layout. */
+.pay-steps { display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 1.5rem; font-size: 0.95rem; color: var(--muted); }
+.pay-steps li { display: flex; align-items: center; gap: 0.45rem; }
+.pay-steps li:not(:last-child) { flex: 1; }
+.pay-steps li:not(:last-child)::after { content: ""; flex: 1; height: 2px; margin-inline: 0.2rem 0.1rem; background: var(--line); }
+.pay-steps span { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1.5px solid #8d877d; border-radius: 50%; font-weight: 700; font-size: 0.9rem; }
+.pay-steps .now { font-weight: 700; color: var(--text); }
+.pay-steps .now span { border-color: var(--text); background: var(--text); color: var(--bg); }
+.pay-steps .done { color: var(--text); }
+.pay-steps .done span { border-color: var(--amber); background: var(--amber); color: #16120d; }
+.pay-steps .done:not(:last-child)::after { background: var(--amber); }
+
+.pay-fields { display: grid; gap: 1.1rem; margin-top: 1.1rem; }
+.pay-fields label { font-weight: 600; }
+.pay-fields input, .pay-fields select {
+  display: block; width: 100%; height: 3.25rem; margin-top: 0.35rem; padding: 0 0.95rem; border: 1px solid #8d877d; border-radius: 10px;
+  background: var(--bg); color: var(--text); font-size: 1.05rem; font-weight: 400;
+}
+.pay-fields input:focus-visible, .pay-fields select:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+
+.pay-who { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-top: 1rem; line-height: 1.45; }
+.pay-who > div { min-width: 0; overflow-wrap: anywhere; }
+.pay-who strong, .pay-who span { display: block; }
+.pay-who span { color: var(--muted); }
+.pay-who button { min-height: 2.75rem; padding-inline: 0.5rem; margin: -0.6rem -0.5rem 0 0; cursor: pointer; }
+
+.pay-order { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.pay-order li { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 0.85rem; align-items: center; margin-top: 1rem; line-height: 1.35; }
+.pay-order img { height: 3.5rem; border-radius: 10px; }
+.pay-order li strong, .pay-order li span { display: block; }
+.pay-order li span { font-size: 0.92rem; color: var(--muted); }
+.pay-order dl { margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+.pay-order dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.25rem; }
+.pay-order dt { color: var(--muted); }
+.pay-order .total { margin-top: 0.4rem; font-size: 1.25rem; font-weight: 700; }
+.pay-order .total dt { color: var(--text); }
+.pay-note { display: flex; gap: 0.7rem; margin-top: 1.25rem; font-size: 0.98rem; line-height: 1.45; color: var(--muted); }
+.pay-note svg { flex-shrink: 0; margin-top: 0.15rem; color: var(--accent); }
+
+.pay-page .pb-app { padding-bottom: 0; }
+.pay-bar {
+  position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 1rem;
+  margin: 1.5rem calc(-1 * clamp(1.15rem, 4vw, 2rem)) 0; padding: 0.8rem clamp(1.15rem, 4vw, 2rem) calc(0.8rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); background: var(--bg);
+}
+body:has(.switched-bar) .pay-bar { bottom: 4.4rem; }
+.pay-bar .pb-btn { flex: 1; min-height: 3.35rem; font-size: 1.08rem; }
+.pay-bar > div { line-height: 1.25; }
+.pay-bar strong, .pay-bar small { display: block; }
+.pay-bar strong { font-size: 1.3rem; }
+.pay-bar small { color: var(--muted); }
+.pay-back { display: grid; place-items: center; width: 3.35rem; height: 3.35rem; border: 1px solid #8d877d; border-radius: 10px; cursor: pointer; }
+
+.pay-wait { display: grid; justify-items: center; gap: 0.6rem; padding: 4rem 0; text-align: center; }
+.pay-wait svg { color: var(--accent); }
+.pay-wait p { color: var(--muted); }
+/* The booking confirmed screen has inline styles for the web layout */
+.pay-done { padding-bottom: 2.5rem; }
+.pay-done .done-box { padding: 1.5rem 0 !important; }
+.pay-done .done-box h2 { font-family: "Outfit", system-ui, sans-serif !important; font-size: 1.9rem !important; font-weight: 700 !important; }
+.pay-done .done-box p { font-size: 1.05rem !important; color: var(--muted) !important; }
+.pay-done .done-box > div:first-child { border-color: var(--good) !important; }
+.pay-done .done-box > div:first-child svg { stroke: var(--good); }
+.pay-done .done-buttons { display: grid !important; justify-content: stretch !important; width: 100%; }
+.pay-done .done-buttons button { justify-content: center; min-height: 3.25rem; border-radius: 10px !important; font-size: 1.05rem !important; font-weight: 700 !important; }
+.pay-done .done-buttons button:first-child { background: var(--amber) !important; color: #16120d !important; }
+.pay-done .done-buttons button:last-child { border-color: var(--text) !important; }
+
+/* Lists */
+.pay-totals { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+.pay-totals div + div { padding-left: 1.1rem; border-left: 1px solid var(--line); }
+.pay-totals dt { font-size: 0.95rem; color: var(--muted); }
+.pay-totals dd { font-size: 1.45rem; font-weight: 700; line-height: 1.3; }
+.pay-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; margin-top: 1.25rem; padding: 0.25rem; border-radius: 12px; background: var(--bg-alt); }
+.pay-tabs button { min-height: 2.75rem; border-radius: 9px; font-weight: 600; cursor: pointer; }
+.pay-tabs button[aria-pressed="true"] { background: var(--amber); color: #16120d; font-weight: 700; }
+.pay-empty { margin-top: 1.25rem; }
+.pay-empty p { margin-bottom: 0; }
+.pay-list { margin-top: 1rem; border-top: 1px solid var(--line); }
+.pay-list li { border-bottom: 1px solid var(--line); }
+.pay-list summary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.75rem; padding: 0.95rem 0; line-height: 1.4; cursor: pointer; list-style: none; }
+.pay-list summary::-webkit-details-marker { display: none; }
+.pay-list summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; border-radius: 6px; }
+.pay-list summary strong, .pay-list summary span { display: block; }
+.pay-list summary span { font-size: 0.94rem; color: var(--muted); }
+.pay-list summary > svg { color: var(--muted); transition: transform 0.18s; }
+.pay-list details[open] summary > svg { transform: rotate(180deg); }
+.pay-end { text-align: right; }
+.pay-list summary .is-good { color: var(--good); font-weight: 600; }
+.pay-list summary .is-bad { color: var(--bad); font-weight: 600; }
+.pay-list summary .is-wait { color: var(--accent); font-weight: 600; }
+.pay-list dl { padding: 0.75rem 1rem; border-radius: 12px; background: var(--bg-alt); }
+.pay-list dl div { display: flex; justify-content: space-between; gap: 1.25rem; padding-block: 0.3rem; }
+.pay-list dt { flex-shrink: 0; color: var(--muted); }
+.pay-list dd { text-align: right; overflow-wrap: anywhere; font-weight: 600; }
+.pay-list .pb-btn { margin-top: 0.75rem; }
+.pay-list details[open] { padding-bottom: 1rem; }
+
+/* Cart: price and Remove share one line under the service */
+@media (max-width: 767px) {
+  .pb-line { align-items: start !important; }
+  .pb-line .pb-line-end { display: flex; align-items: center; justify-content: space-between; }
+  .pb-line .pb-line-end .pb-btn { margin-top: 0 !important; }
+}
+
+/* "Change status" windows for the admin. They open outside .pb and have inline styles for the web layout. */
+@media (max-width: 767px) {
+  .pay-modal { padding: 1.35rem 1.15rem 1.15rem !important; border-radius: 16px !important; background: #fff !important; color: #16120d !important; font-family: "Figtree", system-ui, sans-serif; max-height: calc(100dvh - 9rem); overflow-y: auto; /* clear of the header */ }
+  html.dark .pay-modal { background: #211c17 !important; border-color: #38312a !important; color: #f6f3ee !important; }
+  .pay-modal [data-slot="dialog-header"] > div { margin-bottom: 0 !important; }
+  .pay-modal [data-slot="dialog-header"] > div > div { display: none; }
+  .pay-modal [data-slot="dialog-title"] { font-family: "Outfit", system-ui, sans-serif; font-size: 1.45rem !important; font-weight: 700 !important; }
+  .pay-modal form > div { margin-bottom: 1.1rem !important; }
+  .pay-modal form > div:last-child { margin-bottom: 0 !important; }
+  .pay-modal label { margin: 0 0 0.4rem !important; font-size: 1rem !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; color: inherit !important; }
+  .pay-modal input, .pay-modal textarea, .pay-modal [role="combobox"] { min-height: 3.1rem; padding-inline: 0.95rem !important; border: 1px solid #8d877d !important; border-radius: 10px !important; background: transparent !important; font-weight: 400 !important; }
+  .pay-modal form button:not([role="combobox"]) { min-height: 3.1rem; border-radius: 10px !important; font-size: 1rem; white-space: nowrap; }
+  .pay-modal button[type="submit"] { background: #ffb627 !important; color: #16120d !important; box-shadow: none !important; }
+}

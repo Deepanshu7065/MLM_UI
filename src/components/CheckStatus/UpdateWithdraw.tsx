@@ -80,7 +80,7 @@ export const UpdateWithdraw = () => {
     return (
         <Dialog open={viewOpen} onOpenChange={WithdrawUIStore.openViewModal.close}>
             <DialogContent
-                className="sm:max-w-[500px]"
+                className="pay-modal sm:max-w-[500px]"
                 style={{
                     backgroundColor: isDark ? c.card.dark : c.card.light,
                     border: `1px solid ${isDark ? c.border.dark : c.border.light}`,

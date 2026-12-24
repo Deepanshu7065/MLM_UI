@@ -11,6 +11,8 @@ import { UpdatePayment } from './updatePayment';
 import { useIsAdmin } from '../Courses/serviceUtils';
 import { useState } from 'react';
 import { UpdateWithdraw } from './UpdateWithdraw';
+import { useIsMobile } from "@/hooks/use-mobile";
+import { PhonePayments, PhoneTotals } from "./PhonePayments";
 
 type Tab = "payments" | "withdrawals";
 
@@ -19,6 +21,7 @@ const PaymentHistory = () => {
   const { data: withdrawData, isLoading: withdrawLoading } = useGetUserWithdrawQuery()
   const { theme } = useTheme();
   const isAdmin = useIsAdmin();
+  const isPhone = useIsMobile();
   const [activeTab, setActiveTab] = useState<Tab>("payments");
 
   const isDark = theme === "dark";
@@ -59,6 +62,38 @@ const PaymentHistory = () => {
       <div style={{ height: "80vh", display: "flex", justifyContent: "center", alignItems: "center" }}>
         <Loader2 size={40} className="animate-spin" color={isDark ? c.primary.dark : c.primary.light} />
       </div>
+    );
+  }
+
+  if (isPhone) {
+    const onPayments = activeTab === "payments";
+    return (
+      <>
+        <PhonePayments
+          title="Payment history"
+          empty={onPayments ? "No payments yet." : "No withdrawal requests yet."}
+          rows={onPayments
+            ? payments.map((p: any) => ({
+              id: p.id, amount: p.total_amount, status: p.status, date: p.created_at,
+              title: p.courses?.map(serviceTitle).join(", ") || "Service payment",
+              details: [["Payment ID", p.payment_id], ["Method", p.payment_method?.toUpperCase()], ["Order ID", p.order_id]],
+              onEdit: isAdmin ? () => PaymentUIStore.openViewModal.open(p.id, p) : undefined,
+            }))
+            : withdrawals.map((w: any) => ({
+              id: w.id, amount: w.amount, status: w.status, date: w.created_at, title: `Withdrawal #${w.id}`,
+              details: [["Transaction ID", w.transactionId], ["User ID", w.userId], ["Remarks", w.remarks]],
+            }))}
+        >
+          <div className="pay-tabs">
+            <button type="button" aria-pressed={onPayments} onClick={() => setActiveTab("payments")}>Payments</button>
+            <button type="button" aria-pressed={!onPayments} onClick={() => setActiveTab("withdrawals")}>Withdrawals</button>
+          </div>
+          <PhoneTotals items={onPayments
+            ? [{ label: "Paid", value: totalPaid }, { label: "Failed or pending", value: totalFailed }]
+            : [{ label: "Withdrawn", value: totalWithdrawn }, { label: "Pending", value: pendingWithdraw }]} />
+        </PhonePayments>
+        <UpdatePayment />
+      </>
     );
   }
 

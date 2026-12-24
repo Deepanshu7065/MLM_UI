@@ -6,6 +6,7 @@ import { calculateGSTDetails } from "@/lib/gstUtils"
 import { courseActions } from "./addCourseStore"
 import { hours, onImageError, ratesFor, rupees, serviceImage, useCartToggle } from "./serviceUtils"
 import "@/components/public/public.css"
+import "@/components/CheckStatus/phonePayments.css"
 
 const CartView = () => {
     const { cart, toggle, changeRate, isPending } = useCartToggle()

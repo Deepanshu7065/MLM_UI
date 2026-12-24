@@ -8,6 +8,8 @@ import { useStore } from '@tanstack/react-store';
 import { userStore } from '@/store/user.store';
 import { WithdrawUIStore } from './WithdrawStore';
 import { UpdateWithdraw } from './UpdateWithdraw';
+import { useIsMobile } from "@/hooks/use-mobile";
+import { PhonePayments, PhoneTotals } from "./PhonePayments";
 
 const AllWithdrawals = () => {
     const { data, isLoading } = useGetWithdrawQuery();
@@ -17,6 +19,7 @@ const AllWithdrawals = () => {
 
     const userDetails = useStore(userStore, (state) => state.user);
     const isAdmin = userDetails?.role === "admin";
+    const isPhone = useIsMobile();
 
     const sortedWithdrawals = data?.history
         ? [...data.history].sort((a: any, b: any) =>
@@ -42,6 +45,26 @@ const AllWithdrawals = () => {
             <div style={{ height: "100%", display: "flex", justifyContent: "center", alignItems: "center", backgroundColor: isDark ? c.background.dark : c.background.light }}>
                 <Loader2 size={40} className="animate-spin" color={isDark ? c.primary.dark : c.primary.light} />
             </div>
+        );
+    }
+
+    if (isPhone) {
+        return (
+            <>
+                <PhonePayments
+                    title={isAdmin ? "Withdrawal requests" : "My withdrawals"}
+                    empty="No withdrawal requests yet."
+                    rows={sortedWithdrawals.map((w: any) => ({
+                        id: w.id, amount: w.amount, status: w.status, date: w.created_at,
+                        title: isAdmin ? `User ${w.userId}` : `Withdrawal #${w.id}`,
+                        details: [["Request ID", `#${w.id}`], ["Transaction ID", w.transactionId], ["Remarks", w.remarks]],
+                        onEdit: isAdmin ? () => WithdrawUIStore.openViewModal.open(w.id, w) : undefined,
+                    }))}
+                >
+                    <PhoneTotals items={[{ label: "Paid out", value: totalWithdrawn }, { label: "Pending", value: totalPending }]} />
+                </PhonePayments>
+                {isAdmin && <UpdateWithdraw />}
+            </>
         );
     }
 

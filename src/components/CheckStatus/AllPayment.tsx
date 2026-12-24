@@ -4,10 +4,14 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { CreditCard, Edit, Loader2 } from 'lucide-react';
 import { PaymentUIStore } from './payemntStore';
 import { UpdatePayment } from './updatePayment';
+import { serviceTitle } from "@/components/Courses/serviceUtils";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { PhonePayments } from "./PhonePayments";
 
 
 const AllPayments = () => {
     const { data, isLoading } = useGetAllPayment();
+    const isPhone = useIsMobile();
 
 
     const { theme } = useTheme();
@@ -24,6 +28,27 @@ const AllPayments = () => {
             <div style={{ height: "100%", display: "flex", justifyContent: "center", alignItems: "center", backgroundColor: isDark ? c.background.dark : c.background.light }}>
                 <Loader2 size={40} className="animate-spin" />
             </div>
+        );
+    }
+
+    if (isPhone) {
+        return (
+            <>
+                <PhonePayments
+                    title="Payments"
+                    empty="No payments yet."
+                    rows={sortedPayments.map((p: any) => ({
+                        id: p.id, amount: p.total_amount, status: p.status, date: p.created_at,
+                        title: p.user?.name || "Customer",
+                        details: [
+                            ["Service", p.courses?.map(serviceTitle).join(", ")], ["Email", p.user?.email], ["User ID", p.user?.userId],
+                            ["Payment ID", p.payment_id], ["Order ID", p.order_id],
+                        ],
+                        onEdit: () => PaymentUIStore.openViewModal.open(p.id, p),
+                    }))}
+                />
+                <UpdatePayment />
+            </>
         );
     }
 
