@@ -71,7 +71,7 @@ function CancelBooking({ booking }: { booking: Booking }) {
             <p className="pb-muted">
                 {inTime
                     ? "You are within 24 hours of payment, so you get a refund less a 2% platform fee. Approved refunds take up to 7 working days."
-                    : <>More than 24 hours have passed since payment, so our refund policy does not cover this booking. Please call <a href={COMPANY.phones[1].href}>{COMPANY.phones[1].display}</a> before you cancel.</>}
+                    : <>More than 24 hours have passed since payment, so our refund policy does not cover this booking. Please call <a href={COMPANY.phones[0].href}>{COMPANY.phones[0].display}</a> before you cancel.</>}
             </p>
             {asking ? (
                 <>

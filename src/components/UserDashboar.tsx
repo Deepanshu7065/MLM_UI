@@ -52,18 +52,20 @@ export const UserDashboard = () => {
   return (
     <div className="pb">
       <div className="pb-wrap pb-app">
-        <PreviewBar />
+        <div className="db-top">
         <section className="db-hero">
           <div>
             <h1>Hello{user?.name ? `, ${user.name.split(" ")[0]}` : ""}</h1>
-            <p>What needs cleaning today? Book a service or check on one you have already booked.</p>
-            <div className="pb-actions">
-              <Link className="pb-btn pb-btn-main" to="/book-service">Book a service</Link>
-              <Link className="pb-btn pb-btn-ghost" to="/orders">My bookings</Link>
-            </div>
+            <p>What needs cleaning today?</p>
           </div>
           <img src="/assets/cleaning/hero.webp" alt="" />
         </section>
+        <div className="pb-actions db-actions">
+          <Link className="pb-btn pb-btn-main" to="/book-service">Book a service</Link>
+          <Link className="pb-btn pb-btn-line" to="/orders">My bookings</Link>
+        </div>
+        </div>
+        <div style={{ marginTop: "1rem" }}><PreviewBar /></div>
 
         <NextVisit />
 

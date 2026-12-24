@@ -52,7 +52,7 @@ export function UserTickets() {
                         borderBottom: `1px solid ${isDark ? c.border.dark : '#e2e8f0'}`,
                         backgroundColor: isDark ? c.card.dark : '#f8fafc',
                     }}>
-                        <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: '700' }}>Support Tickets</h2>
+                        <h1 style={{ margin: 0, fontFamily: 'Outfit, system-ui, sans-serif', fontSize: 'clamp(1.5rem, 4vw, 1.9rem)', fontWeight: 700, letterSpacing: '-0.02em' }}>Support tickets</h1>
                     </div>
 
                     {/* List - only this scrolls */}

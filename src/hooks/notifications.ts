@@ -5,18 +5,20 @@ import { api } from "@/lib/api"
 import { userStore } from "@/store/user.store"
 import { bookingMode } from "./booking"
 
+type SendStatus = "pending" | "sending" | "sent" | "failed" | "off"
+
 export type BookingNotification = {
     id: number
     event: "booked" | "completed" | "cancelled"
     orderId: number
     details: { title: string; booking: string; customer: string; services: string; amount: string; visit: string }
-    status: "pending" | "sending" | "sent" | "failed" | "off"
-    error: string | null
+    status: SendStatus // "sent" only when every number got it
+    messages?: { id: number; phone: string; status: SendStatus; error: string | null }[]
     read_at: string | null
     created_at: string
 }
 
-type Response = { notifications: BookingNotification[]; unread: number; phone: string; whatsappReady: boolean }
+type Response = { notifications: BookingNotification[]; unread: number; phones?: string[]; whatsappReady: boolean }
 
 const KEY = ["notifications"]
 

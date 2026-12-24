@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { Phone } from 'lucide-react'
 import { Footer } from '@/hooks/footer'
 import { bookingMode } from '@/hooks/booking'
 import { CallBand } from '@/components/public/CallBand'
@@ -83,6 +84,10 @@ function RouteComponent() {
         <div className="pb-wrap">
           <h1>About us</h1>
           <p>A Gurugram-based facility services firm for homes, PGs, offices and schools.</p>
+          <div className="pb-actions mob-only">
+            <a className="pb-btn pb-btn-main" href={COMPANY.phones[0].href}><Phone size={18} aria-hidden /> Call now</a>
+            <Link className="pb-btn pb-btn-line" to="/contact">Get a quotation</Link>
+          </div>
         </div>
       </section>
 

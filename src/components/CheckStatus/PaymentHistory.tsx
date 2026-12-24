@@ -84,12 +84,12 @@ const PaymentHistory = () => {
   });
 
   return (
-    <div style={{ minHeight: "100%", padding: "4rem 2rem", backgroundColor: isDark ? c.background.dark : c.background.light }}>
+    <div style={{ minHeight: "100%", padding: "clamp(1.5rem, 5vw, 4rem) clamp(1.15rem, 4vw, 2rem)", backgroundColor: isDark ? c.background.dark : c.background.light }}>
       <div style={{ maxWidth: "900px", margin: "0 auto" }}>
 
         <header style={{ marginBottom: "2rem" }}>
-          <h1 style={{ fontSize: "2.2rem", fontWeight: "900", color: isDark ? "#fff" : "#000", margin: 0 }}>
-            TRANSACTION HISTORY
+          <h1 style={{ fontFamily: "Outfit, system-ui, sans-serif", letterSpacing: "-0.02em", fontSize: "clamp(1.75rem, 4.5vw, 2.4rem)", fontWeight: "700", color: isDark ? "#fff" : "#000", margin: 0 }}>
+            Payment history
           </h1>
           <p style={{ color: "#64748b", marginTop: "0.5rem" }}>
             Track all your payments and withdrawal requests

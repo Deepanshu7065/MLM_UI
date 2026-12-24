@@ -17,6 +17,10 @@ function RouteComponent() {
         <div className="pb-wrap">
           <h1>Contact us</h1>
           <p>Call us or send your requirement, and we will share a quotation.</p>
+          <div className="pb-actions mob-only">
+            <a className="pb-btn pb-btn-main" href={COMPANY.phones[0].href}><Phone size={18} aria-hidden /> Call now</a>
+            <a className="pb-btn pb-btn-line" href={`mailto:${COMPANY.email}`}><Mail size={18} aria-hidden /> Email us</a>
+          </div>
         </div>
       </section>
 

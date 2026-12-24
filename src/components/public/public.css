@@ -250,7 +250,8 @@ html.dark .pb { --on-accent: #16120d; --good: #4fd1a1; --bad: #ff9c94; }
 /* Dashboard */
 .db-hero { display: grid; overflow: hidden; border-radius: 16px; background: #16120d; color: #fff; }
 .db-hero > div { padding: clamp(1.5rem, 5vw, 2.75rem); align-self: center; }
-.db-hero p { margin: 0.6rem 0 1.4rem; color: #d8d2c8; max-width: 30rem; }
+.db-actions { margin-top: 1.1rem; }
+.db-hero p { margin: 0.6rem 0 0; color: #d8d2c8; max-width: 30rem; }
 .db-hero img { height: 11rem; }
 @media (min-width: 800px) { .db-hero { grid-template-columns: 1.2fr 1fr; } .db-hero img { height: 100%; max-height: 19rem; } }
 .db-money { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); border-radius: 14px; background: var(--line); gap: 1px; overflow: hidden; }
@@ -265,8 +266,11 @@ html.dark .pb { --on-accent: #16120d; --good: #4fd1a1; --bad: #ff9c94; }
 .pb-table .num { text-align: right; }
 .pb-contact-lines { display: grid; gap: 0.2rem; margin: 0.25rem 0 1rem; color: var(--muted); overflow-wrap: anywhere; }
 
-/* Shown while an admin is viewing the site as another user */
-.pb .switched-bar { position: fixed; inset: auto 0 0; z-index: 1200; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem; padding: 0.7rem 1rem; background: #16120d; color: #fff; border-top: 3px solid var(--amber); font-family: "Figtree", system-ui, sans-serif; }
+/* Shown while an admin is logged in as another user. Below the header, so the open menu covers it. */
+.pb .switched-bar { position: fixed; inset: auto 0 0; z-index: 900; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 0.6rem 1rem; line-height: 1.3; background: #16120d; color: #fff; border-top: 3px solid var(--amber); font-family: "Figtree", system-ui, sans-serif; }
+
+.pb .switched-bar .pb-btn { flex-shrink: 0; }
+body:has(.switched-bar) .sv-cartbar { bottom: 5rem; }
 
 /* About page */
 .ab-focus { display: grid; gap: 2rem 1.5rem; }
@@ -343,3 +347,68 @@ html.dark .pb { --on-accent: #16120d; --good: #4fd1a1; --bad: #ff9c94; }
 .rt-pick span { flex: 1; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
 .rt-cart { display: block; margin-top: 0.4rem; font-size: 0.95rem; color: var(--muted); }
 .rt-cart select { display: block; width: 100%; max-width: 18rem; height: 2.75rem; margin-top: 0.2rem; padding: 0 0.6rem; border: 1px solid #8d877d; border-radius: 9px; background: var(--bg); color: var(--text); font: inherit; }
+
+/*
+ * Top of every page on phones: a tall photo that fades into the page colour at the bottom,
+ * with the words and buttons on the faded part. The photo stops above the buttons, so the
+ * person in it is never covered.
+ */
+.mob-only { display: none; }
+@media (max-width: 799px) {
+  .pb-hero, .pb-banner, .db-hero { background: var(--bg); color: var(--text); }
+  .pb-hero-grid, .pb-banner, .db-hero {
+    position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: clamp(24rem, 62svh, 31rem); border-radius: 0;
+  }
+  .pb-hero-grid { min-height: clamp(33rem, 76svh, 38rem); }
+  .pb-hero-pic { display: contents; }
+  .pb-hero-img, .pb-banner img, .db-hero img {
+    position: absolute; inset: 0 0 auto; z-index: -2; width: 100%; height: 80%; max-height: none; object-position: 50% 25%;
+  }
+  .pb-hero-grid::after, .pb-banner::after, .db-hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(to top, var(--bg) 21%, color-mix(in srgb, var(--bg) 88%, transparent) 40%, color-mix(in srgb, var(--bg) 50%, transparent) 52%, color-mix(in srgb, var(--bg) 14%, transparent) 66%, transparent 82%);
+  }
+  .pb-hero-copy, .pb-banner .pb-wrap, .db-hero > div { align-self: stretch; width: 100%; margin: 0; padding: 0 1.15rem 1rem; }
+  .pb-hero-copy h1 { font-size: clamp(2rem, 9.4vw, 2.7rem); }
+  .pb-banner h1, .db-hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.4rem); }
+  .pb-hero-copy p, .pb-banner p, .db-hero p { margin: 0.5rem 0 0; max-width: none; font-size: 1.08rem; line-height: 1.45; color: var(--text); }
+  /* Edge to edge under the header */
+  .db-top { position: relative; margin: -1.5rem calc(-1 * clamp(1.15rem, 4vw, 2rem)) 1.25rem; }
+  .db-top .db-hero { margin: 0 !important; }
+  .db-top .db-hero > div { padding-bottom: 5.4rem; }
+  .db-top .db-actions { position: absolute; inset: auto 1.15rem 1rem; margin: 0; }
+
+  .mob-only.pb-actions, .pb-hero-copy .pb-actions, .db-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+  .pb-hero-copy .pb-actions, .pb-banner .pb-actions { margin-top: 1.15rem; }
+  .pb-hero-copy .pb-btn, .pb-banner .pb-btn, .db-actions .pb-btn { min-height: 3.25rem; padding-inline: 0.5rem; white-space: nowrap; }
+  .pb-hero-copy .pb-btn-ghost, .pb-banner .pb-btn-line, .db-actions .pb-btn-line { border-color: var(--text); background: var(--bg); color: var(--text); }
+  .pb-banner + .pb-section { padding-top: 2rem; }
+  .pb-app .pb-top { margin-bottom: 1.25rem; }
+}
+
+/* Switch user, opened from the admin menu */
+.pb.sw-dialog { width: min(32rem, calc(100vw - 2rem)); max-width: none; height: min(42rem, calc(100dvh - 3rem)); max-height: none; min-height: 0; margin: auto; padding: 0; border: 0; border-radius: 16px; overflow: hidden; }
+.sw-dialog::backdrop { background: rgba(22, 18, 13, 0.6); }
+.sw-box { display: flex; flex-direction: column; height: 100%; padding: 1.25rem 1.25rem 0; }
+.sw-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.sw-head h2 { font-size: 1.5rem; }
+.sw-close { display: grid; place-items: center; width: 44px; height: 44px; margin: -0.4rem -0.6rem -0.4rem 0; border-radius: 10px; cursor: pointer; }
+.sw-close:hover { background: var(--bg-alt); }
+.sw-roles { margin-bottom: 1.25rem; }
+.sw-roles legend, .sw-search > span:first-child { margin-bottom: 0.45rem; font-weight: 700; }
+.sw-roles > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; padding: 0.25rem; border-radius: 12px; background: var(--bg-alt); }
+.sw-roles button { min-height: 2.75rem; border-radius: 9px; font-weight: 600; cursor: pointer; }
+.sw-roles button[aria-pressed="true"] { background: var(--amber); color: #16120d; font-weight: 700; }
+.sw-roles p { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+.sw-search > span { display: flex; align-items: center; gap: 0.6rem; }
+.sw-search > span:last-child { padding-inline: 0.9rem; border: 1px solid #8d877d; border-radius: 10px; }
+.sw-search > span:last-child:focus-within { outline: 3px solid var(--amber); outline-offset: 1px; }
+.sw-search input { flex: 1; min-width: 0; height: 3rem; border: 0; outline: 0; background: none; font-size: 1rem; color: var(--text); }
+.sw-list { flex: 1; min-height: 0; margin-top: 0.75rem; overflow-y: auto; overscroll-behavior: contain; }
+.sw-list > p { padding: 1rem 0; color: var(--muted); }
+.sw-list li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.8rem 0.2rem; border-top: 1px solid var(--line); }
+.sw-list li:first-child { border-top: 0; }
+.sw-list li > div { min-width: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.sw-list li span { display: block; font-size: 0.92rem; color: var(--muted); }
+.sw-list li .pb-btn { flex-shrink: 0; }

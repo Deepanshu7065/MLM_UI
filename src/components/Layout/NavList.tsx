@@ -6,7 +6,7 @@ import { Sun, Moon, UserPlus, LogIn, Menu, X, Home, Info, Sparkles, Phone } from
 import { useTheme } from "@/theme/ThemeProvider"
 import { themeColors, getThemeColor } from "@/theme/themeConfig"
 import { Button } from "../ui/button"
-import { getBrandAccent } from "@/components/public/siteInfo"
+import { COMPANY, getBrandAccent } from "@/components/public/siteInfo"
 
 
 export function NavList() {
@@ -40,7 +40,7 @@ export function NavList() {
   useEffect(() => { setIsMenuOpen(false) }, [location.pathname, location.hash])
 
   return (
-    <header style={{
+    <header className="nl-bar" style={{
       position: "sticky", top: 0, zIndex: 1000,
       backgroundColor: isDark ? "#16120d" : "#fff",
       borderBottom: `1px solid ${isDark ? "#38312a" : "#dfddd8"}`,
@@ -102,6 +102,25 @@ export function NavList() {
           align-items: center; justify-content: center;
         }
         @media (max-width: 860px) { .nl-mob-btn { display: flex; } }
+
+        /* Phones: plain icons with a full-size tap area */
+        .nl-call { display: none; }
+        @media (max-width: 860px) {
+          .nl-bar { height: 4rem !important; }
+          .nl-wrap { padding: 0 0.6rem 0 1.15rem; }
+          .nl-wrap .nl-logo { width: 122px !important; height: 38px !important; }
+          .nl-wrap .nl-icon-btn { display: none; }
+          .nl-wrap .nl-auth-btn { display: flex; height: 40px; padding: 0 1rem; margin: 0 0.15rem 0 0.3rem; }
+          .nl-wrap .nl-auth-btn svg { display: none; }
+          .nl-wrap .nl-auth-text { display: inline; }
+          .nl-call, .nl-wrap .nl-mob-btn {
+            display: flex; align-items: center; justify-content: center;
+            width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: ${isDark ? "#f6f3ee" : "#16120d"};
+          }
+          .nl-wrap .nl-mob-btn svg { stroke: currentColor; width: 25px; height: 25px; }
+          .nl-call:active, .nl-wrap .nl-mob-btn:active { background: ${isDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.07)"}; }
+          .nl-wrap a:focus-visible, .nl-wrap button:focus-visible { outline: 3px solid #ffb627; outline-offset: 1px; }
+        }
 
         /* ── Mobile Drawer ── */
         .nl-drawer {
@@ -180,7 +199,6 @@ export function NavList() {
           background: ${isDark ? "rgba(255,255,255,0.08)" : "#f1f5f9"};
         }
 
-        .syne { font-family: 'Syne', sans-serif; }
       `}</style>
 
       <div className="nl-wrap">
@@ -196,6 +214,7 @@ export function NavList() {
             letterSpacing: "-0.5px"
           }}>
             <img
+              className="nl-logo"
               src="/assets/dm-logo.webp"
               alt="DM Advance Tech"
               style={{ width: 148, height: 46, borderRadius: 8 }}
@@ -224,18 +243,22 @@ export function NavList() {
           </nav>
 
           {/* Theme — desktop */}
-          <Button className="nl-icon-btn nl-desktop" onClick={toggleTheme}>
+          <Button className="nl-icon-btn nl-desktop" aria-label="Change theme" onClick={toggleTheme}>
             {isDark ? <Sun size={17} color="#eab308" /> : <Moon size={17} color="#64748b" />}
           </Button>
 
-          {/* Auth — desktop */}
+          <a className="nl-call" href={COMPANY.phones[0].href} aria-label={`Call ${COMPANY.phones[0].display}`}>
+            <Phone size={21} aria-hidden />
+          </a>
+
+          {/* Auth */}
           <Button className="nl-auth-btn nl-desktop" onClick={() => navigate({ to: authTo })}>
             {isSignIn ? <UserPlus size={16} /> : <LogIn size={16} />}
             <span className="nl-auth-text">{loggedIn ? "My account" : isSignIn ? "Sign Up" : "Login"}</span>
           </Button>
 
           {/* Mobile hamburger */}
-          <Button className="nl-mob-btn" onClick={() => setIsMenuOpen(true)}>
+          <Button className="nl-mob-btn" aria-label="Open menu" onClick={() => setIsMenuOpen(true)}>
             <Menu size={22} color={text} />
           </Button>
         </div>
@@ -254,7 +277,7 @@ export function NavList() {
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <img src="/assets/dm-logo.webp" alt="DM Advance Tech" style={{ width: 148, height: 46, borderRadius: 8 }} />
             </div>
-            <Button onClick={() => setIsMenuOpen(false)}
+            <Button aria-label="Close menu" onClick={() => setIsMenuOpen(false)}
               style={{ background: "none", border: "none", cursor: "pointer", padding: "4px", display: "flex" }}>
               <X size={24} color={text} />
             </Button>
@@ -266,7 +289,7 @@ export function NavList() {
               fontSize: "0.68rem", fontWeight: 800, letterSpacing: "1.5px",
               textTransform: "uppercase", color: getColor("navLink"),
               opacity: 0.55, padding: "0 0.5rem", marginBottom: "0.25rem",
-              fontFamily: "'Syne', sans-serif"
+              fontFamily: "'Outfit', sans-serif"
             }}>Pages</p>
 
             {links.map(({ to, hash, label, icon: Icon }) => {

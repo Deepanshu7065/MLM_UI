@@ -3,10 +3,10 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useLocation } from "@tanstack/react-router";
 import {
-  LogOut, Store, Sun, Moon, ChevronDown,
+  LogOut, ShoppingCart, Sun, Moon, ChevronDown,
   Menu, X, ChevronRight, User, ShoppingBag, CreditCard,
   CheckCircle2, Home, SprayCan, ClipboardList, HardHat, Phone, Users, Shield,
-  PlusCircle, ListOrdered, Ticket, BarChart3, Bell
+  PlusCircle, ListOrdered, Ticket, BarChart3, Bell, ArrowLeft, ArrowLeftRight
 } from "lucide-react";
 import { useStore } from "@tanstack/react-store";
 import { CourseStore } from "../Courses/addCourseStore";
@@ -14,10 +14,11 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "@/theme/ThemeProvider";
 import { themeColors, getThemeColor } from "@/theme/brandTheme";
 import { setUser, userStore } from "@/store/user.store";
-import { clearSession } from "@/lib/session";
+import { clearSession, isSwitched, switchBack } from "@/lib/session";
 import { bookingMode, useBookingRole } from "@/hooks/booking";
 import { useNotifications } from "@/hooks/notifications";
 import { Button } from "../ui/button";
+import { SwitchDialog } from "./SwitchDialog";
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -34,6 +35,9 @@ export function Navbar() {
   const { user: userDetails } = useStore(userStore, (state) => ({ user: state.user }));
   const bookingRole = useBookingRole();
   const userAdmin = bookingRole === "admin";
+  // The login itself, also while an admin previews another role
+  const realAdmin = userDetails?.role === "admin";
+  const [isSwitchOpen, setIsSwitchOpen] = useState(false);
   const unread = useNotifications().data?.unread ?? 0;
   const cart = useStore(CourseStore, (s) => s.cart);
   const isDark = theme === "dark";
@@ -104,7 +108,7 @@ export function Navbar() {
   };
 
   return (
-    <header style={{
+    <header className="nav-bar" style={{
       position: "sticky", top: 0, zIndex: 1000,
       backgroundColor: getColor("header"),
       borderBottom: `1px solid ${getColor("headerBorder")}`,
@@ -132,11 +136,11 @@ export function Navbar() {
         }
 
         /* The admin bar has two more buttons, so it needs more room */
-        @media (max-width: ${userAdmin ? 1440 : 1200}px) {
+        @media (max-width: ${realAdmin ? 1440 : 1200}px) {
           .user-id-pill { display: none !important; }
         }
 
-        @media (max-width: ${userAdmin ? 1240 : 1200}px) {
+        @media (max-width: ${realAdmin ? 1240 : 1200}px) {
           .desktop-links { display: none; }
           .desktop-logout { display: none; }
           .mobile-btn-show { display: flex !important; }
@@ -286,6 +290,36 @@ export function Navbar() {
         }
         .mob-logout-btn:hover { background: rgba(239,68,68,0.14); }
 
+        .mob-theme-btn {
+          margin: 1rem 1.5rem 0.7rem; padding: 0.9rem 1.5rem; border-radius: 14px; cursor: pointer;
+          display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+          font-weight: 700; font-size: 0.95rem; font-family: 'Figtree', system-ui, sans-serif;
+          background: none; color: ${text}; border: 1px solid ${isDark ? "rgba(255,255,255,0.15)" : "#dfddd8"};
+        }
+
+        /* Phones: plain icons with a full-size tap area */
+        @media (max-width: ${realAdmin ? 1240 : 1200}px) {
+          .nav-bar { height: 4rem !important; }
+          .nav-wrap { padding: 0 0.6rem 0 1.15rem; }
+          .nav-wrap .nav-logo { width: 122px !important; height: 38px !important; }
+          .nav-wrap .nav-actions { gap: 0.1rem !important; }
+          .nav-wrap .nav-theme { display: none; }
+          .nav-wrap .icon-btn { width: 44px; height: 44px; padding: 0; border: 0 !important; color: ${text}; }
+          .nav-wrap .icon-btn svg { stroke: ${text}; width: 22px; height: 22px; }
+          .nav-wrap .icon-btn.mobile-btn-show svg { width: 25px; height: 25px; }
+          .nav-wrap .icon-btn:hover, .nav-wrap .icon-btn:active { background: ${isDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.07)"}; }
+          .nav-wrap .icon-btn:focus-visible { outline: 3px solid #ffb627; outline-offset: 1px; }
+          .nav-wrap .cart-badge { top: 2px; right: 1px; min-width: 19px; width: auto; height: 19px; padding: 0 3px; border-radius: 10px; font-size: 11px; background: #ffb627; color: #16120d; }
+        }
+
+        .switch-item { width: 100%; border: 0; background: none; cursor: pointer; text-align: left; font-family: inherit; }
+        .mob-switch {
+          width: 100%; display: flex; align-items: center; gap: 0.85rem; padding: 0.9rem 1.1rem;
+          border: 0; border-radius: 14px; background: #ffb627; color: #16120d; text-align: left; cursor: pointer; font-family: inherit;
+        }
+        .mob-switch strong, .mob-switch small { display: block; line-height: 1.35; }
+        .mob-switch small { font-size: 0.8rem; }
+
         /* Divider */
         .nav-divider {
           width: 1px; height: 22px; margin: 0 0.25rem;
@@ -309,6 +343,7 @@ export function Navbar() {
             letterSpacing: "-0.5px"
           }}>
             <img
+              className="nav-logo"
               src="/assets/dm-logo.webp"
               alt="DM Advance Tech"
               style={{ width: 148, height: 46, borderRadius: 8 }}
@@ -437,6 +472,12 @@ export function Navbar() {
 
                 {isAdminOpen && (
                   <div className="dropdown-panel" style={{ minWidth: "200px", left: "auto", right: 0, transform: "none" }}>
+                    <button type="button" className="drop-item switch-item" onClick={() => { setIsAdminOpen(false); setIsSwitchOpen(true); }}>
+                      <div className="drop-item-icon" style={{ background: `${primary}20` }}>
+                        <ArrowLeftRight size={15} color={primary} />
+                      </div>
+                      <span style={{ fontSize: "0.82rem", fontWeight: 700 }}>Switch user</span>
+                    </button>
                     {adminLinks.map(({ to, label, icon: Icon }) => {
                       const isActive = location.pathname.startsWith(to);
                       return (
@@ -456,10 +497,15 @@ export function Navbar() {
                 )}
               </div>
             )}
+            {realAdmin && !userAdmin && (
+              <Button className="admin-trigger" style={{ marginLeft: "0.35rem" }} onClick={() => setIsSwitchOpen(true)}>
+                <ArrowLeftRight size={14} /> Switch user
+              </Button>
+            )}
           </nav>
 
           {/* ── Actions ── */}
-          <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", marginLeft: "0.6rem" }}>
+          <div className="nav-actions" style={{ display: "flex", alignItems: "center", gap: "0.4rem", marginLeft: "0.6rem" }}>
             <div className="nav-divider desktop-links" />
 
             {/* Cart */}
@@ -469,12 +515,12 @@ export function Navbar() {
             </Button>}
 
             {!isEmployee && <Button className="icon-btn" aria-label="Cart" onClick={() => navigate({ to: "/cart" })} style={{ position: "relative" }}>
-              <Store size={18} color={primary} />
+              <ShoppingCart size={18} color={primary} />
               {cart.length > 0 && <span className="cart-badge">{cart.length}</span>}
             </Button>}
 
             {/* Theme */}
-            <Button className="icon-btn" onClick={toggleTheme}>
+            <Button className="icon-btn nav-theme" aria-label="Change theme" onClick={toggleTheme}>
               {isDark ? <Sun size={17} color="#eab308" /> : <Moon size={17} color="#64748b" />}
             </Button>
 
@@ -496,6 +542,7 @@ export function Navbar() {
             {/* Mobile Menu Button */}
             <Button
               className="icon-btn mobile-btn-show"
+              aria-label="Open menu"
               onClick={() => setIsMobileMenuOpen(true)}
               style={{
                 border: "none",
@@ -507,6 +554,8 @@ export function Navbar() {
           </div>
         </div>
       </div>
+
+      {isSwitchOpen && <SwitchDialog onClose={() => setIsSwitchOpen(false)} />}
 
       {/* ── Mobile Overlay ── */}
       {isMobileMenuOpen && (
@@ -559,6 +608,7 @@ export function Navbar() {
             {/* Close button */}
             <Button
               style={{ background: "none", border: "none", cursor: "pointer", padding: "4px" }}
+              aria-label="Close menu"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               <X size={28} color={text} />
@@ -567,6 +617,16 @@ export function Navbar() {
 
           {/* Body */}
           <div className="mob-body">
+
+            {(realAdmin || isSwitched()) && (
+              <button type="button" className="mob-switch" onClick={realAdmin ? () => { setIsMobileMenuOpen(false); setIsSwitchOpen(true); } : switchBack}>
+                {realAdmin ? <ArrowLeftRight size={20} aria-hidden /> : <ArrowLeft size={20} aria-hidden />}
+                <span>
+                  <strong>{realAdmin ? "Switch user" : "Back to admin"}</strong>
+                  <small>{realAdmin ? "Log in as any customer or employee" : `You are logged in as ${userDetails?.name}`}</small>
+                </span>
+              </button>
+            )}
 
             {/* Main Pages */}
             <p className="mob-section-label" style={{ color: getColor("navLink") }}>Navigation</p>
@@ -632,6 +692,10 @@ export function Navbar() {
               </>
             )}
           </div>
+
+          <Button className="mob-theme-btn" onClick={toggleTheme}>
+            {isDark ? <Sun size={18} /> : <Moon size={18} />} {isDark ? "Light mode" : "Dark mode"}
+          </Button>
 
           {/* Logout */}
           <Button className="mob-logout-btn" onClick={handleLogOut}>

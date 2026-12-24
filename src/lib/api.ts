@@ -41,8 +41,6 @@ api.interceptors.response.use(
         toast.error("Session expired! Please login again.");
         window.location.href = "/";
       }
-    } else if (error?.response?.data?.viewOnly) {
-      toast.error(error.response.data.message, { id: "view-only" });
     }
 
     console.error("API Error:", error?.response?.data || error.message);

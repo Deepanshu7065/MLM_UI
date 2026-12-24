@@ -1,9 +1,9 @@
 import { api } from "./api"
 
 /**
- * An admin can switch to a customer or employee to see exactly what they see.
- * The admin's own login is kept aside meanwhile. The server allows the switched
- * session to read only, and ends it after one hour.
+ * An admin can log in as a customer or employee, with everything that user can do.
+ * The admin's own login is kept aside meanwhile. The server ends the switched
+ * session after one hour, and logs the changes made in it.
  */
 const ADMIN_KEY = "admin_session"
 
@@ -21,6 +21,7 @@ export const switchToUser = async (userId: string) => {
     localStorage.setItem(ADMIN_KEY, JSON.stringify(admin))
     localStorage.setItem("token", data.token)
     localStorage.setItem("auth", JSON.stringify({ userId: data.userId }))
+    sessionStorage.removeItem("dm_preview_role") // so the admin does not come back to a preview view
     // Full reload, so nothing cached for the admin stays on screen.
     window.location.assign("/dashboard")
 }

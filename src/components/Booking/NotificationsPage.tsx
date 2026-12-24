@@ -26,7 +26,7 @@ export function NotificationsPage() {
                 <div className="pb-top">
                     <div>
                         <h1>Notifications</h1>
-                        <p>New, completed and cancelled bookings.{data && ` WhatsApp messages go to +${data.phone}.`}</p>
+                        <p>New, completed and cancelled bookings.{data?.phones && ` WhatsApp messages go to ${data.phones.map((p) => `+${p}`).join(" and ")}.`}</p>
                     </div>
                     {Boolean(data?.unread) && (
                         <button type="button" className="pb-btn pb-btn-line pb-btn-sm" disabled={markRead.isPending} onClick={() => markRead.mutate()}>
@@ -69,7 +69,11 @@ export function NotificationsPage() {
                                     <div><dt>Amount</dt><dd>{n.details.amount.replace("Rs ", "₹")}</dd></div>
                                 </dl>
                                 <div className="nt-foot">
-                                    <span className="pb-muted">{DELIVERY[n.status]}{n.status !== "sent" && n.error && `: ${n.error}`}</span>
+                                    <div className="pb-muted">
+                                        {n.messages?.map((m) => (
+                                            <div key={m.id}>+{m.phone}: {DELIVERY[m.status]}{m.status !== "sent" && m.error && ` (${m.error})`}</div>
+                                        ))}
+                                    </div>
                                     {data?.whatsappReady && ["failed", "off"].includes(n.status) && (
                                         <button type="button" className="pb-btn pb-btn-line pb-btn-sm" disabled={sendAgain.isPending} onClick={() => sendAgain.mutate(n.id)}>
                                             Send on WhatsApp

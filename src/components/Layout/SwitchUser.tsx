@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ArrowLeft, Eye } from "lucide-react"
+import { ArrowLeft, LogIn } from "lucide-react"
 import { toast } from "sonner"
 import { isSwitched, switchBack, switchToUser } from "@/lib/session"
 import "@/components/public/public.css"
@@ -16,8 +16,8 @@ export function SwitchUserButton({ userId, name }: { userId: string; name: strin
         }
     }
     return (
-        <button type="button" className="pb-btn pb-btn-line pb-btn-sm" disabled={busy} onClick={onClick} aria-label={`View site as ${name}`}>
-            <Eye size={15} aria-hidden /> {busy ? "Opening..." : "View as user"}
+        <button type="button" className="pb-btn pb-btn-line pb-btn-sm" disabled={busy} onClick={onClick} aria-label={`Log in as ${name}`}>
+            <LogIn size={15} aria-hidden /> {busy ? "Logging in..." : "Log in"}
         </button>
     )
 }
@@ -27,7 +27,7 @@ export function SwitchedBar({ name, role }: { name: string; role: string }) {
     return (
         <div className="pb" style={{ minHeight: 0 }}>
             <div className="switched-bar" role="status">
-                <span>Viewing as <strong>{name}</strong> ({role === "employee" ? "employee" : "customer"}). View only.</span>
+                <span>Logged in as <strong>{name}</strong> ({role === "employee" ? "employee" : "customer"})</span>
                 <button type="button" className="pb-btn pb-btn-main pb-btn-sm" onClick={switchBack}>
                     <ArrowLeft size={15} aria-hidden /> Back to admin
                 </button>

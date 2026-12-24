@@ -4,7 +4,6 @@ export const COMPANY = {
   name: "DM Advance Tech",
   tagline: "Professional Facility Services in Gurugram",
   phones: [
-    { display: "+91 70658 67460", href: "tel:+917065867460" },
     { display: "+91 82858 63367", href: "tel:+918285863367" },
   ],
   email: "techdmadvance@gmail.com",

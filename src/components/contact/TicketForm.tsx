@@ -30,8 +30,8 @@ export default function TicketForm() {
     };
 
     return (
-        <div style={{ maxWidth: '600px', margin: '4rem auto', padding: '2.5rem', borderRadius: '1.5rem', backgroundColor: isDark ? c.card.dark : '#fff', border: `1px solid ${isDark ? c.border.dark : c.border.light}` }}>
-            <h2 style={{ fontSize: '1.8rem', fontWeight: 'bold', marginBottom: '1.5rem' }}>Raise a Ticket</h2>
+        <div style={{ width: 'min(600px, calc(100% - 2.3rem))', margin: 'clamp(1.5rem, 6vw, 4rem) auto', padding: 'clamp(1.25rem, 5vw, 2.5rem)', borderRadius: '1.5rem', backgroundColor: isDark ? c.card.dark : '#fff', border: `1px solid ${isDark ? c.border.dark : c.border.light}` }}>
+            <h1 style={{ fontFamily: 'Outfit, system-ui, sans-serif', letterSpacing: '-0.02em', fontSize: 'clamp(1.6rem, 4.5vw, 2rem)', fontWeight: 700, marginBottom: '1.25rem' }}>Raise a ticket</h1>
             <form.AppForm form={form}>
                 <form.AppField name="subject">
                     {(field) => <FormInput field={field} type="text" placeholder="Issue subject (e.g. Booking #51, visit time)" style={inputStyle} />}
