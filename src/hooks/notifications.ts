@@ -1,4 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useEffect } from "react"
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useStore } from "@tanstack/react-store"
 import { toast } from "sonner"
 import { api } from "@/lib/api"
@@ -18,7 +19,7 @@ export type BookingNotification = {
     created_at: string
 }
 
-type Response = { notifications: BookingNotification[]; unread: number; phones?: string[]; whatsappReady: boolean; channels?: { name: "telegram" | "whatsapp" | "push"; ready: boolean }[] }
+type Response = { notifications: BookingNotification[]; more?: boolean; unread: number; phones?: string[]; whatsappReady: boolean; channels?: { name: "telegram" | "whatsapp" | "push"; ready: boolean }[] }
 
 const KEY = ["notifications"]
 
@@ -31,6 +32,33 @@ export const useNotifications = () => {
         refetchInterval: (query) => (query.state.status === "error" ? false : 30_000),
         retry: false,
     })
+}
+
+export type HistoryFilter = "all" | "new" | BookingNotification["event"]
+
+/** Every notification so far, newest first, a page at a time. */
+export const useNotificationHistory = (show: HistoryFilter) =>
+    useInfiniteQuery({
+        queryKey: [...KEY, "history", show],
+        queryFn: async ({ pageParam }) =>
+            (await api.get("/notifications", { params: { show, before: pageParam } })).data as Response,
+        initialPageParam: undefined as number | undefined,
+        getNextPageParam: (last) => (last.more ? last.notifications.at(-1)?.id : undefined),
+        enabled: bookingMode !== "off",
+        refetchInterval: (query) => (query.state.status === "error" ? false : 30_000),
+    })
+
+/** Opening a booking, from the list or from an alert, marks its notifications as read. */
+export const useReadWithBooking = (orderId: string) => {
+    const queryClient = useQueryClient()
+    const unread = useNotifications().data?.unread ?? 0
+    const hasUnread = unread > 0
+    useEffect(() => {
+        if (!hasUnread || !/^\d+$/.test(orderId)) return
+        api.post("/notifications/read", { orderId })
+            .then(() => queryClient.invalidateQueries({ queryKey: KEY }))
+            .catch(() => {}) // it only stays marked as new
+    }, [hasUnread, orderId, queryClient])
 }
 
 export const useMarkRead = () => {

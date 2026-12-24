@@ -1,3 +1,4 @@
+import { useReadWithBooking } from "@/hooks/notifications"
 import type { ReactNode } from "react"
 import { Link, useParams } from "@tanstack/react-router"
 import { ArrowLeft } from "lucide-react"
@@ -46,6 +47,7 @@ export function BookingDetails() {
     const role = useBookingRole()
     const isDark = useTheme().theme === "dark"
     const { data: booking, isLoading, isError, refetch } = useBooking(Number(orderId))
+    useReadWithBooking(orderId)
     const on = bookingMode !== "off"
     const closed = booking?.status === "closed"
     const back = { user: "/orders", employee: "/jobs", admin: "/all-orders" }[role]

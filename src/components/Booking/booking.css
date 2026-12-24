@@ -84,8 +84,15 @@
 
 .nt-row { display: grid; gap: 1rem; }
 .nt-row.new { border-left: 4px solid var(--amber); }
-.nt-row h2 { font-size: 1.15rem; }
-.nt-row h2 a:hover { text-decoration: underline; }
+.pb .nt-day { margin-top: 0.6rem; font-size: 1.05rem; color: var(--muted); }
+.nt-row { position: relative; }
+.pb .nt-row h3 { font-size: 1.15rem; }
+/* The whole card opens the booking */
+.nt-row h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.nt-row:hover h3 a, .nt-row:hover .nt-open { text-decoration: underline; }
+.nt-row:focus-within { outline: 3px solid var(--amber); outline-offset: 2px; }
+.nt-open { margin-left: auto; font-weight: 700; }
+.nt-row .pb-btn { position: relative; z-index: 1; }
 .nt-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; font-size: 0.95rem; overflow-wrap: anywhere; }
 
 /* Booking alerts switch. In the menus it sits outside .pb, so it uses no variables. */
