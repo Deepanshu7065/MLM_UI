@@ -100,7 +100,7 @@ export function OrderCard({ order: o }: { order: any }) {
                                 {services.map(serviceTitle).join(", ") || "Service"}
                             </Link>
                         </h2>
-                        <span className="pb-muted">Booking #{o.orderId}</span>
+                        <span className="pb-muted">Booking #{o.orderId}{o.invoice?.invoice_no && `, invoice ${o.invoice.invoice_no}`}</span>
                     </div>
                     <span className={`pb-status ${statusClass(o.status)}`}>{paymentLabel(o.status)}</span>
                 </div>

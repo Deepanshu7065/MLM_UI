@@ -38,11 +38,11 @@ const AllPayments = () => {
                     title="Payments"
                     empty="No payments yet."
                     rows={sortedPayments.map((p: any) => ({
-                        id: p.id, amount: p.total_amount, status: p.status, date: p.created_at,
+                        id: p.id, amount: p.total_amount, status: p.status, date: p.created_at, invoiceNo: p.invoice_no,
                         title: p.user?.name || "Customer",
                         details: [
                             ["Service", p.courses?.map(serviceTitle).join(", ")], ["Email", p.user?.email], ["User ID", p.user?.userId],
-                            ["Payment ID", p.payment_id], ["Order ID", p.order_id],
+                            ["Payment ID", p.payment_id], ["Booking", p.booking_id && `#${p.booking_id}`],
                         ],
                         onEdit: () => PaymentUIStore.openViewModal.open(p.id, p),
                     }))}
@@ -105,7 +105,8 @@ const AllPayments = () => {
                                 <Detail label="Email" value={p.user.email} isDark={isDark} />
                                 <Detail label="Phone" value={p.user.phone} isDark={isDark} />
                                 <Detail label="Payment ID" value={p.payment_id} isDark={isDark} />
-                                <Detail label="Order ID" value={p.order_id || "Not Generated"} isDark={isDark} />
+                                <Detail label="Invoice No" value={p.invoice_no || "-"} isDark={isDark} />
+                                <Detail label="Booking" value={p.booking_id ? `#${p.booking_id}` : "-"} isDark={isDark} />
                                 <Detail label="Date" value={new Date(p.created_at).toLocaleString()} isDark={isDark} />
                             </div>
                         </div>

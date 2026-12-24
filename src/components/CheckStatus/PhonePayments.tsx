@@ -17,6 +17,7 @@ export type PhoneRow = {
     amount: number | string
     status: string
     date: string
+    invoiceNo?: string | null
     /** Shown when the row is opened. Empty values are left out. */
     details: [label: string, value: ReactNode][]
     onEdit?: () => void
@@ -41,6 +42,7 @@ export function PhonePayments({ title, children, rows, empty }: { title: string;
                                             <div>
                                                 <strong>{r.title}</strong>
                                                 <span>{when.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
+                                                {r.invoiceNo && <span>Invoice {r.invoiceNo}</span>}
                                             </div>
                                             <div className="pay-end">
                                                 <strong>{rupees(r.amount)}</strong>

@@ -33,7 +33,7 @@ const OrdersOnly = () => {
                                 <div className="pb-card-head">
                                     <div>
                                         <h2>Booking #{order.orderId}</h2>
-                                        <span className="pb-muted">{orderDate(order.created_at)}</span>
+                                        <span className="pb-muted">{orderDate(order.created_at)}{order.invoice?.invoice_no && `, invoice ${order.invoice.invoice_no}`}</span>
                                     </div>
                                     <span className={`pb-status ${statusClass(order.status)}`}>{paymentLabel(order.status)}</span>
                                 </div>

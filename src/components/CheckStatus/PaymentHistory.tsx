@@ -74,9 +74,9 @@ const PaymentHistory = () => {
           empty={onPayments ? "No payments yet." : "No withdrawal requests yet."}
           rows={onPayments
             ? payments.map((p: any) => ({
-              id: p.id, amount: p.total_amount, status: p.status, date: p.created_at,
+              id: p.id, amount: p.total_amount, status: p.status, date: p.created_at, invoiceNo: p.invoice_no,
               title: p.courses?.map(serviceTitle).join(", ") || "Service payment",
-              details: [["Payment ID", p.payment_id], ["Method", p.payment_method?.toUpperCase()], ["Order ID", p.order_id]],
+              details: [["Payment ID", p.payment_id], ["Method", p.payment_method?.toUpperCase()], ["Booking", p.booking_id && `#${p.booking_id}`]],
               onEdit: isAdmin ? () => PaymentUIStore.openViewModal.open(p.id, p) : undefined,
             }))
             : withdrawals.map((w: any) => ({
@@ -251,7 +251,8 @@ const PaymentHistory = () => {
                     <DetailItem label="Payment ID" value={p.payment_id} icon={<Hash size={12} />} isDark={isDark} />
                     <DetailItem label="Date & Time" value={new Date(p.created_at).toLocaleString()} icon={<Calendar size={12} />} isDark={isDark} />
                     <DetailItem label="Method" value={p.payment_method?.toUpperCase()} icon={<CreditCard size={12} />} isDark={isDark} />
-                    <DetailItem label="Order ID" value={p.order_id || "N/A"} icon={<Tag size={12} />} isDark={isDark} />
+                    <DetailItem label="Invoice No" value={p.invoice_no} icon={<Tag size={12} />} isDark={isDark} />
+                    <DetailItem label="Booking" value={p.booking_id && `#${p.booking_id}`} icon={<Tag size={12} />} isDark={isDark} />
                   </div>
                   {p.courses && p.courses.length > 0 && (
                     <div style={{ marginTop: '1.5rem', paddingTop: '1.2rem', borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.05)' : '#f1f5f9'}` }}>

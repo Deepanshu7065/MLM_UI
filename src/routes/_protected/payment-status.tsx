@@ -34,7 +34,7 @@ function PaymentStatus() {
         ) : data?.success ? (
           <div className="pb-empty">
             <h1>Booking confirmed</h1>
-            <p>Your payment is received. Your booking number is #{data.order_id}.</p>
+            <p>Your payment is received. Your booking number is #{data.order_id}.{data.invoice_no && ` Invoice number: ${data.invoice_no}.`}</p>
             <Link className="pb-btn pb-btn-main" to="/booking/$orderId" params={{ orderId: String(data.order_id) }}>View my booking</Link>
           </div>
         ) : !paymentId ? (

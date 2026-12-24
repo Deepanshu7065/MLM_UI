@@ -107,6 +107,7 @@ export function NotificationsPage() {
                                 {n.event !== "test" && <dl className="bk-card-facts">
                                     <div><dt>Service</dt><dd>{n.details.services || "-"}</dd></div>
                                     <div><dt>Customer</dt><dd>{n.details.customer || "-"}</dd></div>
+                                    {n.details.invoice_no && <div><dt>Invoice No</dt><dd>{n.details.invoice_no}</dd></div>}
                                     <div><dt>Visit</dt><dd>{n.details.visit}</dd></div>
                                     <div><dt>Amount</dt><dd>{n.details.amount.replace("Rs ", "₹")}</dd></div>
                                 </dl>}

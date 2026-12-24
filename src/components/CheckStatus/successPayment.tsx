@@ -75,7 +75,8 @@ const CheckOrder = () => {
                 rows={successfulPayments.map((p: any) => ({
                     id: p.id, amount: p.total_amount, status: p.status, date: p.created_at,
                     title: p.courses?.map(serviceTitle).join(", ") || "Service payment",
-                    details: [["Payment ID", p.payment_id], ["Method", p.payment_method?.toUpperCase()], ["User ID", p.userId]],
+                    invoiceNo: p.invoice_no,
+                    details: [["Booking", p.booking_id && `#${p.booking_id}`], ["Payment ID", p.payment_id], ["Method", p.payment_method?.toUpperCase()], ["User ID", p.userId]],
                 }))}
             />
         );
@@ -257,6 +258,11 @@ const PaymentCard = ({ payment, isDark, c }: any) => {
                     <p style={{ fontSize: "1.8rem", fontWeight: "900" }}>
                         ₹{payment.total_amount.toLocaleString()}
                     </p>
+                </div>
+
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                    <InfoRow icon={<Hash size={14} />} label="Invoice" value={payment.invoice_no || "-"} isDark={isDark} />
+                    <InfoRow icon={<Hash size={14} />} label="Booking" value={payment.booking_id ? `#${payment.booking_id}` : "-"} isDark={isDark} />
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
