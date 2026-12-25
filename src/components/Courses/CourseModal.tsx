@@ -108,7 +108,7 @@ export const ViewOpenCourseDetails = () => {
                             </dl>
                         )}
                         {!loggedIn ? (
-                            <Link className="pb-btn pb-btn-main" to="/sign-in">Log in to book</Link>
+                            <Link className="pb-btn pb-btn-main" to="/book-service/$id" params={{ id: String(service.id) }}>Log in to book</Link>
                         ) : (
                             <>
                                 {added && !undecided && <Link className="pb-btn pb-btn-main" to="/checkout">Go to checkout</Link>}
@@ -138,7 +138,7 @@ export const ViewOpenCourseDetails = () => {
                         detailPath={loggedIn ? "/book-service/$id" : "/services/$id"}
                         action={(s) => loggedIn
                             ? <BookButton service={s} />
-                            : <Link className="pb-btn pb-btn-main pb-btn-sm" to="/sign-in">Log in to book</Link>}
+                            : <Link className="pb-btn pb-btn-main pb-btn-sm" to="/book-service/$id" params={{ id: String(s.id) }}>Log in to book</Link>}
                     />
                 </section>
                 {loggedIn && <CartBar />}

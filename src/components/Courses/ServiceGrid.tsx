@@ -1,29 +1,28 @@
 import { useState, type ReactNode } from "react"
-import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { Clock, Pencil, Tag, Users } from "lucide-react"
-import { CourseApi } from "@/Apis/Courses/courseApi"
+import { useServices } from "@/hooks/courseApi"
 import { EditCourseModal } from "./EditCourseModal"
 import { hours, onImageError, ratesFor, rupees, serviceImage, useIsAdmin } from "./serviceUtils"
 
-export function ServiceGrid({ detailPath, action, limit, exclude, searchable }: {
+export function ServiceGrid({ detailPath, action, limit, exclude, searchable, phone }: {
     detailPath: "/services/$id" | "/book-service/$id"
     action: (service: any) => ReactNode
     limit?: number
     exclude?: number
     searchable?: boolean
+    /** How the cards sit on phones: short rows, or one line to swipe through that shows every service. */
+    phone?: "list" | "swipe"
 }) {
     const isAdmin = useIsAdmin()
     const [search, setSearch] = useState("")
     const [editing, setEditing] = useState<any | null>(null)
-    const { data, isLoading, isError, refetch } = useQuery({
-        queryKey: ["courses"],
-        queryFn: () => CourseApi.getCourses(),
-    })
+    const { data, isLoading, isError, refetch } = useServices()
+    const grid = `sv-grid${phone ? ` sv-${phone}` : ""}`
 
     if (isLoading) {
         return (
-            <div className="sv-grid" aria-label="Loading services" aria-busy="true">
+            <div className={grid} aria-label="Loading services" aria-busy="true">
                 {Array.from({ length: limit ?? 6 }, (_, i) => <div key={i} className="sv-skel" />)}
             </div>
         )
@@ -53,7 +52,7 @@ export function ServiceGrid({ detailPath, action, limit, exclude, searchable }: 
     const shown = services
         .filter((s) => s.id !== exclude)
         .filter((s) => words.every((w) => `${s.course_name} ${s.description ?? ""}`.toLowerCase().includes(w)))
-        .slice(0, limit)
+        .slice(0, phone === "swipe" ? undefined : limit)
 
     return (
         <>
@@ -73,13 +72,13 @@ export function ServiceGrid({ detailPath, action, limit, exclude, searchable }: 
                     <button type="button" className="pb-btn pb-btn-main" onClick={() => setSearch("")}>Show all services</button>
                 </div>
             )}
-            <div className="sv-grid">
-                {shown.map((s) => (
-                    <article key={s.id} className="sv-card">
+            <div className={grid}>
+                {shown.map((s, i) => (
+                    <article key={s.id} className={`sv-card${limit && i >= limit ? " sv-phone-only" : ""}`}>
                         <img src={serviceImage(s.image)} onError={onImageError} alt="" loading="lazy" />
                         {isAdmin && (
-                            <button type="button" className="pb-btn pb-btn-sm sv-edit" onClick={() => setEditing(s)}>
-                                <Pencil size={14} aria-hidden /> Edit
+                            <button type="button" className="pb-btn pb-btn-sm sv-edit" aria-label={`Edit ${s.course_name}`} onClick={() => setEditing(s)}>
+                                <Pencil size={14} aria-hidden /> <span className="web-only">Edit</span>
                             </button>
                         )}
                         <div className="sv-body">
@@ -88,7 +87,7 @@ export function ServiceGrid({ detailPath, action, limit, exclude, searchable }: 
                             <ul className="sv-tags">
                                 {hours(s.duration) && <li><Clock size={15} aria-hidden /> {hours(s.duration)}</li>}
                                 {Number(s.lesson) > 0 && <li><Users size={15} aria-hidden /> {s.lesson} staff</li>}
-                                {ratesFor(s).length > 0 && <li><Tag size={15} aria-hidden /> {ratesFor(s).length} rates</li>}
+                                {ratesFor(s).length > 0 && <li className="rates"><Tag size={15} aria-hidden /> {ratesFor(s).length} rates</li>}
                             </ul>
                             <div className="sv-foot">
                                 <div>

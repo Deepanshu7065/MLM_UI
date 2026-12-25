@@ -353,14 +353,18 @@ body:has(.switched-bar) .sv-cartbar { bottom: 5rem; }
  * with the words and buttons on the faded part. The photo stops above the buttons, so the
  * person in it is never covered.
  */
-.mob-only { display: none; }
+.mob-only, .pb .pb-btn.mob-only, .pb .sv-phone-only, .pb .pb-link.mob-only { display: none; }
 @media (max-width: 799px) {
+  .web-only, .pb .pb-btn.web-only { display: none; }
+  .mob-only { display: revert; }
+  .pb .pb-btn.mob-only, .pb .pb-link.mob-only { display: inline-flex; }
+  .pb .sv-phone-only { display: flex; }
   .pb-hero, .pb-banner, .db-hero { background: var(--bg); color: var(--text); }
   .pb-hero-grid, .pb-banner, .db-hero {
     position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
     min-height: clamp(24rem, 62svh, 31rem); border-radius: 0;
   }
-  .pb-hero-grid { min-height: clamp(33rem, 76svh, 38rem); }
+  .pb-hero-grid { min-height: clamp(21.5rem, 50svh, 26rem); }
   .pb-hero-pic { display: contents; }
   .pb-hero-img, .pb-banner img, .db-hero img {
     position: absolute; inset: 0 0 auto; z-index: -2; width: 100%; height: 80%; max-height: none; object-position: 50% 25%;
@@ -383,7 +387,98 @@ body:has(.switched-bar) .sv-cartbar { bottom: 5rem; }
   .pb-hero-copy .pb-actions, .pb-banner .pb-actions { margin-top: 1.15rem; }
   .pb-hero-copy .pb-btn, .pb-banner .pb-btn, .db-actions .pb-btn { min-height: 3.25rem; padding-inline: 0.5rem; white-space: nowrap; }
   .pb-hero-copy .pb-btn-ghost, .pb-banner .pb-btn-line, .db-actions .pb-btn-line { border-color: var(--text); background: var(--bg); color: var(--text); }
-  .pb-banner + .pb-section { padding-top: 2rem; }
+  .pb-hero-copy .hm-call { border-color: var(--text); background: var(--bg); color: var(--text); }
+  .db-top.db-short { margin-bottom: 0; }
+  /* First page: short dark photo with the words and small buttons on its shaded side, so the service cards fit on the first screen */
+  .db-short .db-hero, .hm-top .pb-hero-grid { justify-content: flex-end; overflow: hidden; background: #16120d; color: #fff; }
+  .db-short .db-hero { min-height: 11.5rem; }
+  .hm-top .pb-hero-grid { min-height: 13.5rem; }
+  .db-short .db-hero img, .hm-top .pb-hero-img { inset: 0 auto auto 0; width: 135%; max-width: none; height: 100%; object-position: 50% 22%; }
+  .db-short .db-hero::after, .hm-top .pb-hero-grid::after { background: linear-gradient(90deg, rgba(22, 18, 13, 0.92) 25%, rgba(22, 18, 13, 0.68) 55%, rgba(22, 18, 13, 0.12) 90%); }
+  .db-short .db-hero > div { padding-bottom: 4.6rem; }
+  .db-short h1 { font-size: 1.7rem; overflow-wrap: anywhere; }
+  .hm-top .pb-hero-copy h1 { max-width: 17rem; font-size: 1.75rem; }
+  .db-short .db-hero p, .hm-top .pb-hero-copy p { margin-top: 0.3rem; max-width: 17rem; font-size: 1rem; color: #f1ece3; }
+  .db-short .db-actions, .hm-top .pb-actions { display: flex; gap: 0.6rem; }
+  .hm-top .pb-actions { margin-top: 0.85rem; }
+  .db-short .db-actions .pb-btn, .hm-top .pb-actions .pb-btn { min-height: 2.6rem; padding: 0.4rem 1rem; font-size: 0.95rem; }
+  .db-short .db-actions .pb-btn-line, .hm-top .pb-actions .hm-call { border-color: rgba(255, 255, 255, 0.65); background: rgba(22, 18, 13, 0.55); color: #fff; }
+
+  /* Service pages open straight on the services, without a photo above them */
+  .pb-banner.sv-phone-top, .sv-phone-top .db-hero { min-height: 0; }
+  .pb-banner.sv-phone-top img, .pb-banner.sv-phone-top::after, .sv-phone-top .db-hero img, .sv-phone-top .db-hero::after { display: none; }
+  .pb-banner.sv-phone-top .pb-wrap { padding-block: 1.25rem 0; }
+  .pb-banner.sv-phone-top + .pb-section { padding-top: 1rem; }
+  .sv-phone-top .db-hero > div { padding: 0; }
+  .sv-phone-top h1 { font-size: 1.7rem; }
+  .sv-phone-top p { margin-top: 0.25rem; font-size: 1rem; color: var(--muted); }
+  .db-top.sv-phone-top { margin: -0.6rem 0 0.7rem; }
+  .sv-phone-top .db-hero h1 { padding-right: 7.5rem; font-size: 1.4rem; line-height: 2.25rem; }
+  .sv-phone-top .db-hero p { display: none; }
+  .sv-phone-top .pb-btn { position: absolute; top: 0; right: 0; min-height: 2.25rem; padding: 0.2rem 0.8rem; font-size: 0.92rem; }
+  .sv-phone-top .pb-btn::before { content: ""; position: absolute; inset: -0.35rem 0; }
+  .sv-search { gap: 0.4rem; margin-bottom: 0.85rem; }
+  .sv-search input {
+    flex: 1 1 100%; max-width: none; height: 2.6rem; padding: 0 0.9rem 0 2.5rem; border-color: var(--line); border-radius: 999px;
+    background: var(--bg-alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238d877d' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E") 0.9rem 50% no-repeat;
+  }
+  .sv-search span { font-size: 0.95rem; }
+  .sv-search input:placeholder-shown + span { display: none; }
+
+  /* Short rows: photo on the left, price and button on the right */
+  .sv-list { gap: 0.75rem; }
+  .sv-list .sv-card { flex-direction: row; }
+  .sv-list .sv-card > img { flex: 0 0 6.75rem; width: 6.75rem; min-height: 100%; aspect-ratio: auto; height: 0; object-position: 10% 50%; }
+  .sv-list .sv-price small { display: block; margin-bottom: 0.15rem; }
+  .sv-list .sv-foot .pb-btn, .sv-swipe .sv-foot .pb-btn { flex-shrink: 0; white-space: nowrap; }
+  .sv-list .sv-body { min-width: 0; gap: 0.3rem; padding: 0.8rem 0.85rem; }
+  .sv-list .sv-body h3, .sv-swipe .sv-body h3 { font-size: 1.1rem; }
+  .sv-list .sv-body > .pb-muted, .sv-swipe .sv-body > .pb-muted { display: none; }
+  .sv-list .sv-tags { gap: 0.1rem 0.8rem; font-size: 0.9rem; }
+  .sv-list .sv-foot { flex-wrap: wrap; gap: 0.5rem; padding-top: 0.3rem; }
+  .sv-list .sv-foot small { white-space: nowrap; }
+  .sv-list .sv-foot .pb-btn { padding-inline: 0.85rem; }
+  /* Small to look at, but the area that takes the tap is 44px */
+  .sv-card .sv-edit { top: 0.4rem; right: auto; left: 0.4rem; gap: 0; width: 1.9rem; min-height: 1.9rem; height: 1.9rem; padding: 0; border-radius: 8px; }
+  .sv-card .sv-edit::before { content: ""; position: absolute; inset: -0.45rem; }
+  .sv-list .sv-skel { height: 8.5rem; }
+  @media (max-width: 380px) { .sv-list .sv-card > img { flex-basis: 5.25rem; width: 5.25rem; } }
+
+  /* One line of cards to swipe through; the next card shows at the edge */
+  .sv-swipe {
+    display: flex; gap: 0.8rem; margin-inline: calc(-1 * clamp(1.15rem, 4vw, 2rem)); padding: 0.25rem clamp(1.15rem, 4vw, 2rem) 0.5rem;
+    overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: clamp(1.15rem, 4vw, 2rem); scrollbar-width: none;
+  }
+  .sv-swipe::-webkit-scrollbar { display: none; }
+  .sv-swipe > * { flex: 0 0 min(15.5rem, 72vw); scroll-snap-align: start; }
+  .sv-swipe .sv-card > img { aspect-ratio: 2 / 1; object-position: 50% 30%; }
+  .sv-swipe .sv-body h3 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .sv-swipe .sv-tags { flex-wrap: nowrap; white-space: nowrap; }
+  .sv-swipe .sv-tags .rates { display: none; }
+  .sv-swipe .sv-body { gap: 0.25rem; padding: 0.65rem 0.9rem 0.8rem; }
+  .sv-swipe .sv-tags { gap: 0.1rem 0.9rem; font-size: 0.9rem; }
+  .sv-swipe .sv-foot { padding-top: 0.35rem; }
+  .sv-swipe .sv-foot .pb-btn { padding-inline: 0.85rem; }
+  .sv-swipe .sv-skel { height: 15rem; }
+
+  .db-first { display: flex; flex-direction: column; }
+  .db-first .db-book { order: -1; margin-top: 0; }
+  .db-book > .pb-top { flex-wrap: nowrap; align-items: center; margin-bottom: 0.3rem; }
+  .db-book > .pb-top p { display: none; }
+  .db-book > .pb-top .pb-link, .hm-book-head .pb-link { flex-shrink: 0; margin: 0; font-size: 1rem; }
+
+  .hm-book { padding-block: 0.9rem 1.75rem; }
+  .hm-book-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.3rem; }
+  .hm-book-head h2 { font-size: 1.25rem; }
+  .hm-promise { display: grid; gap: 0.5rem; margin-top: 1.1rem; font-size: 1rem; line-height: 1.4; }
+  .hm-promise li { display: flex; gap: 0.6rem; }
+  .hm-promise svg { flex-shrink: 0; margin-top: 0.15rem; color: var(--good); }
+  .pb .hm-bar {
+    position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0.7rem 1.15rem calc(0.7rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface);
+  }
+  .hm-bar strong, .hm-bar small { display: block; line-height: 1.35; }
+  .hm-bar small { font-size: 0.92rem; color: var(--muted); }
   .pb-app .pb-top { margin-bottom: 1.25rem; }
 }
 

@@ -1,4 +1,5 @@
 import { createFileRoute, Link, redirect, useNavigate } from '@tanstack/react-router'
+import { pageAfterLogin } from '@/lib/session'
 import { useAppForm } from '@/hooks/useAppForm'
 import { FormInput, PasswordInput } from '@/components/form/FormInput'
 import { NavList } from '@/components/Layout/NavList'
@@ -40,7 +41,7 @@ function SignUpPage() {
         const res = await mutateAsync({ data: value });
         localStorage.setItem("token", res.token);
         localStorage.setItem("auth", JSON.stringify({ userId: res?.user.userId }));
-        navigate({ to: "/dashboard" });
+        navigate({ to: pageAfterLogin() });
       } catch (err: any) {
         setApiError(err?.response?.data?.message || "Registration failed")
       }

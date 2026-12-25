@@ -13,6 +13,9 @@ export const useCreateCourseApi = () => {
 }
 
 
+export const useServices = () =>
+    useQuery({ queryKey: ["courses"], queryFn: () => CourseApi.getCourses() });
+
 export const useGetSingleCourseApi = ({ id }: { id: string }) => {
     return useQuery({
         queryKey: ["singleCourse", id],

@@ -19,10 +19,10 @@ const ADMIN_PAGES = [
 ]
 
 export const Route = createFileRoute('/_protected')({
-  beforeLoad: () => {
+  beforeLoad: ({ location, preload }) => {
     const token = localStorage.getItem('token')
     if (!token) {
-      rememberPage()
+      if (!preload) rememberPage(location.pathname)
       throw redirect({ to: '/sign-in' })
     }
   },

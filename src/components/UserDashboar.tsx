@@ -52,7 +52,7 @@ export const UserDashboard = () => {
   return (
     <div className="pb">
       <div className="pb-wrap pb-app">
-        <div className="db-top">
+        <div className="db-top db-short">
         <section className="db-hero">
           <div>
             <h1>Hello{user?.name ? `, ${user.name.split(" ")[0]}` : ""}</h1>
@@ -67,9 +67,10 @@ export const UserDashboard = () => {
         </div>
         <div style={{ marginTop: "1rem" }}><PreviewBar /></div>
 
+        <div className="db-first">
         <NextVisit />
 
-        <section className="pb-block">
+        <section className="pb-block db-book">
           <div className="pb-top">
             <div>
               <h2>Book your next clean</h2>
@@ -77,8 +78,9 @@ export const UserDashboard = () => {
             </div>
             <Link className="pb-link" to="/book-service">All services <ArrowRight size={16} aria-hidden /></Link>
           </div>
-          <ServiceGrid limit={3} detailPath="/book-service/$id" action={(s) => <BookButton service={s} />} />
+          <ServiceGrid limit={3} phone="swipe" detailPath="/book-service/$id" action={(s) => <BookButton service={s} />} />
         </section>
+        </div>
 
         <section className="pb-block">
           <div className="pb-top">

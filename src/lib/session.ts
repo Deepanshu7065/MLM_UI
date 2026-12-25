@@ -39,9 +39,9 @@ export const switchBack = () => {
 
 const PAGE_KEY = "after_login"
 
-/** Keeps a booking page opened without a login, for example from an alert, so signing in leads back to it. */
-export const rememberPage = () => {
-    if (/^\/booking\/\d+$/.test(window.location.pathname)) sessionStorage.setItem(PAGE_KEY, window.location.pathname)
+/** Keeps a booking or service opened without a login, for example from an alert, so signing in leads back to it. */
+export const rememberPage = (path = window.location.pathname) => {
+    if (/^\/(booking|book-service)\/\d+$/.test(path)) sessionStorage.setItem(PAGE_KEY, path)
 }
 
 export const pageAfterLogin = () => {

@@ -1,5 +1,9 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
-import { ArrowRight, Phone } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Check, Phone } from "lucide-react";
+import { ServiceGrid } from "@/components/Courses/ServiceGrid";
+import { rupees } from "@/components/Courses/serviceUtils";
+import { useServices } from "@/hooks/courseApi";
 import { Footer } from "@/hooks/footer";
 import { CallBand } from "@/components/public/CallBand";
 import { COMPANY, SERVICES } from "@/components/public/siteInfo";
@@ -29,6 +33,12 @@ const AREAS = [
   { name: "Desks and workspaces", desc: "Tables, screens and shared areas.", image: "/assets/cleaning/desk.webp", alt: "Person spraying and wiping a wooden desk" },
 ];
 
+const PROMISES = [
+  "You see the price before you pay",
+  "You pick the day and time of the visit",
+  "Tell us within 24 hours if we missed anything",
+]
+
 const REASONS = [
   { title: "You know the charges first", desc: "Scope, price and applicable GST are confirmed before any work starts." },
   { title: "One firm for everything", desc: "Housekeeping, cleaning, tanks, office upkeep and staff, all from the same people." },
@@ -51,18 +61,35 @@ const FAQS = [
 ];
 
 function RouteComponent() {
+  const prices = (useServices().data?.courses ?? []).map((s: any) => Number(s.price)).filter((p: number) => p > 0);
+  const from = prices.length ? Math.min(...prices) : 0;
+  const top = useRef<HTMLElement>(null);
+  const [pastTop, setPastTop] = useState(false);
+
+  // The booking bar appears once the buttons at the top have scrolled away.
+  useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => setPastTop(!e.isIntersecting));
+    if (top.current) seen.observe(top.current);
+    return () => seen.disconnect();
+  }, []);
+
   return (
     <div className="pb">
-      <section className="pb-hero">
+      <section className="pb-hero hm-top" ref={top}>
         <div className="pb-hero-grid">
           <div className="pb-hero-copy">
-            <h1>{COMPANY.tagline}</h1>
-            <p>Housekeeping, cleaning and manpower solutions for homes, PGs, offices and schools.</p>
+            <h1>
+              <span className="web-only">{COMPANY.tagline}</span>
+              <span className="mob-only">Home and office cleaning in Gurugram</span>
+            </h1>
+            <p className="mob-only">{from > 0 && <><strong>From {rupees(from)}</strong> including GST. </>}Choose a service and book online.</p>
+            <p className="web-only">Housekeeping, cleaning and manpower solutions for homes, PGs, offices and schools.</p>
             <div className="pb-actions">
-              <a className="pb-btn pb-btn-main" href={COMPANY.phones[0].href}>
+              <Link className="pb-btn pb-btn-main mob-only" to="/services">Book now</Link>
+              <a className="pb-btn pb-btn-main hm-call" href={COMPANY.phones[0].href}>
                 <Phone size={18} aria-hidden /> Call now
               </a>
-              <Link className="pb-btn pb-btn-ghost" to="/contact">Get a quotation</Link>
+              <Link className="pb-btn pb-btn-ghost web-only" to="/contact">Get a quotation</Link>
             </div>
           </div>
           <div className="pb-hero-pic">
@@ -73,6 +100,25 @@ function RouteComponent() {
               fetchPriority="high"
             />
           </div>
+        </div>
+      </section>
+
+      <section className="hm-book mob-only" aria-labelledby="hm-book-title">
+        <div className="pb-wrap">
+          <div className="hm-book-head">
+            <h2 id="hm-book-title">Book your cleaning</h2>
+            <Link className="pb-link" to="/services">See all <ArrowRight size={16} aria-hidden /></Link>
+          </div>
+          <ServiceGrid
+            phone="swipe"
+            detailPath="/services/$id"
+            action={(s) => (
+              <Link className="pb-btn pb-btn-main pb-btn-sm" to="/services/$id" params={{ id: String(s.id) }} aria-label={`Book ${s.course_name}`}>Book</Link>
+            )}
+          />
+          <ul className="hm-promise">
+            {PROMISES.map((p) => <li key={p}><Check size={18} aria-hidden /> {p}</li>)}
+          </ul>
         </div>
       </section>
 
@@ -208,6 +254,12 @@ function RouteComponent() {
 
       <CallBand />
       <Footer />
+      {pastTop && (
+        <div className="hm-bar mob-only">
+          <div><strong>Book your cleaning</strong>{from > 0 && <small>From {rupees(from)}, including GST</small>}</div>
+          <Link className="pb-btn pb-btn-main pb-btn-sm" to="/services">Book now</Link>
+        </div>
+      )}
     </div>
   );
 }
